@@ -29,6 +29,7 @@ public actor ParakeetSession {
   public static let defaultFolder = ParakeetModel.v3.folder
   private let version: AsrModelVersion
   private var ready: Task<AsrManager, Error>?
+  private var hasDecoded = false
   private let directory: URL
   public init(directory: URL = defaultFolder, multilingual: Bool = true) {
     self.directory = directory
@@ -74,9 +75,27 @@ public actor ParakeetSession {
     }
   }
 
+  /// Run the first decoder invocation while idle. Never starts audio capture,
+  /// retains a transcript or passes the result to the command parser.
+  @discardableResult
+  public func primeIfIdle(current: Bool, busy: Bool) async -> Bool {
+    guard primeDecoder(ready != nil, current, busy, hasDecoded, Task.isCancelled) else {
+      return false
+    }
+    hasDecoded = true
+    do {
+      _ = try await transcribe(samples: [Float](repeating: 0, count: 8000))
+      return true
+    } catch {
+      // Silence can be rejected. A failed warm-up must never disable real transcription.
+      return false
+    }
+  }
+
   public func transcribe(_ file: URL) async throws -> String {
     try await prepare()
     guard let manager = try await ready?.value else { throw CancellationError() }
+    hasDecoded = true
     var decoder = try TdtDecoderState(decoderLayers: version.decoderLayers)
     return try await manager.transcribe(file, decoderState: &decoder).text
   }
@@ -85,6 +104,7 @@ public actor ParakeetSession {
     try await prepare()
     guard let manager = try await ready?.value else { throw CancellationError() }
     try Task.checkCancellation()
+    hasDecoded = true
     var decoder = try TdtDecoderState(decoderLayers: version.decoderLayers)
     return try await manager.transcribe(samples, decoderState: &decoder).text
   }
@@ -93,6 +113,8 @@ public actor ParakeetSession {
 struct Capture: Sendable {
   let samples: [Float]
   let end: UInt32
+  var lastSignalNS: UInt64? = nil
+  var firstBufferNS: UInt64? = nil
 }
 
 public struct SpeechResult: Sendable {
@@ -101,6 +123,9 @@ public struct SpeechResult: Sendable {
   public let usedDraft: Bool
   public let heldMS: Double
   public let quietMS: Double
+  public var lastSignalNS: UInt64? = nil
+  public var firstBufferNS: UInt64? = nil
+  public var inputStoppedNS: UInt64? = nil
 }
 
 // Retain at most twenty seconds in RAM. An overlong input is discarded, never truncated into a command.
@@ -109,21 +134,28 @@ final class SampleCollector: Sendable {
     var samples = [Float]()
     var failed = false
     var lastSound: UInt32 = 0
+    var lastSignalNS: UInt64?
+    var firstBufferNS: UInt64?
     var sent: UInt32 = 0
     var attempts: UInt32 = 0
   }
   private let state = OSAllocatedUnfairLock(initialState: State())
   private let bridge: PCMBridge
   private let drafts: AsyncStream<Capture>.Continuation?
-  init(format: AVAudioFormat, drafts: AsyncStream<Capture>.Continuation? = nil) throws {
+  private let originalPause: Bool
+  init(
+    format: AVAudioFormat, drafts: AsyncStream<Capture>.Continuation? = nil,
+    originalPause: Bool = false
+  ) throws {
     self.drafts = drafts
+    self.originalPause = originalPause
     guard let target = AVAudioFormat(standardFormatWithSampleRate: 16_000, channels: 1) else {
       throw CueError.message("16 kHz audio unavailable.")
     }
     bridge = try PCMBridge(input: format, output: target)
     state.withLock { $0.samples.reserveCapacity(320_000) }
   }
-  func push(_ input: AVAudioPCMBuffer) {
+  func push(_ input: AVAudioPCMBuffer, time: AVAudioTime? = nil) {
     do {
       guard
         let frame = try bridge.resample(
@@ -133,11 +165,17 @@ final class SampleCollector: Sendable {
             return Array(UnsafeBufferPointer(start: channel, count: Int(pcm.frameLength)))
           })
       else { return }
-      append(frame)
+      let host = time.flatMap { stamp -> UInt64? in
+        guard stamp.isHostTimeValid else { return nil }
+        let ns = AVAudioTime.seconds(forHostTime: stamp.hostTime) * 1e9
+        guard ns > 0, ns < Double(UInt64.max) else { return nil }
+        return UInt64(ns)
+      }
+      append(frame, hostNS: host)
     } catch { state.withLock { $0.failed = true } }
   }
 
-  func append(_ frame: [Float]) {
+  func append(_ frame: [Float], hostNS: UInt64? = nil) {
     // A conservative -60 dBFS peak. Background noise just defers decoding to release.
     let last = frame.lastIndex { abs($0) > 0.001 }
     let draft: Capture? = state.withLock { value in
@@ -145,10 +183,16 @@ final class SampleCollector: Sendable {
         value.failed = true
         return nil
       }
-      if let last { value.lastSound = UInt32(value.samples.count + last + 1) }
+      if value.firstBufferNS == nil { value.firstBufferNS = hostNS }
+      if let last {
+        value.lastSound = UInt32(value.samples.count + last + 1)
+        let offset = UInt64(last + 1) * 62_500
+        value.lastSignalNS = hostNS.flatMap { $0 <= UInt64.max - offset ? $0 + offset : nil }
+      }
       value.samples.append(contentsOf: frame)
       guard drafts != nil,
-        canDraft(UInt32(value.samples.count), value.lastSound, value.sent, value.attempts)
+        replayDraft(
+          UInt32(value.samples.count), value.lastSound, value.sent, value.attempts, originalPause)
       else { return nil }
       value.sent = value.lastSound
       value.attempts += 1
@@ -165,7 +209,9 @@ final class SampleCollector: Sendable {
       guard !value.failed, voiceSize(UInt32(clamping: value.samples.count)) else {
         throw CueError.message("Hold the voice key for 0.1–20 seconds and try again.")
       }
-      return Capture(samples: value.samples, end: value.lastSound)
+      return Capture(
+        samples: value.samples, end: value.lastSound, lastSignalNS: value.lastSignalNS,
+        firstBufferNS: value.firstBufferNS)
     }
   }
 
@@ -182,11 +228,11 @@ final class DraftSession {
   private var pending: Task<String, Error>?
   private var stamp: UInt32 = 0
 
-  init(format: AVAudioFormat, engine: ParakeetSession) throws {
+  init(format: AVAudioFormat, engine: ParakeetSession, originalPause: Bool = false) throws {
     self.engine = engine
     let (stream, sink) = AsyncStream.makeStream(
       of: Capture.self, bufferingPolicy: .bufferingNewest(1))
-    collector = try SampleCollector(format: format, drafts: sink)
+    collector = try SampleCollector(format: format, drafts: sink, originalPause: originalPause)
     consumer = Task { [weak self] in
       for await snapshot in stream {
         guard let self, !Task.isCancelled else { return }
@@ -213,7 +259,8 @@ final class DraftSession {
     func result(_ text: String, _ hit: Bool) -> SpeechResult {
       SpeechResult(
         text: text, release: release, usedDraft: hit,
-        heldMS: Double(capture.samples.count) / 16, quietMS: quiet)
+        heldMS: Double(capture.samples.count) / 16, quietMS: quiet,
+        lastSignalNS: capture.lastSignalNS, firstBufferNS: capture.firstBufferNS)
     }
     try Task.checkCancellation()
     if let pending, reusable(true, true, stamp, capture.end),
@@ -249,8 +296,8 @@ public final class LocalMic {
     self.draft = draft
     self.audio = engine
     let collector = draft.collector
-    node.installTap(onBus: 0, bufferSize: 1024, format: format) { @Sendable raw, _ in
-      collector.push(raw)
+    node.installTap(onBus: 0, bufferSize: 1024, format: format) { @Sendable raw, time in
+      collector.push(raw, time: time)
     }
     engine.prepare()
     do { try engine.start() } catch {
@@ -264,7 +311,10 @@ public final class LocalMic {
     guard let draft else { throw CancellationError() }
     self.draft = nil
     stopInput()
-    return try await draft.finish(at: release)
+    let stopped = Tick.now
+    var result = try await draft.finish(at: release)
+    result.inputStoppedNS = stopped
+    return result
   }
 
   private func stopInput() {
@@ -281,11 +331,17 @@ public final class LocalMic {
     draft = nil
   }
 
-  public static func replay(_ url: URL, engine: ParakeetSession, drafts: Bool) async throws
+  public static func replay(
+    _ url: URL, engine: ParakeetSession, drafts: Bool,
+    originalPause: Bool = false
+  ) async throws
     -> SpeechResult
   {
     let file = try AVAudioFile(forReading: url)
-    let session = drafts ? try DraftSession(format: file.processingFormat, engine: engine) : nil
+    let session =
+      drafts
+      ? try DraftSession(
+        format: file.processingFormat, engine: engine, originalPause: originalPause) : nil
     defer { session?.cancel() }
     let collector = try session?.collector ?? SampleCollector(format: file.processingFormat)
     try await feed(file, to: collector, paced: true)

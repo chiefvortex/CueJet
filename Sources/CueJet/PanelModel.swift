@@ -34,6 +34,10 @@ final class PanelModel: ObservableObject {
   @Published var elapsed: Int?
   @Published var focus: Client?
   @Published var access = false
+  @Published var pendingAccessFor: String?
+  var needsAccessSettings: Bool {
+    Policy.needsAccessSettings(granted: access, pending: pendingAccessFor, in: focus)
+  }
   @Published var modelInstalled = false
   @Published var speechReady = false
   @Published var downloading = false
@@ -93,6 +97,8 @@ final class PanelModel: ObservableObject {
   }
 
   private let desktop = Desktop()
+  let markerLab = Trial.markerLab ? ResolveLab() : nil
+  var selectResolve: () -> Void = {}
   private var parser = CommandParser.standard
   func populateApps() {
     Task { parser = await AppInventory.catalog() }
@@ -110,6 +116,9 @@ final class PanelModel: ObservableObject {
   private var dismissTask: Task<Void, Never>?
   private var began = false
   private var finishPending = false
+  private var voiceStart: UInt64?
+  private var voiceRelease: UInt64?
+  private var previewTime: UInt64?
   private var selectionExpires: Task<Void, Never>?
   var badges: ([CGRect]) -> Void = { _ in }
   var hide: () -> Void = {}
@@ -180,6 +189,7 @@ final class PanelModel: ObservableObject {
         guard exists else { return }
         do {
           try await local.prepare()
+          await local.primeIfIdle(current: current(), busy: listening || working)
           if current() { speechReady = true }
         } catch {
           if current() { note = error.localizedDescription }
@@ -201,6 +211,9 @@ final class PanelModel: ObservableObject {
       defer { downloading = false }
       do {
         try await local.prepare(download: true)
+        let current = Policy.isCurrentLoad(
+          id, active: self.loading, sameModel: selected == self.speech)
+        await local.primeIfIdle(current: current, busy: listening || working)
         guard Policy.isCurrentLoad(id, active: self.loading, sameModel: selected == self.speech)
         else {
           return
@@ -219,7 +232,7 @@ final class PanelModel: ObservableObject {
   func begin(focus: Client?) {
     reset()
     self.focus = focus
-    access = focus.map { ControlAccess.granted(for: $0) } ?? false
+    access = markerLab == nil && (focus.map { ControlAccess.granted(for: $0) } ?? false)
     if !shortcutIssue.isEmpty { note = shortcutIssue }
   }
   func clearDecision() {
@@ -243,6 +256,9 @@ final class PanelModel: ObservableObject {
     listening = false
     began = false
     finishPending = false
+    voiceStart = nil
+    voiceRelease = nil
+    previewTime = nil
     note = ""
     answer = ""
     heard = ""
@@ -266,11 +282,42 @@ final class PanelModel: ObservableObject {
     let next = !settings
     reset()
     settings = next
-    access = focus.map { ControlAccess.granted(for: $0) } ?? false
+    access = markerLab == nil && (focus.map { ControlAccess.granted(for: $0) } ?? false)
     if !next { refocus() }
   }
 
   func requestAX() {
+    guard markerLab == nil else { return }
+    if let focus, !access, ControlAccess.granted(for: focus) {
+      access = true
+      pendingAccessFor = nil
+      note = "Ready to control " + focus.name + "."
+      return
+    }
+    if needsAccessSettings {
+      openPreferences("Privacy_Accessibility")
+      return
+    }
+    if let focus, !access, ControlAccess.requestScopedAccess(for: focus) {
+      pendingAccessFor = focus.bundle
+      note =
+        "If no prompt appears, open Settings and choose + → CueJet → Choose Apps → " + focus.name
+        + "."
+      let id = session
+      Task { [weak self] in
+        for _ in 0..<100 {
+          try? await Task.sleep(for: .milliseconds(400))
+          guard let self, self.session == id, self.focus == focus else { return }
+          if ControlAccess.granted(for: focus) {
+            self.access = true
+            self.pendingAccessFor = nil
+            self.note = "Ready to control " + focus.name + "."
+            return
+          }
+        }
+      }
+      return
+    }
     openPreferences("Privacy_Accessibility")
   }
 
@@ -300,10 +347,18 @@ final class PanelModel: ObservableObject {
     job = Task { await route(text, voice: fromSpeech, id: id, since: t) }
   }
 
-  func startVoice() {
+  func startVoice(at trigger: UInt64 = Tick.now) {
     guard !working, !listening else { return }
     reset()
     let id = session
+    voiceStart = trigger
+    Trial.event("down", id, at: trigger)
+    if Trial.enabled && (focus?.bundle != Trial.resolveID || focus != Desktop.frontmost()) {
+      focus = Desktop.frontmost()
+      note = "Select the Resolve window, then click Speak."
+      Trial.event("wrongApp", id)
+      return
+    }
     listening = true
     note = "Starting microphone…"
     job = Task { [weak self] in
@@ -333,6 +388,7 @@ final class PanelModel: ObservableObject {
         }
         guard session == id else { return }
         began = true
+        Trial.event("listening", id)
         note = "Listening on this Mac"
         if finishPending {
           stopVoice()
@@ -347,6 +403,7 @@ final class PanelModel: ObservableObject {
         }
       } catch {
         guard session == id else { return }
+        Trial.event("startFailed", id)
         reset()
         note =
           error is CancellationError
@@ -357,6 +414,11 @@ final class PanelModel: ObservableObject {
 
   func stopVoice() {
     guard listening else { return }
+    if voiceRelease == nil {
+      let released = Tick.now
+      voiceRelease = released
+      Trial.event("up", session, at: released)
+    }
     if !began {
       finishPending = true
       return
@@ -375,7 +437,13 @@ final class PanelModel: ObservableObject {
           guard session == id else { return }
           self.native = nil
         } else {
-          text = try await mic.finish().text
+          let result = try await mic.finish()
+          let decoded = Tick.now
+          text = result.text
+          if let t = result.firstBufferNS { Trial.event("firstPCM", id, at: t) }
+          if let t = result.lastSignalNS { Trial.event("signalEnd", id, at: t) }
+          if let t = result.inputStoppedNS { Trial.event("inputStopped", id, at: t) }
+          Trial.event("decoded", id, at: decoded, detail: result.usedDraft ? "early" : "full")
         }
         guard session == id, !Task.isCancelled else { return }
         guard !text.isEmpty else { throw CueError.message("No speech detected.") }
@@ -386,6 +454,12 @@ final class PanelModel: ObservableObject {
   }
   func fail(_ error: any Error, id: UUID) {
     guard session == id, !Task.isCancelled else { return }
+    if markerLab != nil {
+      Trial.event("failed", id, detail: "markerAPI")
+    } else if Trial.enabled {
+      access = focus.map { ControlAccess.granted(for: $0) } ?? false
+      Trial.event("failed", id, detail: access ? "permitted" : "noControl")
+    }
     note = error.localizedDescription
     working = false
     listening = false
@@ -422,6 +496,19 @@ final class PanelModel: ObservableObject {
         close()
         return
       }
+      if Trial.enabled {
+        guard Policy.permitsTrial(intent, in: focus, inferred: false, practice: practice),
+          markerLab == nil || intent == .key(.marker)
+        else {
+          Trial.event("unmatched", id)
+          if markerLab != nil {
+            throw CueError.message("This test only accepts a marker. Say “Mark this frame”.")
+          }
+          throw CueError.message(
+            "Resolve test · Say “Mark this frame”, “Set in point” or “Set out point”.")
+        }
+        Trial.event(voice ? "recognized" : "typed", id, detail: intent.id)
+      }
       var inferred = false
       if intent == .unknown && useInference && LocalReasoning.canSuggest(text, enabled: true) {
         note = "Looking for a local suggestion…"
@@ -436,15 +523,32 @@ final class PanelModel: ObservableObject {
       }
       if case .ask = intent { note = "Thinking on this Mac…" }
       if case .windowQuestion = intent { note = "Reading named controls locally…" }
-      let found = try await desktop.plans(
-        for: intent, in: focus, voice: voice, inferred: inferred,
-        guideOnly: guide, verified: fastVoice, useOCR: useOCR)
+      let found: [Plan]
+      if let markerLab {
+        guard let focus, focus == Desktop.frontmost(), intent == .key(.marker), !inferred else {
+          throw CueError.message("Select the blank Resolve timeline first.")
+        }
+        let frame = try await markerLab.preview(id: id)
+        guard focus == Desktop.frontmost() else { throw CueError.message("Return to Resolve.") }
+        found = [.markerPreview(in: focus, id: id, frame: frame, voice: voice)]
+      } else {
+        found = try await desktop.plans(
+          for: intent, in: focus, voice: voice, inferred: inferred,
+          guideOnly: guide, verified: fastVoice, useOCR: useOCR)
+      }
       guard Policy.mayAct(practice: practice, current: session == id) else { return }
       guard let first = found.first else { throw CueError.message("No matching action.") }
       if !first.review && found.count == 1 {
         try await perform(first, approved: false, id: id, since: t)
       } else {
         plans = found
+        if Trial.enabled && markerLab == nil { access = true }
+        let ready = Tick.now
+        previewTime = ready
+        Trial.event(
+          "preview", id, at: ready,
+          detail: markerLab != nil ? "markerAPI" : access ? "permitted" : "rechecked"
+        )
         if intent == .numbers {
           numbered = true
           entry = ""
@@ -470,6 +574,7 @@ final class PanelModel: ObservableObject {
         selectionExpires = Task {
           try? await Task.sleep(for: .seconds(12))
           guard !Task.isCancelled, self.session == id else { return }
+          Trial.event("expired", id)
           let restore = self.numbered ? "Show numbers" : self.heard
           self.clearDecision()
           if !restore.isEmpty { self.entry = restore }
@@ -486,6 +591,7 @@ final class PanelModel: ObservableObject {
     let plan = plans[index]
     let id = session
     let t = Tick.now
+    Trial.event("confirm", id, at: t)
     clearDecision()
     working = true
     job = Task {
@@ -494,7 +600,39 @@ final class PanelModel: ObservableObject {
   }
   private func perform(_ plan: Plan, approved: Bool, id: UUID, since t: UInt64) async throws {
     guard Policy.mayAct(practice: practice, current: session == id) else { return }
-    let response = try await desktop.commit(plan, approved: approved, background: behind)
+    if Trial.enabled {
+      guard approved,
+        Policy.permitsTrial(
+          plan.intent, in: plan.target, inferred: plan.inferred, practice: practice)
+      else {
+        throw CueError.message("The trial needs a confirmed Resolve key.")
+      }
+    }
+    let response: String
+    if let markerLab {
+      let sent = try await markerLab.confirm(
+        plan: plan, approved: approved, session: id, practice: practice)
+      let verified = Tick.now
+      Trial.event("posted", id, at: sent, detail: "markerAPI")
+      Trial.event("verified", id, at: verified, detail: "markerAPI")
+      guard session == id, !Task.isCancelled else { return }
+      working = false
+      elapsed = nil
+      note = "Marker verified in Resolve"
+      if let voiceStart, let voiceRelease, let previewTime,
+        let receipt = MarkerReceipt(
+          down: voiceStart, release: voiceRelease, preview: previewTime,
+          confirm: t, sent: sent, verified: verified)
+      {
+        answer = receipt.text
+      } else {
+        answer = "Move the playhead to an empty frame, then choose Speak for a voice time."
+      }
+      return
+    } else {
+      response = try await desktop.commit(plan, approved: approved, background: behind)
+      Trial.event("posted", id)
+    }
     guard session == id, !Task.isCancelled else { return }
     elapsed = Int(Tick.ms(t).rounded())
     working = false

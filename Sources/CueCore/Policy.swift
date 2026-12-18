@@ -2,6 +2,40 @@ import Decision
 import Foundation
 
 public enum Policy {
+  public static func mayAddLabMarker(
+    _ plan: Plan, enabled: Bool, approved: Bool,
+    session: UUID, current: Client?, practice: Bool
+  ) -> Bool {
+    guard case .resolveMarker(let token, _) = plan.operation,
+      permitsTrial(plan.intent, in: plan.target, inferred: plan.inferred, practice: practice)
+    else { return false }
+    let targetOK = authorize(
+      plan.intent, expected: plan.target, current: current, since: plan.created,
+      voice: plan.voice, inferred: plan.inferred, verified: plan.verified, approved: approved)
+    return labCommit(
+      enabled, plan.intent == .key(.marker), approved, targetOK,
+      token == session, UInt64(Tick.ms(plan.created)))
+  }
+
+  public static func needsAccessSettings(granted: Bool, pending: String?, in client: Client?)
+    -> Bool
+  {
+    showAccessSettings(granted, pending != nil && pending == client?.bundle)
+  }
+
+  public static func permitsTrial(
+    _ intent: Intent, in client: Client?, inferred: Bool, practice: Bool
+  ) -> Bool {
+    let supported: Bool
+    switch intent {
+    case .key(.marker), .key(.markIn), .key(.markOut), .key(.nextFrame), .key(.previousFrame):
+      supported = true
+    default: supported = false
+    }
+    return trialReady(
+      client?.bundle == "com.blackmagic-design.DaVinciResolve" && client?.protected == false,
+      supported, inferred, practice)
+  }
   public static func mayAct(practice: Bool, current: Bool) -> Bool {
     canAct(practice, current, Task.isCancelled)
   }

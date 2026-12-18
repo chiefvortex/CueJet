@@ -43,11 +43,25 @@ struct PanelView: View {
   @FocusState private var input: Bool
   @Environment(\.colorScheme) private var scheme
   let width: CGFloat = 560
+  private var needsResolve: Bool {
+    Trial.enabled && model.focus?.bundle != Trial.resolveID && !model.settings && !model.practice
+  }
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
       header
       if model.settings {
         settings
+      } else if needsResolve {
+        HStack(spacing: 16) {
+          VStack(alignment: .leading, spacing: 6) {
+            Text("Select the blank timeline").font(.system(size: 19, weight: .semibold))
+            Text(Trial.markerLab ? "Voice test  /  Edit page" : "DaVinci Resolve  /  Edit page")
+              .font(.system(size: 13)).foregroundStyle(.secondary)
+          }
+          Spacer()
+          Button("Select Resolve") { model.selectResolve() }
+            .buttonStyle(.borderedProminent).controlSize(.large)
+        }.padding(.horizontal, 20).padding(.vertical, 16)
       } else {
         composer
         if !model.plans.isEmpty {
@@ -76,10 +90,13 @@ struct PanelView: View {
     HStack(spacing: 9) {
       Wings().frame(width: 19, height: 19)
       Text("CueJet").font(.system(size: 14, weight: .semibold))
+      if Trial.enabled {
+        Text(Trial.markerLab ? "Marker test" : "Voice test").foregroundStyle(.secondary)
+      }
       if !model.settings && model.practice {
         Text("/").foregroundStyle(.tertiary)
         Text("Practice").fontWeight(.medium)
-      } else if !model.settings, let current = model.focus {
+      } else if !model.settings && !needsResolve, let current = model.focus {
         Text("/").foregroundStyle(.tertiary)
         Text(current.name).lineLimit(1).foregroundStyle(.secondary)
       }
@@ -114,7 +131,12 @@ struct PanelView: View {
       } else {
         TextField(
           model.practice
-            ? "Try a command" : model.numbered ? "Choose a number" : "What should I do?",
+            ? "Try a command"
+            : model.numbered
+              ? "Choose a number"
+              : Trial.markerLab
+                ? "Say “Mark this frame”"
+                : Trial.enabled ? "Say “Set in point”" : "What should I do?",
           text: Binding(
             get: { model.entry },
             set: { new in
@@ -138,11 +160,15 @@ struct PanelView: View {
       Button {
         if model.listening { model.stopVoice() } else { model.startVoice() }
       } label: {
-        Image(systemName: model.listening ? "stop.fill" : "mic.fill")
-          .font(.system(size: 16, weight: .medium)).frame(width: 38, height: 38)
-          .foregroundStyle(model.listening ? Color.white : Color.primary)
-          .background(
-            model.listening ? Color.accentColor : Color.primary.opacity(0.07), in: Circle())
+        HStack(spacing: 6) {
+          Image(systemName: model.listening ? "stop.fill" : "mic.fill")
+            .font(.system(size: 16, weight: .medium))
+          Text(model.listening ? "Finish" : "Speak").font(.system(size: 14, weight: .semibold))
+        }
+        .padding(.horizontal, 14).frame(height: 38).fixedSize()
+        .foregroundStyle(model.listening ? Color.white : Color.primary)
+        .background(
+          model.listening ? Color.accentColor : Color.primary.opacity(0.07), in: Capsule())
       }.buttonStyle(.plain).accessibilityLabel(
         model.listening ? "Finish command" : "Start voice command"
       )
@@ -153,14 +179,22 @@ struct PanelView: View {
 
   @ViewBuilder private var examples: some View {
     let options =
-      model.focus?.editor == true
-      ? ["Mark this frame", "Set in point", "Show me Export"]
-      : ["Open Finder", "Show numbers", "Ask how to zoom"]
+      Trial.markerLab
+      ? ["Mark this frame"]
+      : Trial.enabled
+        ? ["Set in point", "Set out point", "Mark this frame"]
+        : model.focus?.editor == true
+          ? ["Mark this frame", "Set in point", "Show me Export"]
+          : ["Open Finder", "Show numbers", "Ask how to zoom"]
     HStack(spacing: 8) {
       ForEach(options, id: \.self) { phrase in
         Button {
-          model.entry = phrase
-          input = true
+          if Trial.enabled {
+            model.send(phrase)
+          } else {
+            model.entry = phrase
+            input = true
+          }
         } label: {
           HStack(spacing: 5) {
             Text(phrase)
@@ -230,13 +264,24 @@ struct PanelView: View {
         } else if !model.settings {
           Image(systemName: "waveform").font(.system(size: 13))
           Text(model.speech.displayName).lineLimit(1)
-          if model.guide { Text("· Guide") }
+          if Trial.markerLab { Text("· Resolve API") } else if model.guide { Text("· Guide") }
         } else {
           Text("On device").fontWeight(.medium)
         }
         Spacer(minLength: 8)
         if model.settings {
-          Button("Quit CueJet") { NSApp.terminate(nil) }.buttonStyle(.plain)
+          Button(Trial.standalone ? "Quit Marker Lab" : "Quit CueJet") { NSApp.terminate(nil) }
+            .buttonStyle(.plain)
+        } else if needsResolve {
+          Text("Microphone off")
+        } else if Trial.enabled && !Trial.markerLab && !model.access && !model.listening
+          && !model.working
+          && model.focus?.bundle == "com.blackmagic-design.DaVinciResolve" && !model.practice
+        {
+          Button(model.needsAccessSettings ? "Open Settings…" : "Allow Resolve…") {
+            model.requestAX()
+          }.buttonStyle(.bordered)
+            .foregroundStyle(.primary)
         } else if let ms = model.elapsed {
           if model.canSavePhrase {
             let original = model.entry
@@ -252,7 +297,7 @@ struct PanelView: View {
         } else if !model.entry.isEmpty && !model.working {
           Button(model.practice ? "Check  ↵" : "Run  ↵") { model.send() }.buttonStyle(.plain)
             .foregroundStyle(.primary)
-        } else if !model.working {
+        } else if !model.working && model.shortcutIssue.isEmpty {
           Text("Hold ⌥⇧V to talk").font(.system(size: 12, weight: .medium))
         }
       }.font(.system(size: 12)).foregroundStyle(.secondary).padding(.horizontal, 20).padding(
@@ -323,14 +368,23 @@ struct PanelView: View {
       toggle(
         "Read visible labels", "Use on-device OCR in one app window when a label is missing.",
         $model.useOCR)
-      Text("Choose which apps CueJet may control under \(ControlAccess.displayName).")
-        .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(
-          horizontal: false, vertical: true)
+      Text(
+        Trial.markerLab
+          ? "This marker test uses Resolve’s local scripting interface."
+          : "Choose which apps CueJet may control under \(ControlAccess.displayName)."
+      )
+      .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(
+        horizontal: false, vertical: true)
       HStack {
-        Button(model.access ? "Manage app control…" : "Allow app control…") {
-          model.requestAX()
+        if !Trial.markerLab {
+          Button(
+            model.needsAccessSettings
+              ? "Open Settings…" : model.access ? "Manage app control…" : "Allow app control…"
+          ) {
+            model.requestAX()
+          }
         }
-        if model.useOCR {
+        if model.useOCR && !Trial.markerLab {
           Button("Screen Recording…") { model.openPreferences("Privacy_ScreenCapture") }
         }
         Spacer()

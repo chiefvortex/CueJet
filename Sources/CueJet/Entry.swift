@@ -6,7 +6,8 @@ import SwiftUI
 
 @MainActor
 final class CommandPanel: NSPanel {
-  override var canBecomeKey: Bool { true }
+  var takesKeyboardFocus = true
+  override var canBecomeKey: Bool { takesKeyboardFocus }
   override var canBecomeMain: Bool { false }
   var escape: () -> Void = {}
   var confirm: () -> Void = {}
@@ -116,7 +117,7 @@ final class Application: NSObject, NSApplicationDelegate {
       glyph?.isTemplate = true
       b.image = glyph
       b.setAccessibilityLabel("CueJet")
-      b.toolTip = "CueJet  ⌥⇧Space"
+      b.toolTip = Trial.markerLab ? "CueJet Marker Lab" : "CueJet  ⌥⇧Space"
       b.target = self
       b.action = #selector(toggle)
     }
@@ -124,6 +125,28 @@ final class Application: NSObject, NSApplicationDelegate {
     model.badges = { [weak self] frames in self?.number(frames) }
     model.point = { [weak self] box in self?.highlight(box) }
     model.refocus = { NotificationCenter.default.post(name: .cueFocus, object: nil) }
+    model.selectResolve = { [weak self] in
+      guard Trial.enabled, let self, !self.model.listening, !self.model.working else { return }
+      Trial.event("selectResolve")
+      guard
+        let target = NSRunningApplication.runningApplications(withBundleIdentifier: Trial.resolveID)
+          .first,
+        target.isActive || target.activate(options: [])
+      else {
+        self.model.note = "Open the blank timeline in Resolve first."
+        return
+      }
+      Task { @MainActor in
+        for _ in 0..<25 {
+          if target.isActive {
+            self.show()
+            return
+          }
+          try? await Task.sleep(for: .milliseconds(40))
+        }
+        self.model.note = "Select the Resolve window and press ⌥⇧Space."
+      }
+    }
     model.openPreferences = { [weak self] section in
       if let link = URL(
         string: "x-apple.systempreferences:com.apple.preference.security?" + section)
@@ -134,42 +157,80 @@ final class Application: NSObject, NSApplicationDelegate {
     }
     keys.invoke = { [weak self] id, down in
       guard let self else { return }
+      let pressedAt = Tick.now
       if id == 0 {
-        if down { self.toggle() }
+        if down {
+          Trial.event("palette", at: pressedAt)
+          self.presentCommand()
+        }
       } else if down && !self.keyHeld {
         self.keyHeld = true
         self.show()
-        self.model.startVoice()
+        self.model.startVoice(at: pressedAt)
       } else if !down, self.keyHeld {
         self.keyHeld = false
         self.model.stopVoice()
       }
     }
-    if !keys.start() {
-      model.shortcutIssue = "Shortcut in use. Click the menu bar icon to open CueJet."
+    let runningMainApp =
+      Trial.standalone
+      && !NSRunningApplication.runningApplications(
+        withBundleIdentifier: "dev.cuejet.app"
+      ).isEmpty
+    if runningMainApp || !keys.start() {
+      model.shortcutIssue =
+        Trial.markerLab
+        ? "The shortcut is in use. Click Speak here."
+        : "Shortcut in use. Click the menu bar icon to open CueJet."
     }
+    Trial.event("shortcuts", detail: model.shortcutIssue.isEmpty ? "ready" : "conflict")
+    Trial.checkPermissions { [weak self] bundle in self?.model.pendingAccessFor = bundle }
+    if let lab = model.markerLab { Task { await lab.warm() } }
     model.warm()
     model.populateApps()
-    if !CommandLine.arguments.contains("--quiet") { show() }
+    if !CommandLine.arguments.contains("--quiet") {
+      show(chooseTarget: Trial.markerLab && CommandLine.arguments.contains("--show-chooser"))
+    }
   }
   func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool
   {
-    show()
+    presentCommand()
     return true
   }
   func applicationWillTerminate(_ notification: Notification) {
     keys.stop()
+    model.markerLab?.close()
     model.reset()
   }
 
   @objc func toggle() {
-    if panel?.isVisible == true { model.close() } else { show() }
+    if panel?.isVisible == true, panel?.isOnActiveSpace == true, panel?.isKeyWindow == true {
+      model.close()
+    } else {
+      presentCommand()
+    }
   }
 
-  func show() {
+  func presentCommand() {
+    let current = Desktop.frontmost()
+    if let panel, panel.isVisible, panel.isOnActiveSpace,
+      model.focus == current || current?.pid == ProcessInfo.processInfo.processIdentifier
+    {
+      if NSApp.isHidden { NSApp.unhideWithoutActivation() }
+      panel.takesKeyboardFocus = true
+      panel.makeKeyAndOrderFront(nil)
+      panel.orderFrontRegardless()
+      model.refocus()
+      return
+    }
+    show()
+  }
+
+  func show(chooseTarget: Bool = false) {
+    if NSApp.isHidden { NSApp.unhideWithoutActivation() }
     let active = Desktop.frontmost()
     if active?.pid != ProcessInfo.processInfo.processIdentifier { previous = active }
-    model.begin(focus: previous)
+    model.begin(focus: chooseTarget ? nil : previous)
     let screen =
       NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) } ?? NSScreen.main
     let rect = screen?.visibleFrame ?? CGRect(x: 0, y: 0, width: 1000, height: 760)
@@ -183,7 +244,10 @@ final class Application: NSObject, NSApplicationDelegate {
       panel.level = .floating
       panel.isFloatingPanel = true
       panel.becomesKeyOnlyIfNeeded = false
-      panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
+      panel.collectionBehavior =
+        Trial.enabled
+        ? [.moveToActiveSpace, .fullScreenAuxiliary, .transient]
+        : [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
       panel.isReleasedWhenClosed = false
       panel.hidesOnDeactivate = false
       panel.isOpaque = false
@@ -201,8 +265,14 @@ final class Application: NSObject, NSApplicationDelegate {
       self.panel = panel
     }
     if let size = panel?.contentView?.fittingSize { resize(size) }
-    panel?.makeKeyAndOrderFront(nil)
-    model.refocus()
+    panel?.takesKeyboardFocus = !chooseTarget
+    if !chooseTarget { panel?.makeKeyAndOrderFront(nil) }
+    panel?.orderFrontRegardless()
+    if chooseTarget {
+      Trial.event("chooser", detail: panel?.isKeyWindow == true ? "key" : "passive")
+    } else {
+      model.refocus()
+    }
   }
   private func resize(_ size: CGSize) {
     guard let panel, size.height > 0 else { return }
@@ -270,8 +340,26 @@ final class Application: NSObject, NSApplicationDelegate {
     let args = CommandLine.arguments
     let app = NSApplication.shared
     app.setActivationPolicy(.accessory)
+    if args.contains("--check-resolve-lab") {
+      Task { @MainActor in
+        let lab = ResolveLab()
+        do {
+          _ = try await lab.preview(id: UUID())
+          lab.close()
+          print("Resolve marker preview verified. No marker sent.")
+          exit(0)
+        } catch {
+          lab.close()
+          print(error.localizedDescription)
+          exit(1)
+        }
+      }
+      app.run()
+      return
+    }
     if args.contains("--check") {
       print("CueJet ready")
+      if Trial.markerLab { print("Marker lab only") }
       print("Apple Intelligence", LocalReasoning.available)
       let expected = [
         ("Open Finder", "open.finder"), ("Open downloads", "folder.downloads"),
@@ -313,6 +401,7 @@ final class Application: NSObject, NSApplicationDelegate {
           let model = PanelModel(store: prefs)
           model.focus = Client(
             pid: 42, bundle: "com.blackmagic-design.DaVinciResolve", name: "DaVinci Resolve")
+          if args.contains("--choose-target") { model.focus = nil }
           model.settings = args[1] == "--settings-preview"
           model.modelInstalled = true
           model.speechReady = true

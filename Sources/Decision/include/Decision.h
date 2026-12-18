@@ -96,6 +96,12 @@ bool canDraft(uint32_t samples, uint32_t end, uint32_t prior, uint32_t attempts)
  */
 bool reusable(bool released, bool valid, uint32_t draft, uint32_t end);
 
+/* export replayDraft
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool replayDraft(uint32_t samples, uint32_t end, uint32_t prior, uint32_t attempts, bool original);
+
 /* export showReadiness
  * host obligations:
  *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
@@ -119,6 +125,60 @@ bool canAct(bool practice, bool sessionActive, bool cancelled);
  *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
  */
 bool canSavePhrase(bool practice, bool freeName, bool simple, bool timeline, uint32_t count);
+
+/* export trialReady
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool trialReady(bool resolve, bool supportedKey, bool inferred, bool practice);
+
+/* export intervalNS
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+uint64_t intervalNS(uint64_t begin, uint64_t end);
+
+/* export timedTrial
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool timedTrial(bool voice, bool matched, uint64_t began, uint64_t released, uint64_t preview, uint64_t confirmed, uint64_t dispatched, uint64_t observed);
+
+/* export measuredCommand
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool measuredCommand(uint64_t down, uint64_t listening, uint64_t up, uint64_t recognized);
+
+/* export measuredChange
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool measuredChange(uint64_t recognized, uint64_t preview, uint64_t baseline, uint64_t confirm, uint64_t posted, uint64_t readStart, uint64_t readEnd);
+
+/* export showAccessSettings
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool showAccessSettings(bool granted, bool requestedForTarget);
+
+/* export labCommit
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool labCommit(bool enabled, bool marker, bool approved, bool targetOK, bool sameSession, uint64_t elapsed);
+
+/* export editorProbe
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool editorProbe(bool typedOnly, bool matched, uint64_t start, uint64_t preview, uint64_t confirm, uint64_t posted, uint64_t effect);
+
+/* export primeDecoder
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool primeDecoder(bool loaded, bool current, bool busy, bool used, bool cancelled);
 
 #ifdef __cplusplus
 }

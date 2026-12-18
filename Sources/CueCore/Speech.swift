@@ -1,5 +1,6 @@
 import AVFoundation
 import CoreMedia
+import Decision
 import Foundation
 import Speech
 import Synchronization
@@ -17,7 +18,7 @@ public enum CueError: LocalizedError, Sendable {
 public enum Tick {
   public static var now: UInt64 { DispatchTime.now().uptimeNanoseconds }
   public static func ms(_ start: UInt64, _ end: UInt64 = now) -> Double {
-    Double(end >= start ? end - start : 0) / 1_000_000
+    Double(intervalNS(start, end)) / 1_000_000
   }
 }
 

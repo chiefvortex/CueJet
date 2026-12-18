@@ -14,6 +14,7 @@ app="$stage/CueJet.app"
 icons="$stage/CueJet.iconset"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$icons"
 cp Resources/Info.plist "$app/Contents/"
+cp Resources/ResolveMarker.py "$app/Contents/Resources/"
 cp "$products/CueJet" "$app/Contents/MacOS/"
 cp LICENSE "$app/Contents/Resources/CueJet-LICENSE"
 cp .build/checkouts/FluidAudio/LICENSE "$app/Contents/Resources/FluidAudio-LICENSE"
@@ -35,3 +36,22 @@ if [[ -e dist/CueJet.app ]]; then
 fi
 mv "$app" dist/CueJet.app
 printf 'Built %s/dist/CueJet.app\n' "$PWD"
+if [[ "${1:-}" == "--with-marker-lab" ]]; then
+  lab="$stage/CueJet Marker Lab.app"
+  ditto dist/CueJet.app "$lab"
+  info="$lab/Contents/Info.plist"
+  plutil -replace CFBundleIdentifier -string dev.cuejet.markerlab "$info"
+  plutil -replace CFBundleName -string "CueJet Marker Lab" "$info"
+  plutil -replace CFBundleDisplayName -string "CueJet Marker Lab" "$info"
+  plutil -remove NSScreenCaptureUsageDescription "$info"
+  plutil -lint "$info"
+  codesign --force --timestamp=none --options runtime --sign "${CUEJET_SIGN_IDENTITY:--}" \
+    --entitlements Resources/CueJet.entitlements "$lab"
+  codesign --verify --strict --verbose=2 "$lab"
+  "$lab/Contents/MacOS/CueJet" --check | grep -Fx 'Marker lab only'
+  if [[ -e "dist/CueJet Marker Lab.app" ]]; then
+    mv "dist/CueJet Marker Lab.app" "$stage/old-marker.app"
+  fi
+  mv "$lab" "dist/CueJet Marker Lab.app"
+  printf 'Built %s/dist/CueJet Marker Lab.app\n' "$PWD"
+fi

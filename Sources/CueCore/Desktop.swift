@@ -6,6 +6,7 @@ import Foundation
 public enum Operation: Sendable {
   case launch(URL)
   case command(Shortcut, UUID)
+  case resolveMarker(UUID, UInt64)
   case text(String, UUID)
   case highlight(Candidate)
   case press(Candidate, UUID)
@@ -23,11 +24,18 @@ public struct Plan: Sendable {
   public var review: Bool {
     Policy.needsReview(intent, voice: voice, inferred: inferred, verified: verified)
   }
+  public static func markerPreview(in client: Client, id: UUID, frame: UInt64, voice: Bool) -> Plan
+  {
+    Plan(
+      intent: .key(.marker), operation: .resolveMarker(id, frame), target: client,
+      created: Tick.now, voice: voice, inferred: false, verified: false)
+  }
   public var detail: String {
     switch operation {
     case .press(let item, _), .highlight(let item):
       return [target?.name, item.detail, item.label].compactMap { $0 }.joined(separator: "  ·  ")
     case .command, .text: return target?.name ?? "No active window"
+    case .resolveMarker(_, let frame): return "Resolve API · Voice test · Frame \(frame)"
     case .launch(let url): return url.lastPathComponent
     case .answer: return "On device"
     case .windowQuestion: return "Named buttons only"
@@ -178,6 +186,8 @@ public final class Desktop {
       throw CueError.message("The preview expired or the target changed. Ask again.")
     }
     switch plan.operation {
+    case .resolveMarker:
+      throw CueError.message("The marker lab cannot send keyboard shortcuts.")
     case .launch(let url):
       if url.pathExtension == "app" {
         let config = NSWorkspace.OpenConfiguration()

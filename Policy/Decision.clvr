@@ -125,16 +125,30 @@ law background_blocks_key(g: Bool,w: Bool,k: Bool,t: Bool): !allowKey(g,w,false,
 law timeline_keys_spare_text(g: Bool,w: Bool,f: Bool): !allowKey(g,w,f,true,true)
  proof by bv
 
-// 16 kHz PCM. Trigger after 96 ms of quiet. The draft can only be
+// 16 kHz PCM. Trigger after 32 ms of quiet. The draft can only be
 // consumed on release, with an unchanged last audible sample.
 export fun canDraft(samples: U32, end: U32, prior: U32, attempts: U32): Bool =
   samples <= 320000u32 && samples >= 4800u32 && end >= 1600u32 &&
-  end <= samples && samples - end >= 1536u32 && end != prior && attempts < 4u32
+  end <= samples && samples - end >= 512u32 && end != prior && attempts < 4u32
 
 export fun reusable(released: Bool, valid: Bool, draft: U32, end: U32): Bool =
   released && valid && end > 0u32 && draft == end
 
-law no_draft_before_pause(n: U32, e: U32, p: U32, a: U32): !canDraft(n,e,p,a) || (e <= n && n - e >= 1536u32)
+law no_draft_before_pause(n: U32, e: U32, p: U32, a: U32): !canDraft(n,e,p,a) || (e <= n && n - e >= 512u32)
+ proof by bv
+law short_pause_qualifies(): canDraft(4800u32,4288u32,0u32,0u32)
+ proof by bv
+law no_early_short_pause(): !canDraft(4800u32,4289u32,0u32,0u32)
+ proof by bv
+
+// The replay harness can also select the original 96 ms gate on identical buffers.
+export fun replayDraft(samples: U32, end: U32, prior: U32, attempts: U32, original: Bool): Bool =
+  canDraft(samples,end,prior,attempts) && (!original || samples - end >= 1536u32)
+law default_draft_unchanged(n:U32,e:U32,p:U32,a:U32): replayDraft(n,e,p,a,false) == canDraft(n,e,p,a)
+ proof by bv
+law original_pause_for_replay(n:U32,e:U32,p:U32,a:U32): !replayDraft(n,e,p,a,true) || (n >= e && n - e >= 1536u32)
+ proof by bv
+law original_gate_boundary(): replayDraft(4800u32,3264u32,0u32,0u32,true) && !replayDraft(4800u32,3265u32,0u32,0u32,true)
  proof by bv
 law one_draft_per_pause(n: U32, e: U32, p: U32, a: U32): !canDraft(n,e,p,a) || e != p
  proof by bv
@@ -196,4 +210,125 @@ law only_timeline_aliases(p: Bool,f: Bool,s: Bool,n: U32): !canSavePhrase(p,f,s,
 law phrase_limit(n: U32): !canSavePhrase(true,true,true,true,n) || n < 24u32
  proof by bv
 law space_for_last_phrase(): canSavePhrase(true,true,true,true,23u32)
+ proof by bv
+
+// Restrict optional live timing to a reviewed editor key in the intended client.
+export fun trialReady(resolve: Bool, supportedKey: Bool, inferred: Bool, practice: Bool): Bool =
+    resolve && supportedKey && !inferred && !practice
+
+export fun intervalNS(begin: U64, end: U64): U64 =
+    if (end < begin) { 0u64 } else { end - begin }
+
+law trial_only_resolve(k:Bool,i:Bool,p:Bool): !trialReady(false,k,i,p)
+ proof by bv
+law trial_only_named_keys(r:Bool,i:Bool,p:Bool): !trialReady(r,false,i,p)
+ proof by bv
+law trial_no_guesses(r:Bool,k:Bool,p:Bool): !trialReady(r,k,true,p)
+ proof by bv
+law trial_no_practice_actions(r:Bool,k:Bool,i:Bool): !trialReady(r,k,i,true)
+ proof by bv
+law trial_permitted(): trialReady(true,true,false,false)
+ proof by bv
+law no_time_underflow(b:U64,e:U64): b <= e || intervalNS(b,e) == 0u64
+ proof by bv
+law elapsed_matches_clock(b:U64,e:U64): e < b || intervalNS(b,e) + b == e
+ proof by bv
+
+// A sent key is not evidence that a timeline changed. An eligible trial needs
+// the matching post-confirmation observation on the same monotonic clock.
+export fun timedTrial(voice: Bool, matched: Bool, began: U64, released: U64, preview: U64, confirmed: U64, dispatched: U64, observed: U64): Bool =
+  voice && matched && began > 0u64 && began <= released && released <= preview &&
+  preview <= confirmed && confirmed <= dispatched && dispatched <= observed &&
+  observed - confirmed <= 2000000000u64
+
+law typed_trials_are_separate(b:U64,r:U64,p:U64,c:U64,d:U64,o:U64): !timedTrial(false,true,b,r,p,c,d,o)
+ proof by bv
+law no_credit_without_effect(b:U64,r:U64,p:U64,c:U64,d:U64,o:U64): !timedTrial(true,false,b,r,p,c,d,o)
+ proof by bv
+law ordered_voice_trial(b:U64,r:U64,p:U64,c:U64,d:U64,o:U64): !timedTrial(true,true,b,r,p,c,d,o) || (b <= r && r <= p && p <= c && c <= d && d <= o)
+ proof by bv
+law no_late_attribution(b:U64,r:U64,p:U64,c:U64,d:U64,o:U64): !timedTrial(true,true,b,r,p,c,d,o) || o - c <= 2000000000u64
+ proof by bv
+law admissible_voice_trial(): timedTrial(true,true,1u64,2u64,3u64,4u64,5u64,6u64)
+ proof by bv
+
+// Recognition can be timed even when the user has not yet granted editor control.
+export fun measuredCommand(down: U64, listening: U64, up: U64, recognized: U64): Bool =
+  down > 0u64 && down <= listening && listening <= up && up <= recognized
+
+// Capture a baseline during this preview, and start the successful read after dispatch.
+export fun measuredChange(recognized: U64, preview: U64, baseline: U64, confirm: U64, posted: U64, readStart: U64, readEnd: U64): Bool =
+  recognized <= preview && recognized <= baseline && baseline <= confirm &&
+  posted <= readStart && readStart <= readEnd
+
+law closed_mic_has_no_result(d:U64,u:U64,r:U64): !measuredCommand(d,0u64,u,r)
+ proof by bv
+law early_result_rejected(d:U64,l:U64,u:U64,r:U64): u <= r || !measuredCommand(d,l,u,r)
+ proof by bv
+law preview_cannot_precede_recognition(r:U64,p:U64,b:U64,c:U64,d:U64,s:U64,e:U64): !measuredChange(r,p,b,c,d,s,e) || r <= p
+ proof by bv
+law baseline_from_this_preview(r:U64,p:U64,b:U64,c:U64,d:U64,s:U64,e:U64): !measuredChange(r,p,b,c,d,s,e) || (r <= b && b <= c)
+ proof by bv
+law read_after_dispatch(r:U64,p:U64,b:U64,c:U64,d:U64,s:U64,e:U64): !measuredChange(r,p,b,c,d,s,e) || (d <= s && s <= e)
+ proof by bv
+law complete_measurement(): measuredCommand(1u64,2u64,3u64,4u64) && measuredChange(4u64,5u64,6u64,7u64,8u64,9u64,10u64)
+ proof by bv
+
+// A second click on a pending per-app request opens Settings instead of requesting again.
+export fun showAccessSettings(granted: Bool, requestedForTarget: Bool): Bool =
+  !granted && requestedForTarget
+law permitted_app_has_no_reminder(r:Bool): !showAccessSettings(true,r)
+ proof by bv
+law unresolved_request_opens_settings(): showAccessSettings(false,true)
+ proof by bv
+law no_previous_request(): !showAccessSettings(false,false)
+ proof by bv
+
+// The optional Resolve marker lab is selected at launch, never on a failed key.
+// The SDK helper also checks the live scratch timeline immediately before writing.
+export fun labCommit(enabled: Bool, marker: Bool, approved: Bool, targetOK: Bool, sameSession: Bool, elapsed: U64): Bool =
+  enabled && marker && approved && targetOK && sameSession && elapsed < 12000u64
+
+law lab_requires_opt_in(m:Bool,a:Bool,t:Bool,s:Bool,e:U64): !labCommit(false,m,a,t,s,e)
+ proof by bv
+law lab_marker_only(o:Bool,a:Bool,t:Bool,s:Bool,e:U64): !labCommit(o,false,a,t,s,e)
+ proof by bv
+law lab_needs_confirmation(o:Bool,m:Bool,t:Bool,s:Bool,e:U64): !labCommit(o,m,false,t,s,e)
+ proof by bv
+law lab_rechecks_target(o:Bool,m:Bool,a:Bool,s:Bool,e:U64): !labCommit(o,m,a,false,s,e)
+ proof by bv
+law lab_same_session(o:Bool,m:Bool,a:Bool,t:Bool,e:U64): !labCommit(o,m,a,t,false,e)
+ proof by bv
+law lab_short_expiry(o:Bool,m:Bool,a:Bool,t:Bool,s:Bool,e:U64): !labCommit(o,m,a,t,s,e) || e < 12000u64
+ proof by bv
+law lab_permitted(): labCommit(true,true,true,true,true,11999u64)
+ proof by bv
+
+// A manual preview can verify the editor independently. Never include it in voice timings.
+export fun editorProbe(typedOnly: Bool, matched: Bool, start: U64, preview: U64, confirm: U64, posted: U64, effect: U64): Bool =
+  typedOnly && matched && start > 0u64 && start <= preview && preview <= confirm &&
+  confirm <= posted && posted <= effect && effect - confirm <= 2000000000u64
+law editor_probe_requires_typing(m:Bool,t:U64,p:U64,c:U64,d:U64,e:U64): !editorProbe(false,m,t,p,c,d,e)
+ proof by bv
+law editor_probe_requires_read(q:Bool,t:U64,p:U64,c:U64,d:U64,e:U64): !editorProbe(q,false,t,p,c,d,e)
+ proof by bv
+law ordered_editor_probe(q:Bool,m:Bool,t:U64,p:U64,c:U64,d:U64,e:U64): !editorProbe(q,m,t,p,c,d,e) || (t <= p && p <= c && c <= d && d <= e)
+ proof by bv
+law confirmed_editor_probe(): editorProbe(true,true,1u64,2u64,3u64,4u64,5u64)
+ proof by bv
+
+// Once per loaded model, an idle app can exercise the decoder with local zeroes.
+export fun primeDecoder(loaded: Bool, current: Bool, busy: Bool, used: Bool, cancelled: Bool): Bool =
+  loaded && current && !busy && !used && !cancelled
+law no_prime_without_model(c:Bool,b:Bool,u:Bool,x:Bool): !primeDecoder(false,c,b,u,x)
+ proof by bv
+law no_prime_stale(l:Bool,b:Bool,u:Bool,x:Bool): !primeDecoder(l,false,b,u,x)
+ proof by bv
+law no_prime_during_command(l:Bool,c:Bool,u:Bool,x:Bool): !primeDecoder(l,c,true,u,x)
+ proof by bv
+law prime_at_most_once(l:Bool,c:Bool,b:Bool,x:Bool): !primeDecoder(l,c,b,true,x)
+ proof by bv
+law no_prime_after_cancellation(l:Bool,c:Bool,b:Bool,u:Bool): !primeDecoder(l,c,b,u,true)
+ proof by bv
+law idle_prime_permitted(): primeDecoder(true,true,false,false,false)
  proof by bv

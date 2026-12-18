@@ -6,6 +6,19 @@ import Testing
 @testable import CueCore
 
 struct DraftTests {
+  @Test func primesOnlyWhenLoadedAndIdle() async {
+    #expect(primeDecoder(true, true, false, false, false))
+    #expect(!primeDecoder(false, true, false, false, false))
+    #expect(!primeDecoder(true, false, false, false, false))
+    #expect(!primeDecoder(true, true, true, false, false))
+    #expect(!primeDecoder(true, true, false, true, false))
+    #expect(!primeDecoder(true, true, false, false, true))
+    let engine = ParakeetSession(
+      directory: URL.temporaryDirectory.appending(path: UUID().uuidString))
+    #expect(!(await engine.primeIfIdle(current: true, busy: false)))
+    #expect(!(await engine.installed()))
+  }
+
   @Test func prefersReadyModelsOnly() {
     #expect(Policy.firstModel(v3: false, ultra: false) == nil)
     #expect(Policy.firstModel(v3: true, ultra: false) == .v3)
@@ -20,7 +33,12 @@ struct DraftTests {
   }
 
   @Test func silenceTimingIsBounded() {
-    #expect(!canDraft(4800, 3265, 0, 0))
+    #expect(!replayDraft(4800, 3265, 0, 0, true))
+    #expect(replayDraft(4800, 3264, 0, 0, true))
+    #expect(replayDraft(4800, 4288, 0, 0, false))
+    #expect(!replayDraft(4800, 4288, 0, 0, true))
+    #expect(!canDraft(4800, 4289, 0, 0))
+    #expect(canDraft(4800, 4288, 0, 0))
     #expect(canDraft(4800, 3264, 0, 0))
     #expect(!canDraft(4799, 1600, 0, 0))
     #expect(!canDraft(6000, 3000, 3000, 1))

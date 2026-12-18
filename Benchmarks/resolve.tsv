@@ -1,0 +1,15 @@
+key.markIn	Set in point
+key.markOut	Set out point
+key.marker	Mark this frame
+key.nextFrame	Next frame
+key.previousFrame	Previous frame
+key.markIn	Mark in
+key.markOut	Mark out
+key.marker	Add a marker
+key.nextFrame	One frame forward
+key.previousFrame	One frame back
+reject	Do not add a marker
+reject	Do not set in point
+reject	Do not set out point
+reject	Don't go to the next frame
+reject	Do not go back one frame

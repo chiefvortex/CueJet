@@ -35,10 +35,20 @@
  *   bool allowKey(bool v0_granted, bool v1_sameWindow, bool v2_focused, bool v3_editorKey, bool v4_editingText);
  *   bool canDraft(uint32_t v0_samples, uint32_t v1_end, uint32_t v2_prior, uint32_t v3_attempts);
  *   bool reusable(bool v0_released, bool v1_valid, uint32_t v2_draft, uint32_t v3_end);
+ *   bool replayDraft(uint32_t v0_samples, uint32_t v1_end, uint32_t v2_prior, uint32_t v3_attempts, bool v4_original);
  *   bool showReadiness(bool v0_current, bool v1_sameEngine, bool v2_cancelled);
  *   uint32_t starter(bool v0_hasV3, bool v1_hasUltra);
  *   bool canAct(bool v0_practice, bool v1_sessionActive, bool v2_cancelled);
  *   bool canSavePhrase(bool v0_practice, bool v1_freeName, bool v2_simple, bool v3_timeline, uint32_t v4_count);
+ *   bool trialReady(bool v0_resolve, bool v1_supportedKey, bool v2_inferred, bool v3_practice);
+ *   uint64_t intervalNS(uint64_t v0_begin, uint64_t v1_end);
+ *   bool timedTrial(bool v0_voice, bool v1_matched, uint64_t v2_began, uint64_t v3_released, uint64_t v4_preview, uint64_t v5_confirmed, uint64_t v6_dispatched, uint64_t v7_observed);
+ *   bool measuredCommand(uint64_t v0_down, uint64_t v1_listening, uint64_t v2_up, uint64_t v3_recognized);
+ *   bool measuredChange(uint64_t v0_recognized, uint64_t v1_preview, uint64_t v2_baseline, uint64_t v3_confirm, uint64_t v4_posted, uint64_t v5_readStart, uint64_t v6_readEnd);
+ *   bool showAccessSettings(bool v0_granted, bool v1_requestedForTarget);
+ *   bool labCommit(bool v0_enabled, bool v1_marker, bool v2_approved, bool v3_targetOK, bool v4_sameSession, uint64_t v5_elapsed);
+ *   bool editorProbe(bool v0_typedOnly, bool v1_matched, uint64_t v2_start, uint64_t v3_preview, uint64_t v4_confirm, uint64_t v5_posted, uint64_t v6_effect);
+ *   bool primeDecoder(bool v0_loaded, bool v1_current, bool v2_busy, bool v3_used, bool v4_cancelled);
  * Imported functions (to be provided by the embedder):
  *   (none)
  */
@@ -84,10 +94,20 @@ bool preferred(bool v0_oursOK, bool v1_otherOK, uint64_t v2_oursUS, uint64_t v3_
 bool allowKey(bool v0_granted, bool v1_sameWindow, bool v2_focused, bool v3_editorKey, bool v4_editingText);
 bool canDraft(uint32_t v0_samples, uint32_t v1_end, uint32_t v2_prior, uint32_t v3_attempts);
 bool reusable(bool v0_released, bool v1_valid, uint32_t v2_draft, uint32_t v3_end);
+bool replayDraft(uint32_t v0_samples, uint32_t v1_end, uint32_t v2_prior, uint32_t v3_attempts, bool v4_original);
 bool showReadiness(bool v0_current, bool v1_sameEngine, bool v2_cancelled);
 uint32_t starter(bool v0_hasV3, bool v1_hasUltra);
 bool canAct(bool v0_practice, bool v1_sessionActive, bool v2_cancelled);
 bool canSavePhrase(bool v0_practice, bool v1_freeName, bool v2_simple, bool v3_timeline, uint32_t v4_count);
+bool trialReady(bool v0_resolve, bool v1_supportedKey, bool v2_inferred, bool v3_practice);
+uint64_t intervalNS(uint64_t v0_begin, uint64_t v1_end);
+bool timedTrial(bool v0_voice, bool v1_matched, uint64_t v2_began, uint64_t v3_released, uint64_t v4_preview, uint64_t v5_confirmed, uint64_t v6_dispatched, uint64_t v7_observed);
+bool measuredCommand(uint64_t v0_down, uint64_t v1_listening, uint64_t v2_up, uint64_t v3_recognized);
+bool measuredChange(uint64_t v0_recognized, uint64_t v1_preview, uint64_t v2_baseline, uint64_t v3_confirm, uint64_t v4_posted, uint64_t v5_readStart, uint64_t v6_readEnd);
+bool showAccessSettings(bool v0_granted, bool v1_requestedForTarget);
+bool labCommit(bool v0_enabled, bool v1_marker, bool v2_approved, bool v3_targetOK, bool v4_sameSession, uint64_t v5_elapsed);
+bool editorProbe(bool v0_typedOnly, bool v1_matched, uint64_t v2_start, uint64_t v3_preview, uint64_t v4_confirm, uint64_t v5_posted, uint64_t v6_effect);
+bool primeDecoder(bool v0_loaded, bool v1_current, bool v2_busy, bool v3_used, bool v4_cancelled);
 
 /* Flow function route */
 uint32_t route(uint32_t v0_exact, uint32_t v1_suggestions, bool v2_stale, bool v3_protected) {
@@ -479,7 +499,7 @@ bool canDraft(uint32_t v0_samples, uint32_t v1_end, uint32_t v2_prior, uint32_t 
   }
   if (v9_and) {
     v13_t = v0_samples - v1_end;
-    v14_t = v13_t >= 1536u;
+    v14_t = v13_t >= 512u;
     v11_and = v14_t;
   } else {
     v11_and = 0u;
@@ -524,6 +544,36 @@ bool reusable(bool v0_released, bool v1_valid, uint32_t v2_draft, uint32_t v3_en
     v7_and = 0u;
   }
   return v7_and;
+}
+
+/* Flow function replayDraft */
+bool replayDraft(uint32_t v0_samples, uint32_t v1_end, uint32_t v2_prior, uint32_t v3_attempts, bool v4_original) {
+  bool v5_call = 0;
+  bool v6_and = 0;
+  bool v7_t = 0;
+  bool v8_or = 0;
+  bool v9_ovf = 0;
+  uint32_t v10_t = 0;
+  bool v11_t = 0;
+  v5_call = canDraft(v0_samples, v1_end, v2_prior, v3_attempts);
+  if (v5_call) {
+    v7_t = !(uint32_t)v4_original;
+    if (v7_t) {
+      v8_or = 1u;
+    } else {
+      v10_t = v0_samples - v1_end;
+      v9_ovf = v0_samples < v1_end;
+      v11_t = v10_t >= 1536u;
+      if (v9_ovf) {
+        __builtin_trap(); /* overflow */
+      }
+      v8_or = v11_t;
+    }
+    v6_and = v8_or;
+  } else {
+    v6_and = 0u;
+  }
+  return v6_and;
 }
 
 /* Flow function showReadiness */
@@ -612,4 +662,331 @@ bool canSavePhrase(bool v0_practice, bool v1_freeName, bool v2_simple, bool v3_t
     v8_and = 0u;
   }
   return v8_and;
+}
+
+/* Flow function trialReady */
+bool trialReady(bool v0_resolve, bool v1_supportedKey, bool v2_inferred, bool v3_practice) {
+  bool v4_and = 0;
+  bool v5_and = 0;
+  bool v6_t = 0;
+  bool v7_and = 0;
+  bool v8_t = 0;
+  if (v0_resolve) {
+    v4_and = v1_supportedKey;
+  } else {
+    v4_and = 0u;
+  }
+  if (v4_and) {
+    v6_t = !(uint32_t)v2_inferred;
+    v5_and = v6_t;
+  } else {
+    v5_and = 0u;
+  }
+  if (v5_and) {
+    v8_t = !(uint32_t)v3_practice;
+    v7_and = v8_t;
+  } else {
+    v7_and = 0u;
+  }
+  return v7_and;
+}
+
+/* Flow function intervalNS */
+uint64_t intervalNS(uint64_t v0_begin, uint64_t v1_end) {
+  bool v2_t = 0;
+  uint64_t v3_ite = 0;
+  uint64_t v5_t = 0;
+  v2_t = v1_end < v0_begin;
+  if (v2_t) {
+    v3_ite = UINT64_C(0);
+  } else {
+    v5_t = v1_end - v0_begin;
+    v3_ite = v5_t;
+  }
+  return v3_ite;
+}
+
+/* Flow function timedTrial */
+bool timedTrial(bool v0_voice, bool v1_matched, uint64_t v2_began, uint64_t v3_released, uint64_t v4_preview, uint64_t v5_confirmed, uint64_t v6_dispatched, uint64_t v7_observed) {
+  bool v8_and = 0;
+  bool v9_and = 0;
+  bool v10_t = 0;
+  bool v11_and = 0;
+  bool v12_t = 0;
+  bool v13_and = 0;
+  bool v14_t = 0;
+  bool v15_and = 0;
+  bool v16_t = 0;
+  bool v17_and = 0;
+  bool v18_t = 0;
+  bool v19_and = 0;
+  bool v20_t = 0;
+  bool v21_and = 0;
+  uint64_t v23_t = 0;
+  bool v24_t = 0;
+  if (v0_voice) {
+    v8_and = v1_matched;
+  } else {
+    v8_and = 0u;
+  }
+  if (v8_and) {
+    v10_t = v2_began > UINT64_C(0);
+    v9_and = v10_t;
+  } else {
+    v9_and = 0u;
+  }
+  if (v9_and) {
+    v12_t = v2_began <= v3_released;
+    v11_and = v12_t;
+  } else {
+    v11_and = 0u;
+  }
+  if (v11_and) {
+    v14_t = v3_released <= v4_preview;
+    v13_and = v14_t;
+  } else {
+    v13_and = 0u;
+  }
+  if (v13_and) {
+    v16_t = v4_preview <= v5_confirmed;
+    v15_and = v16_t;
+  } else {
+    v15_and = 0u;
+  }
+  if (v15_and) {
+    v18_t = v5_confirmed <= v6_dispatched;
+    v17_and = v18_t;
+  } else {
+    v17_and = 0u;
+  }
+  if (v17_and) {
+    v20_t = v6_dispatched <= v7_observed;
+    v19_and = v20_t;
+  } else {
+    v19_and = 0u;
+  }
+  if (v19_and) {
+    v23_t = v7_observed - v5_confirmed;
+    v24_t = v23_t <= UINT64_C(0x77359400);
+    v21_and = v24_t;
+  } else {
+    v21_and = 0u;
+  }
+  return v21_and;
+}
+
+/* Flow function measuredCommand */
+bool measuredCommand(uint64_t v0_down, uint64_t v1_listening, uint64_t v2_up, uint64_t v3_recognized) {
+  bool v4_t = 0;
+  bool v5_and = 0;
+  bool v6_t = 0;
+  bool v7_and = 0;
+  bool v8_t = 0;
+  bool v9_and = 0;
+  bool v10_t = 0;
+  v4_t = v0_down > UINT64_C(0);
+  if (v4_t) {
+    v6_t = v0_down <= v1_listening;
+    v5_and = v6_t;
+  } else {
+    v5_and = 0u;
+  }
+  if (v5_and) {
+    v8_t = v1_listening <= v2_up;
+    v7_and = v8_t;
+  } else {
+    v7_and = 0u;
+  }
+  if (v7_and) {
+    v10_t = v2_up <= v3_recognized;
+    v9_and = v10_t;
+  } else {
+    v9_and = 0u;
+  }
+  return v9_and;
+}
+
+/* Flow function measuredChange */
+bool measuredChange(uint64_t v0_recognized, uint64_t v1_preview, uint64_t v2_baseline, uint64_t v3_confirm, uint64_t v4_posted, uint64_t v5_readStart, uint64_t v6_readEnd) {
+  bool v7_t = 0;
+  bool v8_and = 0;
+  bool v9_t = 0;
+  bool v10_and = 0;
+  bool v11_t = 0;
+  bool v12_and = 0;
+  bool v13_t = 0;
+  bool v14_and = 0;
+  bool v15_t = 0;
+  v7_t = v0_recognized <= v1_preview;
+  if (v7_t) {
+    v9_t = v0_recognized <= v2_baseline;
+    v8_and = v9_t;
+  } else {
+    v8_and = 0u;
+  }
+  if (v8_and) {
+    v11_t = v2_baseline <= v3_confirm;
+    v10_and = v11_t;
+  } else {
+    v10_and = 0u;
+  }
+  if (v10_and) {
+    v13_t = v4_posted <= v5_readStart;
+    v12_and = v13_t;
+  } else {
+    v12_and = 0u;
+  }
+  if (v12_and) {
+    v15_t = v5_readStart <= v6_readEnd;
+    v14_and = v15_t;
+  } else {
+    v14_and = 0u;
+  }
+  return v14_and;
+}
+
+/* Flow function showAccessSettings */
+bool showAccessSettings(bool v0_granted, bool v1_requestedForTarget) {
+  bool v2_t = 0;
+  bool v3_and = 0;
+  v2_t = !(uint32_t)v0_granted;
+  if (v2_t) {
+    v3_and = v1_requestedForTarget;
+  } else {
+    v3_and = 0u;
+  }
+  return v3_and;
+}
+
+/* Flow function labCommit */
+bool labCommit(bool v0_enabled, bool v1_marker, bool v2_approved, bool v3_targetOK, bool v4_sameSession, uint64_t v5_elapsed) {
+  bool v6_and = 0;
+  bool v7_and = 0;
+  bool v8_and = 0;
+  bool v9_and = 0;
+  bool v10_and = 0;
+  bool v11_t = 0;
+  if (v0_enabled) {
+    v6_and = v1_marker;
+  } else {
+    v6_and = 0u;
+  }
+  if (v6_and) {
+    v7_and = v2_approved;
+  } else {
+    v7_and = 0u;
+  }
+  if (v7_and) {
+    v8_and = v3_targetOK;
+  } else {
+    v8_and = 0u;
+  }
+  if (v8_and) {
+    v9_and = v4_sameSession;
+  } else {
+    v9_and = 0u;
+  }
+  if (v9_and) {
+    v11_t = v5_elapsed < UINT64_C(12000);
+    v10_and = v11_t;
+  } else {
+    v10_and = 0u;
+  }
+  return v10_and;
+}
+
+/* Flow function editorProbe */
+bool editorProbe(bool v0_typedOnly, bool v1_matched, uint64_t v2_start, uint64_t v3_preview, uint64_t v4_confirm, uint64_t v5_posted, uint64_t v6_effect) {
+  bool v7_and = 0;
+  bool v8_and = 0;
+  bool v9_t = 0;
+  bool v10_and = 0;
+  bool v11_t = 0;
+  bool v12_and = 0;
+  bool v13_t = 0;
+  bool v14_and = 0;
+  bool v15_t = 0;
+  bool v16_and = 0;
+  bool v17_t = 0;
+  bool v18_and = 0;
+  uint64_t v20_t = 0;
+  bool v21_t = 0;
+  if (v0_typedOnly) {
+    v7_and = v1_matched;
+  } else {
+    v7_and = 0u;
+  }
+  if (v7_and) {
+    v9_t = v2_start > UINT64_C(0);
+    v8_and = v9_t;
+  } else {
+    v8_and = 0u;
+  }
+  if (v8_and) {
+    v11_t = v2_start <= v3_preview;
+    v10_and = v11_t;
+  } else {
+    v10_and = 0u;
+  }
+  if (v10_and) {
+    v13_t = v3_preview <= v4_confirm;
+    v12_and = v13_t;
+  } else {
+    v12_and = 0u;
+  }
+  if (v12_and) {
+    v15_t = v4_confirm <= v5_posted;
+    v14_and = v15_t;
+  } else {
+    v14_and = 0u;
+  }
+  if (v14_and) {
+    v17_t = v5_posted <= v6_effect;
+    v16_and = v17_t;
+  } else {
+    v16_and = 0u;
+  }
+  if (v16_and) {
+    v20_t = v6_effect - v4_confirm;
+    v21_t = v20_t <= UINT64_C(0x77359400);
+    v18_and = v21_t;
+  } else {
+    v18_and = 0u;
+  }
+  return v18_and;
+}
+
+/* Flow function primeDecoder */
+bool primeDecoder(bool v0_loaded, bool v1_current, bool v2_busy, bool v3_used, bool v4_cancelled) {
+  bool v5_and = 0;
+  bool v6_and = 0;
+  bool v7_t = 0;
+  bool v8_and = 0;
+  bool v9_t = 0;
+  bool v10_and = 0;
+  bool v11_t = 0;
+  if (v0_loaded) {
+    v5_and = v1_current;
+  } else {
+    v5_and = 0u;
+  }
+  if (v5_and) {
+    v7_t = !(uint32_t)v2_busy;
+    v6_and = v7_t;
+  } else {
+    v6_and = 0u;
+  }
+  if (v6_and) {
+    v9_t = !(uint32_t)v3_used;
+    v8_and = v9_t;
+  } else {
+    v8_and = 0u;
+  }
+  if (v8_and) {
+    v11_t = !(uint32_t)v4_cancelled;
+    v10_and = v11_t;
+  } else {
+    v10_and = 0u;
+  }
+  return v10_and;
 }

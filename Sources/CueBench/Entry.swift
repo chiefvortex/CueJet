@@ -57,8 +57,9 @@ struct Report: Codable {
     cuebench buttons [count]    Test a separate offscreen macOS window
     cuebench fixture            Show a harmless window for a manual comparison
     cuebench routes [tsv]       Check the command parser on typed phrases
-    cuebench voice <folder> [v3|ultra|v2|apple] [--locale en_IN] [--tsv path] [--model path] [--json path] [--buttons] [--paced] [--draft] [--wav] [--warm clip]
+    cuebench voice <folder> [v3|ultra|v2|apple] [--locale en_IN] [--tsv path] [--model path] [--json path] [--buttons] [--paced] [--draft [--original-pause]] [--wav] [--warm clip|--prime]
     cuebench compare <tsv>     Score measured paired attempts, including wrong answers
+    cuebench resolve <events.tsv> <observations.jsonl>  Check real Resolve outcomes
     cuebench report [folder]   Check the paired replay data and calculate timings
     cuebench install [v3|ultra] Download one selected speech model
     cuebench local              Check optional on-device language model routing
@@ -101,6 +102,12 @@ struct Report: Codable {
       try await voice(args)
     case "report":
       try replayReport(folder: URL(filePath: args.count > 1 ? args[1] : "Docs/results"))
+    case "resolve":
+      guard args.count == 3 else { throw CueError.message(usage) }
+      let report = try ResolveReport(
+        events: String(contentsOfFile: args[1], encoding: .utf8),
+        observations: String(contentsOfFile: args[2], encoding: .utf8))
+      print(report.report)
     case "compare":
       guard args.count == 2 else { throw CueError.message(usage) }
       let pairs = try PairedScore(tsv: String(contentsOfFile: args[1], encoding: .utf8))
@@ -141,6 +148,9 @@ struct Report: Codable {
     if args.contains("--draft") && (!args.contains("--paced") || source == "apple") {
       throw CueError.message("Use --draft with --paced and a Parakeet model.")
     }
+    if args.contains("--original-pause") && !args.contains("--draft") {
+      throw CueError.message("Use --original-pause only with --paced --draft.")
+    }
     let model = opt("--model").map { URL(filePath: $0) }
     let engine = ParakeetSession(model: ParakeetModel(rawValue: source) ?? .v3, directory: model)
     let cases = try Case.load(opt("--tsv") ?? "Benchmarks/voice.tsv")
@@ -158,6 +168,14 @@ struct Report: Codable {
     let parser = CommandParser.standard
     let start = Tick.now
     if source != "apple" { try await engine.prepare() }
+    if args.contains("--prime") {
+      guard source != "apple", !args.contains("--warm") else {
+        throw CueError.message("Use --prime alone with a Parakeet model.")
+      }
+      guard await engine.primeIfIdle(current: true, busy: false) else {
+        throw CueError.message("Decoder warm-up did not complete.")
+      }
+    }
     let load = Tick.ms(start)
     if let warm = opt("--warm"), source != "apple" {
       _ = try await engine.transcribe(samples: LocalMic.samples(from: URL(filePath: warm)))
@@ -178,7 +196,8 @@ struct Report: Codable {
           t = Tick.now - UInt64(response.tailMS * 1e6)
         } else if args.contains("--paced") {
           let response = try await LocalMic.replay(
-            path, engine: engine, drafts: args.contains("--draft"))
+            path, engine: engine, drafts: args.contains("--draft"),
+            originalPause: args.contains("--original-pause"))
           result = response
           text = response.text
           t = response.release

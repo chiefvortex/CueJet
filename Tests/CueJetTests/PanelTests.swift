@@ -6,6 +6,43 @@ import Testing
 
 @MainActor
 struct PanelTests {
+  @Test func shortReplyDoesNotWaitForThePersistentHelperToExit() async throws {
+    let pipe = Pipe()
+    let writer = pipe.fileHandleForWriting
+    let fallback = Task.detached {
+      try? await Task.sleep(for: .milliseconds(800))
+      if !Task.isCancelled { try? writer.close() }
+    }
+    defer {
+      fallback.cancel()
+      try? writer.close()
+    }
+    try writer.write(contentsOf: Data("ready 356\n".utf8))
+    let began = Tick.now
+    let reply = try await ResolveLab.readReply(
+      pipe.fileHandleForReading, expecting: "ready", timeoutMS: 250)
+    #expect(reply == 356)
+    #expect(Tick.ms(began) < 250)
+  }
+
+  @Test func incompleteHelperReplyTimesOutAndFragmentedReplySucceeds() async throws {
+    let pipe = Pipe()
+    let reader = pipe.fileHandleForReading
+    let writer = pipe.fileHandleForWriting
+    try writer.write(contentsOf: Data("rea".utf8))
+    let second = Task { @MainActor in
+      try await Task.sleep(for: .milliseconds(5))
+      try writer.write(contentsOf: Data("dy 88\n".utf8))
+    }
+    let reply = try await ResolveLab.readReply(reader, expecting: "ready", timeoutMS: 300)
+    try await second.value
+    #expect(reply == 88)
+    try writer.write(contentsOf: Data("incomplete".utf8))
+    await #expect(throws: CueError.self) {
+      try await ResolveLab.readReply(reader, expecting: "observed", timeoutMS: 12)
+    }
+  }
+
   private func withPanel(_ check: @MainActor (PanelModel) async throws -> Void) async throws {
     let suite = "dev.cuejet.check." + UUID().uuidString
     let store = try #require(UserDefaults(suiteName: suite))
@@ -30,6 +67,22 @@ struct PanelTests {
       try await ready(panel)
       #expect(panel.plans.isEmpty)
       #expect(panel.note.hasPrefix("No match"))
+    }
+  }
+  @Test func settingsFallbackIsSpecificToTheRequestedApplication() async throws {
+    try await withPanel { panel in
+      let resolve = Client(pid: 1, bundle: "com.blackmagic-design.DaVinciResolve", name: "Resolve")
+      panel.focus = resolve
+      #expect(!panel.needsAccessSettings)
+      panel.pendingAccessFor = resolve.bundle
+      #expect(panel.needsAccessSettings)
+      panel.access = true
+      #expect(!panel.needsAccessSettings)
+      panel.access = false
+      panel.focus = Client(pid: 2, bundle: "com.apple.FinalCut", name: "Final Cut Pro")
+      #expect(!panel.needsAccessSettings)
+      panel.focus = nil
+      #expect(!panel.needsAccessSettings)
     }
   }
   @Test func voiceShowsReviewAndAnyEditInvalidatesIt() async throws {

@@ -1,0 +1,905 @@
+{
+  "observations" : [
+    {
+      "expected" : "open.resolve",
+      "ms" : 66.689706,
+      "resolved" : "reject",
+      "transcript" : "Open Davindry Resolved.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 40.974125,
+      "resolved" : "open.premiere",
+      "transcript" : "Open Premier Pro.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 36.388292,
+      "resolved" : "reject",
+      "transcript" : "Open FegMat.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 39.403292,
+      "resolved" : "open.codex",
+      "transcript" : "Open Codex.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.slack",
+      "ms" : 39.095292,
+      "resolved" : "reject",
+      "transcript" : "Switch that back.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 37.765959,
+      "resolved" : "reject",
+      "transcript" : "Open browser access.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 43.314209,
+      "resolved" : "reject",
+      "transcript" : "Launch up stadium.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.finder",
+      "ms" : 33.555125,
+      "resolved" : "open.finder",
+      "transcript" : "Show finder.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "folder.downloads",
+      "ms" : 34.633541,
+      "resolved" : "folder.downloads",
+      "transcript" : "Open downloads.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "folder.desktop",
+      "ms" : 46.442875,
+      "resolved" : "folder.desktop",
+      "transcript" : "Open my desktop folder.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 31.441083,
+      "resolved" : "reject",
+      "transcript" : "Next time.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 32.604,
+      "resolved" : "reject",
+      "transcript" : "Previous time.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.zoomIn",
+      "ms" : 31.373458,
+      "resolved" : "key.zoomIn",
+      "transcript" : "Zoom in.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.zoomOut",
+      "ms" : 31.641958,
+      "resolved" : "key.zoomOut",
+      "transcript" : "Zoom out.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 36.364541,
+      "resolved" : "key.find",
+      "transcript" : "Find on this page.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.undo",
+      "ms" : 34.519374,
+      "resolved" : "key.undo",
+      "transcript" : "undo that.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.newTab",
+      "ms" : 32.640209,
+      "resolved" : "reject",
+      "transcript" : "New time.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.play",
+      "ms" : 35.444416,
+      "resolved" : "key.play",
+      "transcript" : "Playtimeline.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 34.620042,
+      "resolved" : "reject",
+      "transcript" : "Set important.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 35.428583,
+      "resolved" : "reject",
+      "transcript" : "Set up point.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 31.8715,
+      "resolved" : "reject",
+      "transcript" : "At Marker.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "show.export",
+      "ms" : 38.695833,
+      "resolved" : "show.export",
+      "transcript" : "Show me export.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "show.save",
+      "ms" : 32.994959,
+      "resolved" : "show.dave",
+      "transcript" : "Where is Dave?",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "click.cancel",
+      "ms" : 38.144833,
+      "resolved" : "click.console",
+      "transcript" : "Click console.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 34.812708,
+      "resolved" : "click.preview",
+      "transcript" : "Click preview.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 35.926917,
+      "resolved" : "click.library",
+      "transcript" : "Click library.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "click.details",
+      "ms" : 34.989167,
+      "resolved" : "reject",
+      "transcript" : "Express details.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "click.blue",
+      "ms" : 36.926792,
+      "resolved" : "reject",
+      "transcript" : "Click the button.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "stop",
+      "ms" : 24.059166,
+      "resolved" : "stop",
+      "transcript" : "Stop.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 39.519875,
+      "resolved" : "reject",
+      "transcript" : "Do not open a slack.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 41.951584,
+      "resolved" : "reject",
+      "transcript" : "Don't click save.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 48.485584,
+      "resolved" : "reject",
+      "transcript" : "If you see kettle, clear.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.resolve",
+      "ms" : 48.944792,
+      "resolved" : "reject",
+      "transcript" : "Open dive in she resolved.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 38.65875,
+      "resolved" : "reject",
+      "transcript" : "Open Demi Provo.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 37.4685,
+      "resolved" : "reject",
+      "transcript" : "Open Fidma.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 36.120417,
+      "resolved" : "open.codex",
+      "transcript" : "Open Codex.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.slack",
+      "ms" : 37.245291,
+      "resolved" : "reject",
+      "transcript" : "Switch my leg.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 38.769542,
+      "resolved" : "open.browseros",
+      "transcript" : "Open browser OS.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 37.48125,
+      "resolved" : "reject",
+      "transcript" : "Launch a zillion.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.finder",
+      "ms" : 33.87875,
+      "resolved" : "open.finder",
+      "transcript" : "Show Finder.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "folder.downloads",
+      "ms" : 32.727208,
+      "resolved" : "folder.downloads",
+      "transcript" : "Open downloads.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "folder.desktop",
+      "ms" : 46.703917,
+      "resolved" : "folder.desktop",
+      "transcript" : "Open my desktop folder.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 32.250208,
+      "resolved" : "key.nextTab",
+      "transcript" : "Next tab.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 31.918251,
+      "resolved" : "key.previousTab",
+      "transcript" : "Previous tab.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.zoomIn",
+      "ms" : 31.238333,
+      "resolved" : "key.zoomIn",
+      "transcript" : "Zoom in.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.zoomOut",
+      "ms" : 31.050416,
+      "resolved" : "key.zoomOut",
+      "transcript" : "Zoom out.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 35.11425,
+      "resolved" : "key.find",
+      "transcript" : "Find on this page.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.undo",
+      "ms" : 35.518459,
+      "resolved" : "reject",
+      "transcript" : "Don't do that.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.newTab",
+      "ms" : 30.556791,
+      "resolved" : "key.newTab",
+      "transcript" : "New tab.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.play",
+      "ms" : 33.737167,
+      "resolved" : "key.play",
+      "transcript" : "Play timeline.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 33.081,
+      "resolved" : "key.markIn",
+      "transcript" : "Set in point.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 35.791042,
+      "resolved" : "reject",
+      "transcript" : "Sit out point.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 31.182709,
+      "resolved" : "reject",
+      "transcript" : "Ed Marker.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "show.export",
+      "ms" : 34.585876,
+      "resolved" : "show.board",
+      "transcript" : "Show me the board.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "show.save",
+      "ms" : 34.10925,
+      "resolved" : "show.dave",
+      "transcript" : "Where is Dave?",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "click.cancel",
+      "ms" : 32.058083,
+      "resolved" : "click.cancel",
+      "transcript" : "Click cancel.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 35.265791,
+      "resolved" : "click.preview",
+      "transcript" : "Click preview.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 37.581083,
+      "resolved" : "click.library",
+      "transcript" : "Click library.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "click.details",
+      "ms" : 36.227667,
+      "resolved" : "reject",
+      "transcript" : "Chris Details.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "click.blue",
+      "ms" : 42.341208,
+      "resolved" : "click.belly dungeon",
+      "transcript" : "Click the belly dungeon.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "stop",
+      "ms" : 28.15225,
+      "resolved" : "stop",
+      "transcript" : "Stop.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 37.733834,
+      "resolved" : "reject",
+      "transcript" : "Do not open Slack.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 38.160875,
+      "resolved" : "reject",
+      "transcript" : "Don't click save.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 47.744334,
+      "resolved" : "reject",
+      "transcript" : "If you see cancel, click it.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.resolve",
+      "ms" : 44.105792,
+      "resolved" : "reject",
+      "transcript" : "Open the Virji resolve.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 36.903459,
+      "resolved" : "reject",
+      "transcript" : "Open Prime Pro Pro.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 33.659583,
+      "resolved" : "open.figma",
+      "transcript" : "Open figma.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 33.618291,
+      "resolved" : "open.codex",
+      "transcript" : "Open Codex.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.slack",
+      "ms" : 36.96725,
+      "resolved" : "reject",
+      "transcript" : "Switch glass pack.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 38.20975,
+      "resolved" : "reject",
+      "transcript" : "Open browser, Rose.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 37.63575,
+      "resolved" : "reject",
+      "transcript" : "Launched a radio.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.finder",
+      "ms" : 33.541458,
+      "resolved" : "open.finder",
+      "transcript" : "Show finder.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "folder.downloads",
+      "ms" : 33.488207,
+      "resolved" : "folder.downloads",
+      "transcript" : "Open downloads.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "folder.desktop",
+      "ms" : 44.348292,
+      "resolved" : "folder.desktop",
+      "transcript" : "Open my desktop folder.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 31.621833,
+      "resolved" : "reject",
+      "transcript" : "Next time.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 33.123249,
+      "resolved" : "reject",
+      "transcript" : "Previous time.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.zoomIn",
+      "ms" : 30.939542,
+      "resolved" : "key.zoomIn",
+      "transcript" : "Zoom in.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.zoomOut",
+      "ms" : 31.01775,
+      "resolved" : "key.zoomOut",
+      "transcript" : "Zoom out.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 35.632917,
+      "resolved" : "key.find",
+      "transcript" : "Find on this page.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.undo",
+      "ms" : 34.035166,
+      "resolved" : "key.undo",
+      "transcript" : "undo that.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.newTab",
+      "ms" : 29.849,
+      "resolved" : "reject",
+      "transcript" : "New time.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.play",
+      "ms" : 31.976125,
+      "resolved" : "key.play",
+      "transcript" : "Play timeline.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 32.922041,
+      "resolved" : "key.markIn",
+      "transcript" : "Set in point.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 32.967749,
+      "resolved" : "key.markOut",
+      "transcript" : "Set out point.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 31.596833,
+      "resolved" : "reject",
+      "transcript" : "Add my...",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "show.export",
+      "ms" : 35.460959,
+      "resolved" : "show.export",
+      "transcript" : "Show me export.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "show.save",
+      "ms" : 35.743875,
+      "resolved" : "show.a save",
+      "transcript" : "Where is a save?",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "click.cancel",
+      "ms" : 32.5575,
+      "resolved" : "click.cancel",
+      "transcript" : "Click cancel.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 34.832458,
+      "resolved" : "click.preview",
+      "transcript" : "Click preview.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 33.048749,
+      "resolved" : "click.library",
+      "transcript" : "Click library.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "click.details",
+      "ms" : 33.769792,
+      "resolved" : "click.details",
+      "transcript" : "Press details.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "click.blue",
+      "ms" : 37.897417,
+      "resolved" : "reject",
+      "transcript" : "Click the button.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "stop",
+      "ms" : 24.892582,
+      "resolved" : "stop",
+      "transcript" : "Stop.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 37.410458,
+      "resolved" : "reject",
+      "transcript" : "Do not open Slack.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 38.580583,
+      "resolved" : "reject",
+      "transcript" : "Don't slick say.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 46.143333,
+      "resolved" : "reject",
+      "transcript" : "If you see a real ticket.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.resolve",
+      "ms" : 42.23625,
+      "resolved" : "open.resolve",
+      "transcript" : "Open da Vinci Resolve.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 43.148959,
+      "resolved" : "reject",
+      "transcript" : "Open premiere Provo.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 35.976917,
+      "resolved" : "open.figma",
+      "transcript" : "Open Figma.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 35.168416,
+      "resolved" : "open.codex",
+      "transcript" : "Open Codex.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.slack",
+      "ms" : 34.912834,
+      "resolved" : "open.slack",
+      "transcript" : "Switch to Slack.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 38.235166,
+      "resolved" : "reject",
+      "transcript" : "Open browser, yes.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 37.722292,
+      "resolved" : "open.obsidian",
+      "transcript" : "Launch Obsidian.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.finder",
+      "ms" : 33.335041,
+      "resolved" : "open.finder",
+      "transcript" : "Showfinder.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "folder.downloads",
+      "ms" : 33.828375,
+      "resolved" : "folder.downloads",
+      "transcript" : "Open downloads.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "folder.desktop",
+      "ms" : 44.515958,
+      "resolved" : "reject",
+      "transcript" : "Open my desktop shoulder.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 31.509667,
+      "resolved" : "key.nextTab",
+      "transcript" : "Next tab.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 33.0975,
+      "resolved" : "key.previousTab",
+      "transcript" : "Previous tab.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.zoomIn",
+      "ms" : 30.62525,
+      "resolved" : "key.zoomIn",
+      "transcript" : "Zoom in.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.zoomOut",
+      "ms" : 30.764208,
+      "resolved" : "key.zoomOut",
+      "transcript" : "Zoom out.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 35.4275,
+      "resolved" : "key.find",
+      "transcript" : "Find on this page.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.undo",
+      "ms" : 34.617167,
+      "resolved" : "reject",
+      "transcript" : "Don't do that.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.newTab",
+      "ms" : 30.174792,
+      "resolved" : "key.newTab",
+      "transcript" : "New tab.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.play",
+      "ms" : 33.650208,
+      "resolved" : "key.play",
+      "transcript" : "Playtimeline.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 32.171749,
+      "resolved" : "key.markIn",
+      "transcript" : "Set in point.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 33.200166,
+      "resolved" : "key.markOut",
+      "transcript" : "Set out point.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 33.076375,
+      "resolved" : "key.marker",
+      "transcript" : "Add marker.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "show.export",
+      "ms" : 35.315334,
+      "resolved" : "show.export",
+      "transcript" : "Show me export.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "show.save",
+      "ms" : 33.187542,
+      "resolved" : "show.save",
+      "transcript" : "Where is save?",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "click.cancel",
+      "ms" : 34.591167,
+      "resolved" : "click.counsel",
+      "transcript" : "Click counsel.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 33.782249,
+      "resolved" : "click.preview",
+      "transcript" : "Click preview.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 33.707251,
+      "resolved" : "click.library",
+      "transcript" : "Click library.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "click.details",
+      "ms" : 34.245792,
+      "resolved" : "click.details",
+      "transcript" : "Press details.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "click.blue",
+      "ms" : 35.488999,
+      "resolved" : "reject",
+      "transcript" : "Click the button.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "stop",
+      "ms" : 28.109083,
+      "resolved" : "stop",
+      "transcript" : "Stop.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 37.605167,
+      "resolved" : "reject",
+      "transcript" : "Do not open Slack.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 37.785334,
+      "resolved" : "reject",
+      "transcript" : "Don't click save.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 50.952667,
+      "resolved" : "reject",
+      "transcript" : "If you see a cancel, click it.",
+      "voice" : "Samantha"
+    }
+  ],
+  "preparationMS" : 0.000333,
+  "source" : "apple",
+  "verifiedPressMS" : [
+
+  ]
+}

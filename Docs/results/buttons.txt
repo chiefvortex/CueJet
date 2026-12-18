@@ -1,0 +1,2 @@
+Start to first press, excluding process launch, ms 52.345625
+Typed -> test button Summary(n: 200, p50: 4.839125, p95: 8.240041, max: 30.46125)

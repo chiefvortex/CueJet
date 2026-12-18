@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleIdentifier</key><string>dev.cuejet.app</string>
+  <key>CFBundleName</key><string>CueJet</string>
+  <key>CFBundleDisplayName</key><string>CueJet</string>
+  <key>CFBundleExecutable</key><string>CueJet</string>
+  <key>CFBundleIconFile</key><string>CueJet</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>LSMinimumSystemVersion</key><string>26.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>Transcribe the command you speak when you start recording. Audio is processed on this Mac.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>Recognize local voice commands when Apple speech is selected.</string>
+  <key>NSScreenCaptureUsageDescription</key><string>Find a label in one visible app window using local OCR when you enable visible label reading.</string>
+</dict>
+</plist>

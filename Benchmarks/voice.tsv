@@ -1,0 +1,32 @@
+open.resolve	Open DaVinci Resolve
+open.premiere	Open Premiere Pro
+open.figma	Open Figma
+open.codex	Open Codex
+open.slack	Switch to Slack
+open.browseros	Open Browser OS
+open.obsidian	Launch Obsidian
+open.finder	Show Finder
+folder.downloads	Open downloads
+folder.desktop	Open my desktop folder
+key.nextTab	Next tab
+key.previousTab	Previous tab
+key.zoomIn	Zoom in
+key.zoomOut	Zoom out
+key.find	Find on this page
+key.undo	Undo that
+key.newTab	New tab
+key.play	Play timeline
+key.markIn	Set in point
+key.markOut	Set out point
+key.marker	Add marker
+show.export	Show me export
+show.save	Where is save
+click.cancel	Click cancel
+click.preview	Click preview
+click.library	Click library
+click.details	Press details
+click.blue	Click the blue button
+stop	Stop
+reject	Do not open Slack
+reject	Don't click save
+reject	If you see cancel click it

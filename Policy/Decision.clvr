@@ -1,0 +1,148 @@
+// The host supplies a fresh observation. Every decision is made again at commit.
+export fun route(exact: U32, suggestions: U32, stale: Bool, protected: Bool): U32 {
+    if (protected || stale) { 0u32 }
+    else { if (exact == 1u32) { 1u32 }
+    else { if (exact > 1u32 || suggestions > 0u32) { 2u32 } else { 0u32 } } }
+}
+
+export fun requiresReview(modifies: Bool, inferred: Bool, voice: Bool, verified: Bool): Bool {
+    modifies || inferred || (voice && !verified)
+}
+
+export fun canCommit(decision: U32, review: Bool, approved: Bool, current: Bool, cancelled: Bool): Bool {
+    decision == 1u32 && current && !cancelled && (!review || approved)
+}
+
+export fun withinBudget(elapsed: U64, limit: U64, count: U32, cap: U32): Bool {
+    elapsed < limit && count < cap
+}
+
+export fun rank(exact: Bool, prefix: Bool, words: Bool, substring: Bool): U32 {
+    if (exact) { 100u32 } else { if (prefix) { 80u32 } else { if (words) { 65u32 } else { if (substring) { 40u32 } else { 0u32 } } } }
+}
+
+law protected_stops(x: U32, y: U32, s: Bool): route(x,y,s,true) == 0u32
+ proof by bv
+law stale_stops(x: U32, y: U32, p: Bool): route(x,y,true,p) == 0u32
+ proof by bv
+law unique_ready(y: U32): route(1u32,y,false,false) == 1u32
+ proof by bv
+law ambiguous_never_runs(x: U32, y: U32): (route(x,y,false,false) == 1u32) == (x == 1u32)
+ proof by bv
+law suggestions_only(y: U32): y == 0u32 || route(0u32,y,false,false) == 2u32
+ proof by bv
+law modifications_reviewed(i: Bool, v: Bool, a: Bool): requiresReview(true,i,v,a)
+ proof by bv
+law inferred_reviewed(m: Bool, v: Bool, a: Bool): requiresReview(m,true,v,a)
+ proof by bv
+law uncertain_voice_reviewed(m: Bool,i: Bool): requiresReview(m,i,true,false)
+ proof by bv
+law no_branch_without_match(d: U32,r: Bool,a: Bool): d == 1u32 || !canCommit(d,r,a,true,false)
+ proof by bv
+law no_stale_commit(d: U32,r: Bool,a: Bool): !canCommit(d,r,a,false,false)
+ proof by bv
+law no_cancelled_commit(d: U32,r: Bool,a: Bool,c: Bool): !canCommit(d,r,a,c,true)
+ proof by bv
+law approval_required(d: U32): !canCommit(d,true,false,true,false)
+ proof by bv
+law approved_can_commit(): canCommit(1u32,true,true,true,false)
+ proof by bv
+law exact_wins(p: Bool,w: Bool,s: Bool): rank(true,p,w,s) > rank(false,p,w,s)
+ proof by bv
+law bounded_search(t: U64,n: U32,cap: U32): !withinBudget(t,t,n,cap)
+ proof by bv
+law no_overrun(t: U64,end: U64,n: U32): !withinBudget(t,end,n,n)
+ proof by bv
+
+export fun canTarget(sameProcess: Bool, sameBundle: Bool, blocked: Bool, elapsedMS: U64): Bool =
+  sameProcess && sameBundle && !blocked && elapsedMS < 12000u64
+
+export fun voiceSize(samples: U32): Bool = samples >= 1600u32 && samples <= 320000u32
+
+export fun allowPress(accessible: Bool, active: Bool, matches: Bool, permitted: Bool): Bool =
+  accessible && active && matches && permitted
+
+export fun percentileIndex(n: U32, percentile: U32): U32 {
+  if (n == 0u32 || percentile == 0u32) { 0u32 }
+  else { if (percentile >= 100u32 || n > 10000000u32) { n - 1u32 }
+         else { (n * percentile + 99u32) / 100u32 - 1u32 } }
+}
+
+law no_target_drift(b: Bool,p: Bool,t: U64): !canTarget(false,b,p,t)
+ proof by bv
+law no_app_swap(b: Bool,p: Bool,t: U64): !canTarget(b,false,p,t)
+ proof by bv
+law protected_never_receives(t: U64): !canTarget(true,true,true,t)
+ proof by bv
+law stale_preview_expires(t: U64): t < 12000u64 || !canTarget(true,true,false,t)
+ proof by bv
+law bounded_voice(n: U32): !voiceSize(n) || (n >= 1600u32 && n <= 320000u32)
+ proof by bv
+law no_ocr_press(a: Bool,m: Bool,p: Bool): !allowPress(false,a,m,p)
+ proof by bv
+law no_label_change(a: Bool,b: Bool,p: Bool): !allowPress(a,b,false,p)
+ proof by bv
+law disabled_stops(a: Bool,b: Bool,m: Bool): !allowPress(a,b,m,false)
+ proof by bv
+law percentile_edges(n: U32): percentileIndex(n,0u32) == 0u32
+ proof by bv
+law nearest_rank(): percentileIndex(20u32,95u32) == 18u32 && percentileIndex(2u32,50u32) == 0u32
+ proof by bv
+
+export fun canInfer(enabled: Bool, denied: Bool, complex: Bool, bounded: Bool): Bool =
+  enabled && !denied && !complex && bounded
+
+law no_negation_proposal(a: Bool,c: Bool,b: Bool): !canInfer(a,true,c,b)
+ proof by bv
+law no_compound_proposal(a: Bool,d: Bool,b: Bool): !canInfer(a,d,true,b)
+ proof by bv
+law inference_opt_in(d: Bool,c: Bool,b: Bool): !canInfer(false,d,c,b)
+ proof by bv
+
+// Scores are per identical request pair. Inputs are integer microseconds.
+export fun preferred(oursOK: Bool, otherOK: Bool, oursUS: U64, otherUS: U64): Bool =
+  oursOK && (!otherOK || oursUS < otherUS)
+
+law wrong_is_never_a_win(theirs: Bool, a: U64, b: U64): !preferred(false,theirs,a,b)
+ proof by bv
+law accuracy_beats_speed(a: U64, b: U64): preferred(true,false,a,b)
+ proof by bv
+law ties_are_neutral(t: U64): !preferred(true,true,t,t)
+ proof by bv
+law only_one_winner(a: U64, b: U64, c: Bool, d: Bool): !(preferred(c,d,a,b) && preferred(d,c,b,a))
+ proof by bv
+
+// A permission for one app is never consent for another. Key previews bind to a window.
+export fun allowKey(granted: Bool, sameWindow: Bool, focused: Bool, editorKey: Bool, editingText: Bool): Bool =
+  granted && sameWindow && focused && !(editorKey && editingText)
+
+law needs_target_permission(w: Bool,f: Bool,k: Bool,t: Bool): !allowKey(false,w,f,k,t)
+ proof by bv
+law stale_window_blocks_key(g: Bool,f: Bool,k: Bool,t: Bool): !allowKey(g,false,f,k,t)
+ proof by bv
+law background_blocks_key(g: Bool,w: Bool,k: Bool,t: Bool): !allowKey(g,w,false,k,t)
+ proof by bv
+law timeline_keys_spare_text(g: Bool,w: Bool,f: Bool): !allowKey(g,w,f,true,true)
+ proof by bv
+
+// 16 kHz PCM. Trigger after 96 ms of quiet. The draft can only be
+// consumed on release, with an unchanged last audible sample.
+export fun canDraft(samples: U32, end: U32, prior: U32, attempts: U32): Bool =
+  samples <= 320000u32 && samples >= 4800u32 && end >= 1600u32 &&
+  end <= samples && samples - end >= 1536u32 && end != prior && attempts < 4u32
+
+export fun reusable(released: Bool, valid: Bool, draft: U32, end: U32): Bool =
+  released && valid && end > 0u32 && draft == end
+
+law no_draft_before_pause(n: U32, e: U32, p: U32, a: U32): !canDraft(n,e,p,a) || (e <= n && n - e >= 1536u32)
+ proof by bv
+law one_draft_per_pause(n: U32, e: U32, p: U32, a: U32): !canDraft(n,e,p,a) || e != p
+ proof by bv
+law bounded_drafts(n: U32, e: U32, p: U32, a: U32): !canDraft(n,e,p,a) || a < 4u32
+ proof by bv
+law no_early_use(v: Bool, d: U32, e: U32): !reusable(false,v,d,e)
+ proof by bv
+law no_damaged_audio(r: Bool,d: U32,e: U32): !reusable(r,false,d,e)
+ proof by bv
+law speech_invalidates_draft(r: Bool,v: Bool,d: U32,e: U32): !reusable(r,v,d,e) || d == e
+ proof by bv

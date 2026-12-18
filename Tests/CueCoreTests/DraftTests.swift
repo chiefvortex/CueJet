@@ -1,0 +1,59 @@
+import AVFoundation
+import Decision
+import Foundation
+import Testing
+
+@testable import CueCore
+
+struct DraftTests {
+  @Test func silenceTimingIsBounded() {
+    #expect(!canDraft(4800, 3265, 0, 0))
+    #expect(canDraft(4800, 3264, 0, 0))
+    #expect(!canDraft(4799, 1600, 0, 0))
+    #expect(!canDraft(6000, 3000, 3000, 1))
+    #expect(!canDraft(321000, 3000, 0, 0))
+    #expect(!canDraft(6000, 3000, 0, 4))
+    #expect(!canDraft(6000, 6001, 0, 0))
+  }
+
+  @Test func neverUseSpeechBeforeRelease() {
+    #expect(!reusable(false, true, 6000, 6000))
+    #expect(!reusable(true, false, 6000, 6000))
+    #expect(!reusable(true, true, 0, 0))
+    #expect(!reusable(true, true, 6000, 6010))
+    #expect(reusable(true, true, 6000, 6000))
+  }
+
+  @Test func continuingAfterAPauseDiscardsTheFirstDraft() async throws {
+    let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 16000, channels: 1))
+    let (stream, sink) = AsyncStream.makeStream(of: Capture.self)
+    let collector = try SampleCollector(format: format, drafts: sink)
+    collector.append([Float](repeating: 0, count: 8000))
+    collector.append([Float](repeating: 0.25, count: 5000))
+    collector.append([Float](repeating: 0, count: 1536))
+    collector.append([Float](repeating: 0, count: 5000))
+    collector.append([0.0011])
+    collector.append([Float](repeating: 0, count: 1600))
+    let audio = try collector.finish()
+    var seen = [UInt32]()
+    for await event in stream { seen.append(event.end) }
+    #expect(seen == [13000, 19537])
+    #expect(!reusable(true, true, seen.first ?? 0, audio.end))
+    #expect(reusable(true, true, seen.last ?? 0, audio.end))
+    #expect(audio.samples.count == 21137)
+  }
+
+  @Test func noisyClipsWaitForReleaseAndBrokenClipsFail() async throws {
+    let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 16000, channels: 1))
+    let (stream, sink) = AsyncStream.makeStream(of: Capture.self)
+    let collector = try SampleCollector(format: format, drafts: sink)
+    for _ in 0..<20 { collector.append([Float](repeating: 0.005, count: 1600)) }
+    let clip = try collector.finish()
+    #expect(clip.samples.count == 32000)
+    for await _ in stream { Issue.record("No pause was present.") }
+    let overlong = try SampleCollector(format: format)
+    overlong.append([Float](repeating: 0.2, count: 319999))
+    overlong.append([0.2, 0.1])
+    #expect(throws: CueError.self) { try overlong.finish() }
+  }
+}

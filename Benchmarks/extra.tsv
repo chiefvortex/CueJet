@@ -1,0 +1,30 @@
+open.resolve	Please switch to Resolve
+open.premiere	Launch Adobe Premiere Pro
+open.figma	Could you open Figma
+open.codex	Open Chat GPT
+open.browseros	Open Browser OS Neo
+open.slack	Open Slack
+open.obsidian	Open Obsidian
+open.finder	Open Finder
+folder.documents	Open my documents
+folder.movies	Open the movies folder
+key.nextFrame	Move forward one frame
+key.previousFrame	One frame back
+key.markIn	Mark in
+key.markOut	Mark out
+key.marker	Drop a marker
+key.pause	Pause the timeline
+key.previousTab	Go to the previous tab
+key.nextTab	Go to the next tab
+key.find	Search on this page
+key.zoomOut	Zoom out once
+click.library	Could you click on library
+click.preview	Click the preview button
+click.details	Click on details
+show.export	Point to export
+show.settings	Highlight the settings button
+reject	Never open Finder
+reject	Don't open the documents folder
+reject	If I open Slack what happens
+reject	Should I mark out
+reject	Zoom in and open Figma

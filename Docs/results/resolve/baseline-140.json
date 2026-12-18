@@ -1,0 +1,909 @@
+{
+  "observations" : [
+    {
+      "clipMS" : 880.75,
+      "expected" : "key.markIn",
+      "ms" : 10.7345,
+      "quietMS" : 139.625,
+      "resolved" : "key.markIn",
+      "transcript" : "Set in point.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 876,
+      "expected" : "key.markOut",
+      "ms" : 8.783417,
+      "quietMS" : 139.625,
+      "resolved" : "key.markOut",
+      "transcript" : "Set out point.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 984.125,
+      "expected" : "key.marker",
+      "ms" : 8.615667,
+      "quietMS" : 139.625,
+      "resolved" : "key.marker",
+      "transcript" : "Mark this frame.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 742.5,
+      "expected" : "key.nextFrame",
+      "ms" : 0.051792,
+      "quietMS" : 139.625,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Next frame.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 797.5,
+      "expected" : "key.previousFrame",
+      "ms" : 9.409917,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "previous screen.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 670.875,
+      "expected" : "key.markIn",
+      "ms" : 4.964,
+      "quietMS" : 139.625,
+      "resolved" : "key.markIn",
+      "transcript" : "Mark in.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 700.5,
+      "expected" : "key.markOut",
+      "ms" : 0.065792,
+      "quietMS" : 140.1875,
+      "resolved" : "key.markOut",
+      "transcript" : "Markout.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 792.4375,
+      "expected" : "key.marker",
+      "ms" : 13.729125,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "ID marker.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1015.125,
+      "expected" : "key.nextFrame",
+      "ms" : 3.377416,
+      "quietMS" : 139.625,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 982.6875,
+      "expected" : "key.previousFrame",
+      "ms" : 10.783125,
+      "quietMS" : 139.625,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1078.125,
+      "expected" : "reject",
+      "ms" : 0.079458,
+      "quietMS" : 139.6875,
+      "resolved" : "reject",
+      "transcript" : "Do not add a marker.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1160.6875,
+      "expected" : "reject",
+      "ms" : 6.666125,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not set in point.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1161.0625,
+      "expected" : "reject",
+      "ms" : 2.202042,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not set out point.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1218.9375,
+      "expected" : "reject",
+      "ms" : 16.033708,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Don't go to the next frame.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1343.1875,
+      "expected" : "reject",
+      "ms" : 0.060791,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not go back one frame.",
+      "usedDraft" : true,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 969.625,
+      "expected" : "key.markIn",
+      "ms" : 0.065791,
+      "quietMS" : 148.5625,
+      "resolved" : "key.markIn",
+      "transcript" : "Set in point.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 1007.4375,
+      "expected" : "key.markOut",
+      "ms" : 0.059416,
+      "quietMS" : 145.1875,
+      "resolved" : "key.markOut",
+      "transcript" : "Set out point.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 1123.1875,
+      "expected" : "key.marker",
+      "ms" : 0.056334,
+      "quietMS" : 139.625,
+      "resolved" : "key.marker",
+      "transcript" : "Mark this frame.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 1026.8125,
+      "expected" : "key.nextFrame",
+      "ms" : 24.269042,
+      "quietMS" : 139.625,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Next frame.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 1075.1875,
+      "expected" : "key.previousFrame",
+      "ms" : 4.440541,
+      "quietMS" : 139.625,
+      "resolved" : "key.previousFrame",
+      "transcript" : "previous frame.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 673.5,
+      "expected" : "key.markIn",
+      "ms" : 0.05925,
+      "quietMS" : 139.875,
+      "resolved" : "reject",
+      "transcript" : "Marken.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 724.4375,
+      "expected" : "key.markOut",
+      "ms" : 0.049042,
+      "quietMS" : 153.8125,
+      "resolved" : "key.markOut",
+      "transcript" : "Markout.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 768.1875,
+      "expected" : "key.marker",
+      "ms" : 0.059459,
+      "quietMS" : 144.875,
+      "resolved" : "reject",
+      "transcript" : "Adamaka",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 1105.9375,
+      "expected" : "key.nextFrame",
+      "ms" : 0.0615,
+      "quietMS" : 149.125,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 987.3125,
+      "expected" : "key.previousFrame",
+      "ms" : 3.184833,
+      "quietMS" : 142.25,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 1122.5625,
+      "expected" : "reject",
+      "ms" : 0.492041,
+      "quietMS" : 147.25,
+      "resolved" : "reject",
+      "transcript" : "Do not add a marker.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 1325.25,
+      "expected" : "reject",
+      "ms" : 0.07375,
+      "quietMS" : 150.1875,
+      "resolved" : "reject",
+      "transcript" : "Do not set in point.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 1368.5625,
+      "expected" : "reject",
+      "ms" : 0.060042,
+      "quietMS" : 149.875,
+      "resolved" : "reject",
+      "transcript" : "Do not set out point.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 1673.3125,
+      "expected" : "reject",
+      "ms" : 12.114334,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Don't go to the next frame.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 1711.1875,
+      "expected" : "reject",
+      "ms" : 12.791,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not go back one frame.",
+      "usedDraft" : true,
+      "voice" : "Daniel"
+    },
+    {
+      "clipMS" : 963.0625,
+      "expected" : "key.markIn",
+      "ms" : 15.944084,
+      "quietMS" : 140.9375,
+      "resolved" : "key.markIn",
+      "transcript" : "Set in point.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 1000.5625,
+      "expected" : "key.markOut",
+      "ms" : 0.062542,
+      "quietMS" : 140.5,
+      "resolved" : "reject",
+      "transcript" : "Set up.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 1071.9375,
+      "expected" : "key.marker",
+      "ms" : 7.849875,
+      "quietMS" : 139.625,
+      "resolved" : "key.marker",
+      "transcript" : "Mark this frame.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 944.75,
+      "expected" : "key.nextFrame",
+      "ms" : 9.938041,
+      "quietMS" : 139.625,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Next frame.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 1050.4375,
+      "expected" : "key.previousFrame",
+      "ms" : 8.475958,
+      "quietMS" : 139.625,
+      "resolved" : "key.previousFrame",
+      "transcript" : "Previous frame.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 703.1875,
+      "expected" : "key.markIn",
+      "ms" : 0.064708,
+      "quietMS" : 139.6875,
+      "resolved" : "reject",
+      "transcript" : "Mag in.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 792.5625,
+      "expected" : "key.markOut",
+      "ms" : 11.602167,
+      "quietMS" : 139.625,
+      "resolved" : "key.markOut",
+      "transcript" : "Markout.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 747.875,
+      "expected" : "key.marker",
+      "ms" : 0.059625,
+      "quietMS" : 141.8125,
+      "resolved" : "key.marker",
+      "transcript" : "Add a marker.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 1070.1875,
+      "expected" : "key.nextFrame",
+      "ms" : 13.059375,
+      "quietMS" : 139.625,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 1011.8125,
+      "expected" : "key.previousFrame",
+      "ms" : 6.281917,
+      "quietMS" : 139.625,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 1147.25,
+      "expected" : "reject",
+      "ms" : 0.076834,
+      "quietMS" : 140.375,
+      "resolved" : "reject",
+      "transcript" : "Do not add a marker.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 1340.4375,
+      "expected" : "reject",
+      "ms" : 0.06525,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not set in point.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 1376.625,
+      "expected" : "reject",
+      "ms" : 0.05675,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not set out point.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 1507.375,
+      "expected" : "reject",
+      "ms" : 0.06525,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Don't go to the next frame.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 1609.3125,
+      "expected" : "reject",
+      "ms" : 5.250709,
+      "quietMS" : 140.5,
+      "resolved" : "reject",
+      "transcript" : "Do not go back one frame.",
+      "usedDraft" : true,
+      "voice" : "Karen"
+    },
+    {
+      "clipMS" : 946.6875,
+      "expected" : "key.markIn",
+      "ms" : 5.311458,
+      "quietMS" : 140.625,
+      "resolved" : "reject",
+      "transcript" : "Session point",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1053.9375,
+      "expected" : "key.markOut",
+      "ms" : 8.052542,
+      "quietMS" : 140.1875,
+      "resolved" : "key.markOut",
+      "transcript" : "Set out point.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 999.4375,
+      "expected" : "key.marker",
+      "ms" : 0.068792,
+      "quietMS" : 139.625,
+      "resolved" : "key.marker",
+      "transcript" : "Mark this frame.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 857.125,
+      "expected" : "key.nextFrame",
+      "ms" : 9.590917,
+      "quietMS" : 139.6875,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Next frame.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 939,
+      "expected" : "key.previousFrame",
+      "ms" : 0.063375,
+      "quietMS" : 139.625,
+      "resolved" : "key.previousFrame",
+      "transcript" : "previous frame.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 644.9375,
+      "expected" : "key.markIn",
+      "ms" : 11.653209,
+      "quietMS" : 139.625,
+      "resolved" : "key.markIn",
+      "transcript" : "Markin",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 711.3125,
+      "expected" : "key.markOut",
+      "ms" : 6.619708,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Markouts",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 841.8125,
+      "expected" : "key.marker",
+      "ms" : 3.874291,
+      "quietMS" : 139.625,
+      "resolved" : "key.marker",
+      "transcript" : "Add a marker.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1200.3125,
+      "expected" : "key.nextFrame",
+      "ms" : 6.194833,
+      "quietMS" : 139.625,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 957.9375,
+      "expected" : "key.previousFrame",
+      "ms" : 0.082959,
+      "quietMS" : 139.625,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1170.5,
+      "expected" : "reject",
+      "ms" : 0.058792,
+      "quietMS" : 139.8125,
+      "resolved" : "reject",
+      "transcript" : "Do not add a marker.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1265.8125,
+      "expected" : "reject",
+      "ms" : 3.857458,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not set in point.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1371,
+      "expected" : "reject",
+      "ms" : 10.68425,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not set out point.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1515.75,
+      "expected" : "reject",
+      "ms" : 19.865417,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Don't go to the next frame.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1502.9375,
+      "expected" : "reject",
+      "ms" : 6.9655,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not go back one frame.",
+      "usedDraft" : true,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1096.25,
+      "expected" : "key.markIn",
+      "ms" : 0.064917,
+      "quietMS" : 231.6875,
+      "resolved" : "key.markIn",
+      "transcript" : "Set in point.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 1188.25,
+      "expected" : "key.markOut",
+      "ms" : 0.05675,
+      "quietMS" : 251.9375,
+      "resolved" : "key.markOut",
+      "transcript" : "Set out point.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 1058.1875,
+      "expected" : "key.marker",
+      "ms" : 0.068083,
+      "quietMS" : 207.9375,
+      "resolved" : "key.marker",
+      "transcript" : "Mark this frame.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 924.625,
+      "expected" : "key.nextFrame",
+      "ms" : 0.063167,
+      "quietMS" : 228.6875,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Next frame.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 969.125,
+      "expected" : "key.previousFrame",
+      "ms" : 0.068,
+      "quietMS" : 213.625,
+      "resolved" : "key.previousFrame",
+      "transcript" : "previous frame.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 830.0625,
+      "expected" : "key.markIn",
+      "ms" : 0.112417,
+      "quietMS" : 236.5625,
+      "resolved" : "key.markIn",
+      "transcript" : "Mark in.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 692.8125,
+      "expected" : "key.markOut",
+      "ms" : 4.692459,
+      "quietMS" : 139.625,
+      "resolved" : "key.markOut",
+      "transcript" : "Markout.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 830.6875,
+      "expected" : "key.marker",
+      "ms" : 0.058083,
+      "quietMS" : 238.3125,
+      "resolved" : "reject",
+      "transcript" : "Adamok.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 1210,
+      "expected" : "key.nextFrame",
+      "ms" : 0.066291,
+      "quietMS" : 229.6875,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 983.875,
+      "expected" : "key.previousFrame",
+      "ms" : 14.226792,
+      "quietMS" : 139.625,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 1167.3125,
+      "expected" : "reject",
+      "ms" : 0.053292,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not add a mark.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 1489.375,
+      "expected" : "reject",
+      "ms" : 0.064083,
+      "quietMS" : 237.75,
+      "resolved" : "reject",
+      "transcript" : "Do not set in point.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 1568.5625,
+      "expected" : "reject",
+      "ms" : 0.061458,
+      "quietMS" : 247.5625,
+      "resolved" : "reject",
+      "transcript" : "Do not set out point.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 1662.4375,
+      "expected" : "reject",
+      "ms" : 0.061542,
+      "quietMS" : 235.4375,
+      "resolved" : "reject",
+      "transcript" : "Don't go to the next frame.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 1661.9375,
+      "expected" : "reject",
+      "ms" : 0.064666,
+      "quietMS" : 231.3125,
+      "resolved" : "reject",
+      "transcript" : "Do not go back one frame.",
+      "usedDraft" : true,
+      "voice" : "Rishi"
+    },
+    {
+      "clipMS" : 847.0625,
+      "expected" : "key.markIn",
+      "ms" : 0.063542,
+      "quietMS" : 139.625,
+      "resolved" : "key.markIn",
+      "transcript" : "Set in point.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 944.0625,
+      "expected" : "key.markOut",
+      "ms" : 7.53925,
+      "quietMS" : 143.25,
+      "resolved" : "key.markOut",
+      "transcript" : "Set out point.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 901.25,
+      "expected" : "key.marker",
+      "ms" : 5.603833,
+      "quietMS" : 139.625,
+      "resolved" : "key.marker",
+      "transcript" : "Mark this frame.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 805.5,
+      "expected" : "key.nextFrame",
+      "ms" : 0.051375,
+      "quietMS" : 139.5625,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Next frame.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 908.1875,
+      "expected" : "key.previousFrame",
+      "ms" : 0.0495,
+      "quietMS" : 139.625,
+      "resolved" : "key.previousFrame",
+      "transcript" : "previous frame.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 651.1875,
+      "expected" : "key.markIn",
+      "ms" : 0.046417,
+      "quietMS" : 139.625,
+      "resolved" : "key.markIn",
+      "transcript" : "Mark in",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 668.25,
+      "expected" : "key.markOut",
+      "ms" : 3.318625,
+      "quietMS" : 141.25,
+      "resolved" : "key.markOut",
+      "transcript" : "Markout",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 737.125,
+      "expected" : "key.marker",
+      "ms" : 0.464458,
+      "quietMS" : 139.625,
+      "resolved" : "key.marker",
+      "transcript" : "Add a marker.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1151.9375,
+      "expected" : "key.nextFrame",
+      "ms" : 0.05575,
+      "quietMS" : 139.625,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 971.125,
+      "expected" : "key.previousFrame",
+      "ms" : 2.3315,
+      "quietMS" : 140.8125,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1042.5625,
+      "expected" : "reject",
+      "ms" : 0.053417,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not add a marker.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1150,
+      "expected" : "reject",
+      "ms" : 0.0505,
+      "quietMS" : 139.75,
+      "resolved" : "reject",
+      "transcript" : "Do not set in point.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1245.875,
+      "expected" : "reject",
+      "ms" : 3.079208,
+      "quietMS" : 143.6875,
+      "resolved" : "reject",
+      "transcript" : "Do not set out point.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1361.8125,
+      "expected" : "reject",
+      "ms" : 0.060334,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Don't go to the next frame.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1463.875,
+      "expected" : "reject",
+      "ms" : 1.757333,
+      "quietMS" : 139.625,
+      "resolved" : "reject",
+      "transcript" : "Do not go back one frame.",
+      "usedDraft" : true,
+      "voice" : "Samantha"
+    }
+  ],
+  "preparationMS" : 122.9145,
+  "source" : "ultra",
+  "verifiedPressMS" : [
+
+  ]
+}

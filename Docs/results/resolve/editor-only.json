@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "preview": 3.653625,
+      "submit": 3.798792,
+      "reply": 6.612375,
+      "verified": 6.926708
+    },
+    {
+      "preview": 3.394125,
+      "submit": 3.636625,
+      "reply": 6.2415,
+      "verified": 6.5405
+    },
+    {
+      "preview": 3.180625,
+      "submit": 3.245208,
+      "reply": 4.969875,
+      "verified": 5.20375
+    },
+    {
+      "preview": 3.046958,
+      "submit": 2.483666,
+      "reply": 4.190291,
+      "verified": 4.437583
+    },
+    {
+      "preview": 2.865792,
+      "submit": 1.898,
+      "reply": 3.547542,
+      "verified": 3.664792
+    },
+    {
+      "preview": 3.270583,
+      "submit": 2.095833,
+      "reply": 3.740083,
+      "verified": 3.946208
+    },
+    {
+      "preview": 2.951708,
+      "submit": 2.348208,
+      "reply": 3.848542,
+      "verified": 3.9645
+    },
+    {
+      "preview": 3.617,
+      "submit": 2.770958,
+      "reply": 4.406292,
+      "verified": 4.563
+    },
+    {
+      "preview": 3.948208,
+      "submit": 3.937791,
+      "reply": 5.685375,
+      "verified": 5.9105
+    },
+    {
+      "preview": 2.455125,
+      "submit": 1.968208,
+      "reply": 3.647375,
+      "verified": 3.829333
+    }
+  ],
+  "startup": 34.753916
+}

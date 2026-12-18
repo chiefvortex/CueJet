@@ -1,5 +1,7 @@
 # Measuring CueJet
 
+These are the **v0.1.0** measurements. For the shorter pause, the first-command warm-up and the marker test, see the [new Resolve measurements](RESOLVE_BENCHMARKS.md).
+
 **December 18, 2026 · Apple M5 Pro · 64 GB · macOS 27.3 · arm64 release build**
 
 How much time do you wait after you stop speaking? How often did the command mean what you intended? These are separate measurements. The tests below use synthesized English, local inference and purpose-built test windows. There is no direct Skydive measurement.
@@ -56,7 +58,7 @@ The difference between the first row’s medians was about **40 ms**. On the 206
 
 **Why 0.094 ms is not the total response time.** These voices have a median 194.75 ms of quiet audio at the end. The first row adds each clip’s own quiet duration back to the measured time after the last buffer. The signal boundary is the last converted sample above 0.001 absolute magnitude at 16 kHz. That is an acoustic proxy. The second row measures only what remains from the simulated release. Neither includes the physical microphone, a hardware key event, stopping the audio device, drawing the panel, review time or an editor’s response.
 
-The app starts a draft after at least 96 ms of quiet, at most four times per command. The draft is never sent to an app before release. A later sample over the threshold invalidates it. Background noise may prevent drafts and very quiet speech may be missed. For example, all 30 Aman clips took the normal decode path, while both sets of Samantha clips used early decoding. The rate of reuse in a real room is unknown.
+The measured release started a draft after at least 96 ms of quiet, at most four times per command. The draft is never sent to an app before release. A later sample over the threshold invalidates it. Background noise may prevent drafts and very quiet speech may be missed. For example, all 30 Aman clips took the normal decode path, while both sets of Samantha clips used early decoding. The rate of reuse in a real room is unknown.
 
 Each set runs in a separate process that prepares the model before replay. The first process in this series needed 13.41 s to prepare its model, including setup outside the measured interval. Subsequent launches here took roughly 104–128 ms. The app prepares the selected local model on launch. These figures exclude any model download.
 
@@ -132,9 +134,9 @@ Scripts/clips.sh .build/voices Rishi Samantha Daniel Karen
 CORPUS=Benchmarks/extra.tsv Scripts/clips.sh .build/extra Aman Moira Samantha
 mkdir -p .build/results
 
-"$BIN" voice .build/extra v3 --tsv Benchmarks/extra.tsv --paced --draft --json .build/results/draft-extra.json
+"$BIN" voice .build/extra v3 --tsv Benchmarks/extra.tsv --paced --draft --original-pause --json .build/results/draft-extra.json
 "$BIN" voice .build/voices v3 --paced --json .build/results/paced-voice.json
-"$BIN" voice .build/voices v3 --paced --draft --json .build/results/draft-voice.json
+"$BIN" voice .build/voices v3 --paced --draft --original-pause --json .build/results/draft-voice.json
 "$BIN" voice .build/extra v3 --tsv Benchmarks/extra.tsv --paced --json .build/results/paced-extra.json
 ```
 
@@ -158,7 +160,7 @@ for part in voice extra rapid; do
   folder=".build/$part"
   if [ "$part" = voice ]; then folder=".build/voices"; fi
   "$BIN" voice "$folder" ultra --tsv "Benchmarks/$part.tsv" --json ".build/results/ultra-$part.json"
-  "$BIN" voice "$folder" ultra --tsv "Benchmarks/$part.tsv" --paced --draft --json ".build/results/ultra-paced-$part.json"
+  "$BIN" voice "$folder" ultra --tsv "Benchmarks/$part.tsv" --paced --draft --original-pause --json ".build/results/ultra-paced-$part.json"
   "$BIN" voice "$folder" ultra --tsv "Benchmarks/$part.tsv" --paced --json ".build/results/ultra-wait-$part.json"
 done
 "$BIN" report .build/results

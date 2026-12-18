@@ -1,0 +1,46 @@
+{
+  "before": {
+    "n": 434,
+    "correct": 409,
+    "actions": 367,
+    "matchedActions": 342,
+    "wrong": 1,
+    "drafts": 355,
+    "release": {
+      "p50": 0.0936,
+      "p95": 37.9422,
+      "max": 53.8973
+    },
+    "signal": {
+      "p50": 168.6174,
+      "p95": 205.9428,
+      "max": 304.8057
+    }
+  },
+  "after": {
+    "n": 434,
+    "correct": 410,
+    "actions": 367,
+    "matchedActions": 343,
+    "wrong": 1,
+    "drafts": 367,
+    "release": {
+      "p50": 0.0777,
+      "p95": 40.99,
+      "max": 45.5555
+    },
+    "signal": {
+      "p50": 163.6811,
+      "p95": 205.9597,
+      "max": 304.8034
+    }
+  },
+  "sameLength": 434,
+  "matchedPairs": 409,
+  "savings": {
+    "p50": 0.0088,
+    "p95": 20.9898,
+    "max": 45.2073
+  },
+  "wins": 238
+}

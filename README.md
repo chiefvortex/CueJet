@@ -4,7 +4,7 @@ Type a command or hold a key and speak. CueJet can open an app, point to a contr
 
 <img src="Docs/panel.png" alt="CueJet’s Mac command panel showing three timeline commands in a simulated Resolve context" width="560">
 
-[Build](#build-and-run) · [Commands](#commands) · [Measurements](Docs/BENCHMARKS.md) · [Options](Docs/options.png) · [License](LICENSE)
+[Build](#build-and-run) · [Commands](#commands) · [Resolve test](Docs/RESOLVE_TEST.md) · [Measurements](Docs/BENCHMARKS.md) · [Options](Docs/options.png) · [License](LICENSE)
 
 ## Build and run
 
@@ -19,10 +19,14 @@ open dist/CueJet.app
 
 This is an early source release. The script makes a local ad-hoc signed app. It does not install a login item, request elevated privileges or modify privacy settings. Keep the built app in one location. After a rebuild, macOS may ask for permission again. You can set `CUEJET_SIGN_IDENTITY` to a signing identity you control.
 
-1. Press **⌥⇧Space** or click the menu bar icon. Enter `Open Finder` and press Return. You can type without a speech model.
+1. Press **⌥⇧Space** or click the menu bar icon. The shortcut brings the panel forward even if it was already open. You can also reopen CueJet from Finder. Enter `Open Finder` and press Return. You can type without a speech model.
 2. In Options, choose **Ultra** for the strongest result in our English tests or **Parakeet v3** for a smaller model. Download only the one you want. Ultra needs about 640 MB and v3 about 480 MB. Both use Core ML. First launch prefers a cached Ultra model, then cached v3, then Apple speech. The first model preparation can take several seconds. Your selection persists.
 3. Hold **⌥⇧V**, speak when the microphone is ready and release. You can also click the microphone to start and stop. Speech is push-to-talk or manual only. The recording limit is 19 seconds. Press **Esc** to discard. A missed transcript returns to the command field for quick correction.
 4. For a reviewed action, check the app and target. Click **Confirm** or **Run**, or press **⌘Return** for the single selected action. Ordinary Return cannot approve an edit. A preview expires after 12 seconds. Escape can cancel a pending action. It cannot reverse an input already sent.
+
+### Test your voice in a blank Resolve timeline
+
+Build the optional [CueJet Marker Lab](Docs/RESOLVE_TEST.md). Click **Speak**, say **“Mark this frame”**, click **Finish** and check the preview before confirming. The panel shows the measured time including review. It uses Resolve’s own scripting interface for a single test marker on a dedicated empty timeline. Regular CueJet commands still use the normal app controls.
 
 ## Commands
 
@@ -69,9 +73,9 @@ Ordinary commands use local processing. There is no hosted planner, account, tel
 
 ## How it keeps latency low
 
-The app indexes installed application metadata once. It prepares the chosen Parakeet model in advance and converts audio while you talk. A pause can start a provisional decode. More speech invalidates that draft. Only release can pass a transcript to the router. Known text goes straight to a lookup or an OS service. UI discovery batches accessibility attributes, tracks visited elements and bounds the scan by time and node count. The scan budget cannot interrupt an in-flight macOS call.
+The app indexes installed application metadata once. It prepares the chosen Parakeet model, runs one idle decode with silence and converts audio while you talk. A pause of at least 32 ms can start a provisional decode. More speech invalidates that draft. Only release can pass a transcript to the router. Known text goes straight to a lookup or an OS service. UI discovery batches accessibility attributes, tracks visited elements and bounds the scan by time and node count. The scan budget cannot interrupt an in-flight macOS call.
 
-On a single M5 Pro, Parakeet Ultra matched **409 of 434** synthetic English decisions, including **342 of 367 requested actions**. At speaking speed, the median from the last above-threshold sample to a parsed command was **171.83 ms**. The full, unpaced decode and routing took a median **31.49 ms** after the last buffer. See [the reproducible measurements and misses](Docs/BENCHMARKS.md). They distinguish recognition, time after release, native button handling and human review. There is no verified speed comparison with Skydive.
+On one M5 Pro, a [paired synthetic replay](Docs/RESOLVE_BENCHMARKS.md) matched **410/434** decisions using the 32 ms pause, compared with **409/434** at 96 ms. Median time from the last above-threshold sample to a parsed command fell from 168.62 to 163.68 ms. Release-to-command p95 rose from 37.94 to 40.99 ms. The largest benefit came on short, quiet endings. The [original benchmarks](Docs/BENCHMARKS.md) cover other models and earlier builds. These measurements exclude human confirmation and editor response. There is no verified speed comparison with Skydive.
 
 ## Test or contribute
 
@@ -79,7 +83,7 @@ On a single M5 Pro, Parakeet Ultra matched **409 of 434** synthetic English deci
 Scripts/check.sh
 ```
 
-The check runs release tests, all three typed command lists, paired measurement validation, app packaging, an entry-point check, an offscreen Practice rendering test and a separate test-window build. The test window opens only when you launch it. The optional [benchmark harness](Sources/CueBench) includes synthetic voice replay and scoring for paired trials.
+The check runs the Swift and Python tests, four typed command lists, paired measurement validation, app packaging, entry-point checks, offscreen panel rendering and a separate test-window build. The test window opens only when you launch it. The optional [benchmark harness](Sources/CueBench) includes synthetic voice replay and scoring for paired trials.
 
 [CleverLang rules](Policy/Decision.clvr) define eligibility, ranking, review, expiry, audio limits and comparison scoring. Generated [C bindings](Sources/Decision) are checked in, so the ordinary build needs no CleverLang installation. To edit policy, use CleverLang 0.2.1 and run the following.
 

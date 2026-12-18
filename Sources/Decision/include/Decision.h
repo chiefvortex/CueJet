@@ -96,6 +96,30 @@ bool canDraft(uint32_t samples, uint32_t end, uint32_t prior, uint32_t attempts)
  */
 bool reusable(bool released, bool valid, uint32_t draft, uint32_t end);
 
+/* export showReadiness
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool showReadiness(bool current, bool sameEngine, bool cancelled);
+
+/* export starter
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+uint32_t starter(bool hasV3, bool hasUltra);
+
+/* export canAct
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool canAct(bool practice, bool sessionActive, bool cancelled);
+
+/* export canSavePhrase
+ * host obligations:
+ *   a trap ends the process (__builtin_trap); `&mut` memory is then unspecified
+ */
+bool canSavePhrase(bool practice, bool freeName, bool simple, bool timeline, uint32_t count);
+
 #ifdef __cplusplus
 }
 #endif

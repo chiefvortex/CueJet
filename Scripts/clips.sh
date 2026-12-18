@@ -11,6 +11,6 @@ for voice in "$@"; do
     while IFS=$'\t' read -r label text; do
         i=$((i+1))
         file=$(printf '%s/%s/%03d.aiff' "$dest" "$voice" "$i")
-        say -v "$voice" -r 180 -o "$file" "$text"
+        say -v "$voice" -r "${WORDS_PER_MINUTE:-180}" -o "$file" "$text"
     done < "${CORPUS:-Benchmarks/voice.tsv}"
 done

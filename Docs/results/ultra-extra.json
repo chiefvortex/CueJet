@@ -1,0 +1,639 @@
+{
+  "observations" : [
+    {
+      "expected" : "open.resolve",
+      "ms" : 43.157875,
+      "resolved" : "open.resolve",
+      "transcript" : "Please switch to resolve.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 33.075916,
+      "resolved" : "open.premiere",
+      "transcript" : "Launch Adobe Premiere Pro",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 33.326417,
+      "resolved" : "open.figma",
+      "transcript" : "Could you open Figma?",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 31.748209,
+      "resolved" : "open.codex",
+      "transcript" : "Open chat GPT.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 31.263208,
+      "resolved" : "open.browseros",
+      "transcript" : "Open Browser OS Neo",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.slack",
+      "ms" : 31.118125,
+      "resolved" : "open.slack",
+      "transcript" : "Open Slack",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 30.511667,
+      "resolved" : "open.obsidian",
+      "transcript" : "Open Obsidian",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.finder",
+      "ms" : 29.425542,
+      "resolved" : "open.finder",
+      "transcript" : "Open Finder",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "folder.documents",
+      "ms" : 30.315042,
+      "resolved" : "folder.documents",
+      "transcript" : "Open my documents.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "folder.movies",
+      "ms" : 31.559084,
+      "resolved" : "folder.movies",
+      "transcript" : "Open the movies folder.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.nextFrame",
+      "ms" : 30.790708,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Move forward one frame.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.previousFrame",
+      "ms" : 29.937458,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 30.881958,
+      "resolved" : "key.markIn",
+      "transcript" : "Mark in",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 29.715958,
+      "resolved" : "key.markOut",
+      "transcript" : "Mark out.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 31.6845,
+      "resolved" : "key.marker",
+      "transcript" : "Drop a marker.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.pause",
+      "ms" : 31.298958,
+      "resolved" : "reject",
+      "transcript" : "Force the timeline.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 31.894833,
+      "resolved" : "key.previousTab",
+      "transcript" : "Go to the previous tab.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 30.899167,
+      "resolved" : "key.nextTab",
+      "transcript" : "Go to the next tab.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 31.617,
+      "resolved" : "key.find",
+      "transcript" : "Search on this page.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.zoomOut",
+      "ms" : 31.078125,
+      "resolved" : "key.zoomOut",
+      "transcript" : "Zoom out once.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 32.034,
+      "resolved" : "click.library",
+      "transcript" : "Could you click on library?",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 32.380875,
+      "resolved" : "click.preview",
+      "transcript" : "Click the preview button.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "click.details",
+      "ms" : 32.324375,
+      "resolved" : "click.details",
+      "transcript" : "Click on details.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "show.export",
+      "ms" : 31.595208,
+      "resolved" : "show.export",
+      "transcript" : "Point to export.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "show.settings",
+      "ms" : 32.774667,
+      "resolved" : "show.settings",
+      "transcript" : "Highlight the settings button.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 30.812417,
+      "resolved" : "reject",
+      "transcript" : "Never open finder.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.193625,
+      "resolved" : "reject",
+      "transcript" : "Don't open the documents folder.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.530083,
+      "resolved" : "reject",
+      "transcript" : "If I open Slack what happens?",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 31.373584,
+      "resolved" : "reject",
+      "transcript" : "Should I mark out?",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 32.767875,
+      "resolved" : "reject",
+      "transcript" : "Zoom in and open Figma.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.resolve",
+      "ms" : 32.779542,
+      "resolved" : "open.resolve",
+      "transcript" : "Please switch to resolve.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 34.401292,
+      "resolved" : "open.premiere",
+      "transcript" : "Launch Adobe Premiere Pro.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 31.706208,
+      "resolved" : "open.figma",
+      "transcript" : "Could you open Figma?",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 31.875125,
+      "resolved" : "open.codex",
+      "transcript" : "Open chat GPT.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 32.456375,
+      "resolved" : "open.browseros",
+      "transcript" : "Open browser OS Neo.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.slack",
+      "ms" : 30.49425,
+      "resolved" : "open.slack",
+      "transcript" : "Open Slack.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 33.910916,
+      "resolved" : "open.obsidian",
+      "transcript" : "Open Obsidian.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.finder",
+      "ms" : 30.9445,
+      "resolved" : "open.finder",
+      "transcript" : "Open Finder.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "folder.documents",
+      "ms" : 30.990709,
+      "resolved" : "folder.documents",
+      "transcript" : "Open my documents.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "folder.movies",
+      "ms" : 31.560792,
+      "resolved" : "folder.movies",
+      "transcript" : "Open the movies folder.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.nextFrame",
+      "ms" : 33.486166,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Move forward one frame.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.previousFrame",
+      "ms" : 36.249167,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 30.3435,
+      "resolved" : "key.markIn",
+      "transcript" : "Markin",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 30.03525,
+      "resolved" : "reject",
+      "transcript" : "Markouts",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 30.749125,
+      "resolved" : "key.marker",
+      "transcript" : "Drop a marker.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.pause",
+      "ms" : 31.338084,
+      "resolved" : "key.pause",
+      "transcript" : "Pause the timeline.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 32.395333,
+      "resolved" : "key.previousTab",
+      "transcript" : "Go to the previous tab.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 30.479291,
+      "resolved" : "key.nextTab",
+      "transcript" : "Go to the next tab.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 31.743083,
+      "resolved" : "key.find",
+      "transcript" : "Search on this page.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.zoomOut",
+      "ms" : 31.232,
+      "resolved" : "key.zoomOut",
+      "transcript" : "Zoom out once.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 32.301667,
+      "resolved" : "click.library",
+      "transcript" : "Could you click on library?",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 32.219209,
+      "resolved" : "click.preview",
+      "transcript" : "Click the preview button.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "click.details",
+      "ms" : 30.992875,
+      "resolved" : "click.details",
+      "transcript" : "Click on details.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "show.export",
+      "ms" : 30.396625,
+      "resolved" : "show.export",
+      "transcript" : "Point to export.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "show.settings",
+      "ms" : 32.526375,
+      "resolved" : "show.settings",
+      "transcript" : "Highlight the settings button.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 31.400958,
+      "resolved" : "reject",
+      "transcript" : "Never open finder.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.602083,
+      "resolved" : "reject",
+      "transcript" : "Don't open the documents folder.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.592792,
+      "resolved" : "reject",
+      "transcript" : "If I open Slack what happens?",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 31.123583,
+      "resolved" : "reject",
+      "transcript" : "Should I mark out?",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.993417,
+      "resolved" : "reject",
+      "transcript" : "Zoom in and open Figma.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.resolve",
+      "ms" : 32.743375,
+      "resolved" : "open.resolve",
+      "transcript" : "Please switch to resolve.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 33.166625,
+      "resolved" : "open.premiere",
+      "transcript" : "Launch Adobe Premiere Pro.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 33.821792,
+      "resolved" : "open.figma",
+      "transcript" : "Could you open Figma?",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 31.603916,
+      "resolved" : "open.codex",
+      "transcript" : "OpenChat GPT",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 36.006875,
+      "resolved" : "open.browseros",
+      "transcript" : "Open browser OS Neo",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.slack",
+      "ms" : 32.7295,
+      "resolved" : "open.slack",
+      "transcript" : "Open Slack.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 30.542958,
+      "resolved" : "open.obsidian",
+      "transcript" : "Open Obsidian",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.finder",
+      "ms" : 30.108667,
+      "resolved" : "open.finder",
+      "transcript" : "Open Finder",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "folder.documents",
+      "ms" : 31.801833,
+      "resolved" : "folder.documents",
+      "transcript" : "Open my documents.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "folder.movies",
+      "ms" : 33.905084,
+      "resolved" : "folder.movies",
+      "transcript" : "Open the movies folder.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.nextFrame",
+      "ms" : 31.555875,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Move forward one frame.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.previousFrame",
+      "ms" : 30.708209,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 29.449292,
+      "resolved" : "key.markIn",
+      "transcript" : "Mark in",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 29.146167,
+      "resolved" : "key.markOut",
+      "transcript" : "Mark out",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 30.374542,
+      "resolved" : "key.marker",
+      "transcript" : "Drop a marker.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.pause",
+      "ms" : 30.898583,
+      "resolved" : "key.pause",
+      "transcript" : "Pause the timeline.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 31.539083,
+      "resolved" : "key.previousTab",
+      "transcript" : "Go to the previous tab.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 30.677417,
+      "resolved" : "key.nextTab",
+      "transcript" : "Go to the next tab.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 31.212958,
+      "resolved" : "key.find",
+      "transcript" : "Search on this page.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.zoomOut",
+      "ms" : 30.431958,
+      "resolved" : "key.zoomOut",
+      "transcript" : "Zoom out once.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 32.680042,
+      "resolved" : "click.library",
+      "transcript" : "Could you click on library?",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 32.132,
+      "resolved" : "click.preview",
+      "transcript" : "Click the preview button.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "click.details",
+      "ms" : 30.628708,
+      "resolved" : "click.details",
+      "transcript" : "Click on details.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "show.export",
+      "ms" : 30.768125,
+      "resolved" : "show.export",
+      "transcript" : "Point to export.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "show.settings",
+      "ms" : 32.293208,
+      "resolved" : "show.settings",
+      "transcript" : "Highlight the settings button.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 31.052042,
+      "resolved" : "reject",
+      "transcript" : "Never open Finder.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 32.676833,
+      "resolved" : "reject",
+      "transcript" : "Don't open the documents folder.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.1315,
+      "resolved" : "reject",
+      "transcript" : "If I open Slack what happens?",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 30.902417,
+      "resolved" : "reject",
+      "transcript" : "Should I mark out?",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 32.471208,
+      "resolved" : "reject",
+      "transcript" : "Zoom in and open Figma.",
+      "voice" : "Samantha"
+    }
+  ],
+  "preparationMS" : 126.270417,
+  "source" : "ultra",
+  "verifiedPressMS" : [
+
+  ]
+}

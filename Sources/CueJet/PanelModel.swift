@@ -6,7 +6,18 @@ import SwiftUI
 
 enum SpeechChoice: String, CaseIterable {
   case parakeet = "Parakeet v3"
+  case ultra = "Ultra"
   case apple = "Apple speech"
+
+  var model: ParakeetModel? {
+    switch self {
+    case .parakeet: .v3
+    case .ultra: .ultra
+    case .apple: nil
+    }
+  }
+  var displayName: String { self == .ultra ? "Parakeet Ultra" : rawValue }
+  var downloadSize: String { self == .ultra ? "640 MB" : "480 MB" }
 }
 
 @MainActor
@@ -27,32 +38,58 @@ final class PanelModel: ObservableObject {
   @Published var speechReady = false
   @Published var downloading = false
   @Published var shortcutIssue = ""
+  @Published private(set) var phrases: TimelinePhrases
   @Published var speech: SpeechChoice {
     didSet {
-      UserDefaults.standard.set(speech.rawValue, forKey: "speech")
+      guard loadedSettings else { return }
+      store.set(speech.rawValue, forKey: "speech")
       warm()
     }
   }
   @Published var locale: String {
-    didSet { UserDefaults.standard.set(locale, forKey: "locale") }
+    didSet {
+      guard loadedSettings else { return }
+      store.set(locale, forKey: "locale")
+    }
+  }
+  @Published var practice = false {
+    didSet {
+      guard practice != oldValue else { return }
+      let inOptions = settings
+      reset()
+      settings = inOptions
+    }
   }
   @Published var guide = false {
     didSet {
-      UserDefaults.standard.set(guide, forKey: "guide")
+      guard loadedSettings else { return }
+      store.set(guide, forKey: "guide")
       clearDecision()
     }
   }
   @Published var behind = false {
-    didSet { UserDefaults.standard.set(behind, forKey: "behind") }
+    didSet {
+      guard loadedSettings else { return }
+      store.set(behind, forKey: "behind")
+    }
   }
   @Published var useOCR = false {
-    didSet { UserDefaults.standard.set(useOCR, forKey: "optical") }
+    didSet {
+      guard loadedSettings else { return }
+      store.set(useOCR, forKey: "optical")
+    }
   }
   @Published var useInference = false {
-    didSet { UserDefaults.standard.set(useInference, forKey: "inference") }
+    didSet {
+      guard loadedSettings else { return }
+      store.set(useInference, forKey: "inference")
+    }
   }
   @Published var fastVoice = false {
-    didSet { UserDefaults.standard.set(fastVoice, forKey: "fastVoice") }
+    didSet {
+      guard loadedSettings else { return }
+      store.set(fastVoice, forKey: "fastVoice")
+    }
   }
 
   private let desktop = Desktop()
@@ -60,7 +97,12 @@ final class PanelModel: ObservableObject {
   func populateApps() {
     Task { parser = await AppInventory.catalog() }
   }
+  private var loadedSettings = false
+  private let store: UserDefaults
   private let mic = LocalMic()
+  private var engine: ParakeetSession?
+  private var preparation: Task<Void, Never>?
+  private var loading = UUID()
   private var native: SpeechSession?
   private var session: UUID = UUID()
   private var job: Task<Void, Never>?
@@ -75,11 +117,15 @@ final class PanelModel: ObservableObject {
   var refocus: () -> Void = {}
   var openPreferences: (String) -> Void = { _ in }
 
-  init() {
-    let store = UserDefaults.standard
-    let cached = FileManager.default.fileExists(atPath: ParakeetSession.defaultFolder.path)
-    speech =
-      store.string(forKey: "speech").flatMap(SpeechChoice.init) ?? (cached ? .parakeet : .apple)
+  init(store: UserDefaults = .standard) {
+    self.store = store
+    phrases = TimelinePhrases(
+      saved: store.dictionary(forKey: "timelinePhrases") as? [String: String] ?? [:])
+    let model = Policy.firstModel(
+      v3: FileManager.default.fileExists(atPath: ParakeetModel.v3.folder.path),
+      ultra: FileManager.default.fileExists(atPath: ParakeetModel.ultra.folder.path))
+    let initial: SpeechChoice = model == .v3 ? .parakeet : (model == .ultra ? .ultra : .apple)
+    speech = store.string(forKey: "speech").flatMap(SpeechChoice.init) ?? initial
     locale =
       store.string(forKey: "locale")
       ?? (Locale.current.region?.identifier == "IN" ? "en_IN" : "en_US")
@@ -88,36 +134,85 @@ final class PanelModel: ObservableObject {
     useOCR = store.bool(forKey: "optical")
     useInference = store.bool(forKey: "inference")
     fastVoice = store.bool(forKey: "fastVoice")
+    loadedSettings = true
+  }
+
+  var canSavePhrase: Bool {
+    practice && !answer.isEmpty && !working && !listening
+      && phrases.allowed(entry, key: .marker, practice: practice, parser: parser)
+  }
+
+  func savePhrase(_ key: Shortcut, matching original: String) {
+    guard original == entry, canSavePhrase,
+      phrases.add(entry, key: key, practice: practice, parser: parser)
+    else { return }
+    store.set(phrases.stored, forKey: "timelinePhrases")
+    answer = "Saved “" + CommandParser.norm(entry) + "” for " + Intent.key(key).title + "."
+    note = "Practice · Saved on this Mac"
+    elapsed = nil
+  }
+
+  func removePhrase(_ phrase: String) {
+    phrases.remove(phrase)
+    store.set(phrases.stored, forKey: "timelinePhrases")
+    clearDecision()
   }
 
   func warm() {
+    preparation?.cancel()
+    loading = UUID()
+    let id = loading
+    let selected = speech
+    let local = selected.model.map { ParakeetSession(model: $0) }
+    engine = local
+    modelInstalled = false
     speechReady = false
-    Task {
-      let installed = await ParakeetSession.shared.installed()
-      modelInstalled = installed
-      if speech == .parakeet && installed {
+    note = ""
+    preparation = Task { [weak self] in
+      guard let self else { return }
+      @MainActor func current() -> Bool {
+        Policy.isCurrentLoad(id, active: self.loading, sameModel: selected == self.speech)
+      }
+      if let local {
+        let exists = await local.installed()
+        guard current() else { return }
+        modelInstalled = exists
+        guard exists else { return }
         do {
-          try await ParakeetSession.shared.prepare()
-          speechReady = true
-        } catch { note = error.localizedDescription }
-      } else if speech == .apple {
-        speechReady = await SpeechSession.installed().contains(locale)
+          try await local.prepare()
+          if current() { speechReady = true }
+        } catch {
+          if current() { note = error.localizedDescription }
+        }
+      } else {
+        let exists = await SpeechSession.installed().contains(locale)
+        if current() { speechReady = exists }
       }
     }
   }
 
   func downloadModel() {
-    guard !downloading else { return }
+    guard !downloading, let local = engine else { return }
+    let selected = speech
+    let id = loading
     downloading = true
-    note = "Downloading English and multilingual speech weights…"
+    note = "Downloading " + selected.displayName + "…"
     Task {
       defer { downloading = false }
       do {
-        try await ParakeetSession.shared.prepare(download: true)
+        try await local.prepare(download: true)
+        guard Policy.isCurrentLoad(id, active: self.loading, sameModel: selected == self.speech)
+        else {
+          return
+        }
         modelInstalled = true
-        speech = .parakeet
-        note = "Parakeet is ready."
-      } catch { note = error.localizedDescription }
+        speechReady = true
+        note = selected.displayName + " is ready."
+      } catch {
+        if Policy.isCurrentLoad(id, active: self.loading, sameModel: selected == self.speech) {
+          note = error.localizedDescription
+        }
+      }
     }
   }
 
@@ -161,6 +256,7 @@ final class PanelModel: ObservableObject {
   }
   func changed() {
     if !plans.isEmpty && !numbered { clearDecision() }
+    if !numbered { heard = "" }
     dismissTask?.cancel()
     note = ""
     answer = ""
@@ -178,7 +274,7 @@ final class PanelModel: ObservableObject {
     openPreferences("Privacy_Accessibility")
   }
 
-  func send(_ request: String? = nil) {
+  func send(_ request: String? = nil, voice: Bool = false) {
     guard !working, !listening else { return }
     let text = (request ?? entry).trimmingCharacters(in: .whitespacesAndNewlines)
     guard !text.isEmpty else { return }
@@ -195,12 +291,13 @@ final class PanelModel: ObservableObject {
         return
       }
     }
+    let fromSpeech = voice || (request == nil && !heard.isEmpty && heard == text)
     reset()
-    entry = text
+    if fromSpeech { heard = text } else { entry = text }
     let id = session
     let t = Tick.now
     working = true
-    job = Task { await route(text, voice: false, id: id, since: t) }
+    job = Task { await route(text, voice: fromSpeech, id: id, since: t) }
   }
 
   func startVoice() {
@@ -216,12 +313,12 @@ final class PanelModel: ObservableObject {
           throw CueError.message("Allow Microphone in System Settings to speak.")
         }
         guard session == id, !Task.isCancelled, !finishPending else { throw CancellationError() }
-        if speech == .parakeet {
+        if let engine {
           guard modelInstalled else {
             throw CueError.message("Download Parakeet in options or choose Apple speech.")
           }
-          try mic.start()
-          Task { try? await ParakeetSession.shared.prepare() }
+          try mic.start(engine: engine)
+          Task { try? await engine.prepare() }
         } else {
           guard await SpeechSession.installed().contains(locale) else {
             throw CueError.message(
@@ -293,10 +390,34 @@ final class PanelModel: ObservableObject {
     working = false
     listening = false
     clearDecision()
+    if entry.isEmpty && !heard.isEmpty {
+      entry = heard
+      refocus()
+    }
   }
   private func route(_ text: String, voice: Bool, id: UUID, since t: UInt64) async {
     do {
+      guard session == id, !Task.isCancelled else { return }
       var intent = parser.parse(text)
+      let custom = phrases.match(text, direct: intent)
+      if let custom { intent = .key(custom) }
+      guard Policy.mayAct(practice: practice, current: session == id) else {
+        guard practice else { return }
+        elapsed = Int(Tick.ms(t).rounded())
+        if intent == .unknown {
+          answer =
+            phrases.allowed(text, key: .marker, practice: practice, parser: parser)
+            ? "No exact match. Save this phrase for a timeline shortcut."
+            : "No exact match. Try another phrase."
+        } else {
+          answer = "Matched · " + intent.title
+        }
+        note = custom == nil ? "Practice · Nothing sent" : "Practice · Saved phrase · Nothing sent"
+        entry = text
+        working = false
+        refocus()
+        return
+      }
       if intent == .stop {
         close()
         return
@@ -309,7 +430,7 @@ final class PanelModel: ObservableObject {
           intent = guess
         }
       }
-      guard session == id, !Task.isCancelled else { return }
+      guard Policy.mayAct(practice: practice, current: session == id) else { return }
       guard intent != .unknown else {
         throw CueError.message("No match. Try “Open Figma”, “Show me Export” or “Ask …”.")
       }
@@ -318,7 +439,7 @@ final class PanelModel: ObservableObject {
       let found = try await desktop.plans(
         for: intent, in: focus, voice: voice, inferred: inferred,
         guideOnly: guide, verified: fastVoice, useOCR: useOCR)
-      guard session == id, !Task.isCancelled else { return }
+      guard Policy.mayAct(practice: practice, current: session == id) else { return }
       guard let first = found.first else { throw CueError.message("No matching action.") }
       if !first.review && found.count == 1 {
         try await perform(first, approved: false, id: id, since: t)
@@ -341,14 +462,19 @@ final class PanelModel: ObservableObject {
         note =
           numbered
           ? "Type a number or select a control"
-          : inferred
-            ? "Local suggestion · review first"
-            : found.count == 1 ? "Check the target" : "Choose a match"
+          : custom != nil
+            ? "Saved phrase · Check the shortcut"
+            : inferred
+              ? "Local suggestion · review first"
+              : found.count == 1 ? "Check the target" : "Choose a match"
         selectionExpires = Task {
           try? await Task.sleep(for: .seconds(12))
           guard !Task.isCancelled, self.session == id else { return }
+          let restore = self.numbered ? "Show numbers" : self.heard
           self.clearDecision()
+          if !restore.isEmpty { self.entry = restore }
           self.note = "Preview expired. Press Return to refresh."
+          self.refocus()
           await self.desktop.reader.clear()
         }
       }
@@ -356,7 +482,7 @@ final class PanelModel: ObservableObject {
   }
 
   func approve(_ index: Int) {
-    guard !working, plans.indices.contains(index) else { return }
+    guard !practice, !working, plans.indices.contains(index) else { return }
     let plan = plans[index]
     let id = session
     let t = Tick.now
@@ -367,7 +493,7 @@ final class PanelModel: ObservableObject {
     }
   }
   private func perform(_ plan: Plan, approved: Bool, id: UUID, since t: UInt64) async throws {
-    guard session == id else { return }
+    guard Policy.mayAct(practice: practice, current: session == id) else { return }
     let response = try await desktop.commit(plan, approved: approved, background: behind)
     guard session == id, !Task.isCancelled else { return }
     elapsed = Int(Tick.ms(t).rounded())

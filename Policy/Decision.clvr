@@ -146,3 +146,54 @@ law no_damaged_audio(r: Bool,d: U32,e: U32): !reusable(r,false,d,e)
  proof by bv
 law speech_invalidates_draft(r: Bool,v: Bool,d: U32,e: U32): !reusable(r,v,d,e) || d == e
  proof by bv
+
+// A load finishing in the background must never publish the state of another model.
+export fun showReadiness(current: Bool, sameEngine: Bool, cancelled: Bool): Bool =
+  current && sameEngine && !cancelled
+
+export fun starter(hasV3: Bool, hasUltra: Bool): U32 =
+  if (hasUltra) { 2u32 } else { if (hasV3) { 1u32 } else { 0u32 } }
+
+law old_load_is_silent(s: Bool,c: Bool): !showReadiness(false,s,c)
+ proof by bv
+law other_model_is_silent(n: Bool,c: Bool): !showReadiness(n,false,c)
+ proof by bv
+law cancelled_load_is_silent(n: Bool,s: Bool): !showReadiness(n,s,true)
+ proof by bv
+law missing_models_select_system(): starter(false,false) == 0u32
+ proof by bv
+law use_v3_when_alone(): starter(true,false) == 1u32
+ proof by bv
+law use_prepared_ultra(v: Bool): starter(v,true) == 2u32
+ proof by bv
+
+// Test a voice or a written phrase entirely inside the panel.
+export fun canAct(practice: Bool, sessionActive: Bool, cancelled: Bool): Bool =
+  !practice && sessionActive && !cancelled
+
+law practice_stays_local(s: Bool, c: Bool): !canAct(true,s,c)
+ proof by bv
+law replaced_session_stops(p: Bool, c: Bool): !canAct(p,false,c)
+ proof by bv
+law cancelled_session_stops(p: Bool,s: Bool): !canAct(p,s,true)
+ proof by bv
+law active_session_may_proceed(): canAct(false,true,false)
+ proof by bv
+
+// A personal phrase is a local alternative name for an existing timeline key.
+// Never replace a built-in route, chain a command, or learn without an explicit choice.
+export fun canSavePhrase(practice: Bool, freeName: Bool, simple: Bool, timeline: Bool, count: U32): Bool =
+  practice && freeName && simple && timeline && count < 24u32
+
+law practice_required_to_save(f: Bool, s: Bool,t: Bool,n: U32): !canSavePhrase(false,f,s,t,n)
+ proof by bv
+law existing_command_wins(p: Bool,s: Bool,t: Bool,n: U32): !canSavePhrase(p,false,s,t,n)
+ proof by bv
+law invalid_phrase_blocked(p: Bool,f: Bool,t: Bool,n: U32): !canSavePhrase(p,f,false,t,n)
+ proof by bv
+law only_timeline_aliases(p: Bool,f: Bool,s: Bool,n: U32): !canSavePhrase(p,f,s,false,n)
+ proof by bv
+law phrase_limit(n: U32): !canSavePhrase(true,true,true,true,n) || n < 24u32
+ proof by bv
+law space_for_last_phrase(): canSavePhrase(true,true,true,true,23u32)
+ proof by bv

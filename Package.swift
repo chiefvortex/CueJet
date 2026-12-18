@@ -18,6 +18,7 @@ let package = Package(
       dependencies: ["Decision", .product(name: "FluidAudio", package: "FluidAudio")]),
     .executableTarget(name: "CueJet", dependencies: ["CueCore"]),
     .executableTarget(name: "CueBench", dependencies: ["CueCore"]),
+    .testTarget(name: "CueJetTests", dependencies: ["CueJet", "CueCore"]),
     .testTarget(name: "CueCoreTests", dependencies: ["CueCore", "Decision"]),
   ]
 )

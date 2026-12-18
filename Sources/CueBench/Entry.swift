@@ -57,10 +57,10 @@ struct Report: Codable {
     cuebench buttons [count]    Test a separate offscreen macOS window
     cuebench fixture            Show a harmless window for a manual comparison
     cuebench routes [tsv]       Check the command parser on typed phrases
-    cuebench voice <folder> [v3|v2|apple] [--locale en_IN] [--tsv path] [--model path] [--json path] [--buttons] [--paced] [--draft] [--wav] [--warm clip]
+    cuebench voice <folder> [v3|ultra|v2|apple] [--locale en_IN] [--tsv path] [--model path] [--json path] [--buttons] [--paced] [--draft] [--wav] [--warm clip]
     cuebench compare <tsv>     Score measured paired attempts, including wrong answers
     cuebench report [folder]   Check the paired replay data and calculate timings
-    cuebench install            Download Parakeet v3 once
+    cuebench install [v3|ultra] Download one selected speech model
     cuebench local              Check optional on-device language model routing
     """
   @MainActor static func main() async {
@@ -119,8 +119,12 @@ struct Report: Codable {
       }
       print(try await LocalReasoning.answer("What shortcut is used to find text on a Mac?"))
     case "install":
-      try await ParakeetSession.shared.prepare(download: true)
-      print("Parakeet v3 is ready.")
+      let name = args.count == 2 ? args[1] : "v3"
+      guard args.count < 3, let model = ParakeetModel(rawValue: name), model != .v2 else {
+        throw CueError.message(usage)
+      }
+      try await ParakeetSession(model: model).prepare(download: true)
+      print("Parakeet", name, "is ready.")
     default:
       print(usage)
     }
@@ -133,12 +137,12 @@ struct Report: Codable {
     }
     let clips = URL(filePath: args[1])
     let source = args.count > 2 && !args[2].hasPrefix("-") ? args[2] : "v3"
-    guard ["v2", "v3", "apple"].contains(source) else { throw CueError.message(usage) }
+    guard ["v2", "v3", "ultra", "apple"].contains(source) else { throw CueError.message(usage) }
     if args.contains("--draft") && (!args.contains("--paced") || source == "apple") {
       throw CueError.message("Use --draft with --paced and a Parakeet model.")
     }
-    let model = opt("--model").map { URL(filePath: $0) } ?? ParakeetSession.defaultFolder
-    let engine = ParakeetSession(directory: model, multilingual: source == "v3")
+    let model = opt("--model").map { URL(filePath: $0) }
+    let engine = ParakeetSession(model: ParakeetModel(rawValue: source) ?? .v3, directory: model)
     let cases = try Case.load(opt("--tsv") ?? "Benchmarks/voice.tsv")
     let voices = try FileManager.default.contentsOfDirectory(
       at: clips, includingPropertiesForKeys: [.isDirectoryKey]

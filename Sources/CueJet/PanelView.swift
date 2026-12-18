@@ -76,7 +76,10 @@ struct PanelView: View {
     HStack(spacing: 9) {
       Wings().frame(width: 19, height: 19)
       Text("CueJet").font(.system(size: 14, weight: .semibold))
-      if !model.settings, let current = model.focus {
+      if !model.settings && model.practice {
+        Text("/").foregroundStyle(.tertiary)
+        Text("Practice").fontWeight(.medium)
+      } else if !model.settings, let current = model.focus {
         Text("/").foregroundStyle(.tertiary)
         Text(current.name).lineLimit(1).foregroundStyle(.secondary)
       }
@@ -110,10 +113,14 @@ struct PanelView: View {
         Spacer()
       } else {
         TextField(
-          model.numbered ? "Choose a number" : "What should I do?",
+          model.practice
+            ? "Try a command" : model.numbered ? "Choose a number" : "What should I do?",
           text: Binding(
             get: { model.entry },
             set: { new in
+              // AppKit can echo the same value when the field regains focus.
+              // Only an actual edit should invalidate the preview or a practice result.
+              guard new != model.entry else { return }
               model.changed()
               model.entry = new
             })
@@ -147,7 +154,7 @@ struct PanelView: View {
   @ViewBuilder private var examples: some View {
     let options =
       model.focus?.editor == true
-      ? ["Add marker", "Set in point", "Show me Export"]
+      ? ["Mark this frame", "Set in point", "Show me Export"]
       : ["Open Finder", "Show numbers", "Ask how to zoom"]
     HStack(spacing: 8) {
       ForEach(options, id: \.self) { phrase in
@@ -222,7 +229,7 @@ struct PanelView: View {
           Text(model.note).font(.system(size: 12, weight: .medium)).lineLimit(3)
         } else if !model.settings {
           Image(systemName: "waveform").font(.system(size: 13))
-          Text(model.speech.rawValue).lineLimit(1)
+          Text(model.speech.displayName).lineLimit(1)
           if model.guide { Text("· Guide") }
         } else {
           Text("On device").fontWeight(.medium)
@@ -231,11 +238,20 @@ struct PanelView: View {
         if model.settings {
           Button("Quit CueJet") { NSApp.terminate(nil) }.buttonStyle(.plain)
         } else if let ms = model.elapsed {
-          Text("\(ms) ms").font(.system(size: 12, design: .monospaced))
+          if model.canSavePhrase {
+            let original = model.entry
+            Menu("Save phrase for…") {
+              ForEach(Shortcut.allCases.filter(\.isEdit), id: \.rawValue) { key in
+                Button(Intent.key(key).title) { model.savePhrase(key, matching: original) }
+              }
+            }.fixedSize().accessibilityLabel("Save this phrase for an editor shortcut")
+          }
+          Text(ms == 0 ? "<1 ms" : "\(ms) ms").font(.system(size: 12, design: .monospaced))
         } else if model.listening {
           Text("Esc to discard")
         } else if !model.entry.isEmpty && !model.working {
-          Button("Run  ↵") { model.send() }.buttonStyle(.plain).foregroundStyle(.primary)
+          Button(model.practice ? "Check  ↵" : "Run  ↵") { model.send() }.buttonStyle(.plain)
+            .foregroundStyle(.primary)
         } else if !model.working {
           Text("Hold ⌥⇧V to talk").font(.system(size: 12, weight: .medium))
         }
@@ -252,17 +268,20 @@ struct PanelView: View {
         Spacer()
         Picker("Voice", selection: $model.speech) {
           ForEach(SpeechChoice.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-        }.labelsHidden().pickerStyle(.segmented).frame(width: 260)
+        }.labelsHidden().pickerStyle(.segmented).frame(width: 338).disabled(model.downloading)
       }
-      if model.speech == .parakeet {
+      if model.speech.model != nil {
         if model.modelInstalled {
           Text(
             model.speechReady
-              ? "Parakeet is ready on this Mac." : "Preparing the local speech model…"
+              ? model.speech.displayName + " is ready on this Mac."
+              : "Preparing the local speech model…"
           ).foregroundStyle(.secondary)
         } else {
-          Button("Download Parakeet v3 (about 470 MB)") { model.downloadModel() }
-            .disabled(model.downloading)
+          Button(
+            "Download " + model.speech.displayName + " (about " + model.speech.downloadSize + ")"
+          ) { model.downloadModel() }
+          .disabled(model.downloading)
         }
       } else {
         Picker("English", selection: $model.locale) {
@@ -270,8 +289,25 @@ struct PanelView: View {
             Text(Locale.current.localizedString(forIdentifier: tag) ?? tag).tag(tag)
           }
         }.onChange(of: model.locale) { _, _ in model.warm() }
+        if !model.speechReady {
+          Text("No installed speech model for this locale yet.").foregroundStyle(.secondary)
+        }
       }
       Divider()
+      toggle(
+        "Practice", "Check a phrase and its timing without acting. Resets on quit.", $model.practice
+      )
+      if !model.phrases.items.isEmpty {
+        Menu("Remove a saved phrase…") {
+          ForEach(model.phrases.items.keys.sorted(), id: \.self) { phrase in
+            if let key = model.phrases.items[phrase] {
+              Button("Remove “" + phrase + "” · " + Intent.key(key).title) {
+                model.removePhrase(phrase)
+              }
+            }
+          }
+        }.fixedSize()
+      }
       toggle("Guide clicks", "Point to a control instead of pressing it.", $model.guide)
       toggle(
         "Keep focus when opening apps",

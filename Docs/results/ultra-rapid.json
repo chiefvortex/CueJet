@@ -1,0 +1,1521 @@
+{
+  "observations" : [
+    {
+      "expected" : "open.resolve",
+      "ms" : 40.951958,
+      "resolved" : "open.resolve",
+      "transcript" : "Launch DaVinci Resolve.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 31.127083,
+      "resolved" : "reject",
+      "transcript" : "Open Adobe Premier",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 34.13975,
+      "resolved" : "reject",
+      "transcript" : "Fleece switch to Figma.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 31.412291,
+      "resolved" : "open.codex",
+      "transcript" : "Launch codecs",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.finalcut",
+      "ms" : 32.367667,
+      "resolved" : "reject",
+      "transcript" : "Open final control.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 33.729208,
+      "resolved" : "open.browseros",
+      "transcript" : "Switch to browser OS.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.notes",
+      "ms" : 34.05625,
+      "resolved" : "open.notes",
+      "transcript" : "Could you open Apple notes please?",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 32.023125,
+      "resolved" : "open.obsidian",
+      "transcript" : "Go to Obsidian.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.safari",
+      "ms" : 32.759541,
+      "resolved" : "reject",
+      "transcript" : "Open UFI Safari.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "folder.downloads",
+      "ms" : 33.025291,
+      "resolved" : "folder.downloads",
+      "transcript" : "Go to my downloads folder.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "folder.applications",
+      "ms" : 30.581542,
+      "resolved" : "folder.applications",
+      "transcript" : "Open applications",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "folder.music",
+      "ms" : 31.492625,
+      "resolved" : "folder.music",
+      "transcript" : "Open the music folder.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 31.549208,
+      "resolved" : "key.nextTab",
+      "transcript" : "Switch to next tab.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 32.438542,
+      "resolved" : "key.previousTab",
+      "transcript" : "Switch to previous tab.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 30.150416,
+      "resolved" : "key.find",
+      "transcript" : "Open find.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.newTab",
+      "ms" : 31.08175,
+      "resolved" : "key.newTab",
+      "transcript" : "Open a new tab.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.play",
+      "ms" : 32.107125,
+      "resolved" : "key.play",
+      "transcript" : "Play the timeline.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.forward",
+      "ms" : 31.695875,
+      "resolved" : "key.forward",
+      "transcript" : "Shuttle forward.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.reverse",
+      "ms" : 30.938917,
+      "resolved" : "key.reverse",
+      "transcript" : "Shuttle backwards.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.pause",
+      "ms" : 31.6955,
+      "resolved" : "key.pause",
+      "transcript" : "Stop playback.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.nextFrame",
+      "ms" : 31.195167,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.previousFrame",
+      "ms" : 31.097958,
+      "resolved" : "key.previousFrame",
+      "transcript" : "Move back one frame.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 30.566458,
+      "resolved" : "key.markIn",
+      "transcript" : "Mark in point.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 30.34075,
+      "resolved" : "key.markOut",
+      "transcript" : "Markout point",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 30.871333,
+      "resolved" : "reject",
+      "transcript" : "ID marker.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "click.export",
+      "ms" : 34.275208,
+      "resolved" : "click.export",
+      "transcript" : "Please press the export button.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 34.460084,
+      "resolved" : "click.library",
+      "transcript" : "Click on the library button.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 31.374333,
+      "resolved" : "click.review",
+      "transcript" : "Press review",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "show.settings",
+      "ms" : 33.625417,
+      "resolved" : "show.settings",
+      "transcript" : "Show me the settings button.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "numbers",
+      "ms" : 31.669166,
+      "resolved" : "numbers",
+      "transcript" : "Number the buttons.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 32.75275,
+      "resolved" : "reject",
+      "transcript" : "Please do not press export.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 31.460292,
+      "resolved" : "reject",
+      "transcript" : "Don't add a marker.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 34.65075,
+      "resolved" : "reject",
+      "transcript" : "If I open Figma will disclose.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.220917,
+      "resolved" : "reject",
+      "transcript" : "Never click the library button.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 34.313709,
+      "resolved" : "reject",
+      "transcript" : "Could you open Safari and click preview?",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "stop",
+      "ms" : 29.69825,
+      "resolved" : "stop",
+      "transcript" : "Never mind.",
+      "voice" : "Aman"
+    },
+    {
+      "expected" : "open.resolve",
+      "ms" : 33.032959,
+      "resolved" : "open.resolve",
+      "transcript" : "Launch da Vinci Resolve.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 32.455959,
+      "resolved" : "open.premiere",
+      "transcript" : "Open Adobe Premiere.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 33.318209,
+      "resolved" : "open.figma",
+      "transcript" : "Please switch to Figma.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 32.95225,
+      "resolved" : "open.codex",
+      "transcript" : "Launch codex",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.finalcut",
+      "ms" : 36.382375,
+      "resolved" : "open.finalcut",
+      "transcript" : "Open Final Cut Pro.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 37.704417,
+      "resolved" : "open.browseros",
+      "transcript" : "Switch to browser OS.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.notes",
+      "ms" : 34.689333,
+      "resolved" : "open.notes",
+      "transcript" : "Could you open Apple notes, please?",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 31.910208,
+      "resolved" : "open.obsidian",
+      "transcript" : "Go to Obsidian.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.safari",
+      "ms" : 31.760292,
+      "resolved" : "open.safari",
+      "transcript" : "Open up Safari.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "folder.downloads",
+      "ms" : 32.507,
+      "resolved" : "folder.downloads",
+      "transcript" : "Go to my downloads folder.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "folder.applications",
+      "ms" : 31.01175,
+      "resolved" : "folder.applications",
+      "transcript" : "Open applications.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "folder.music",
+      "ms" : 32.430667,
+      "resolved" : "folder.music",
+      "transcript" : "Open the music folder.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 31.4385,
+      "resolved" : "key.nextTab",
+      "transcript" : "Switch to next tab.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 32.559541,
+      "resolved" : "key.previousTab",
+      "transcript" : "Switch to previous tab.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 29.661542,
+      "resolved" : "key.find",
+      "transcript" : "Open find.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.newTab",
+      "ms" : 33.992042,
+      "resolved" : "key.newTab",
+      "transcript" : "Open a new tab.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.play",
+      "ms" : 31.952084,
+      "resolved" : "key.play",
+      "transcript" : "Play the timeline.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.forward",
+      "ms" : 31.344291,
+      "resolved" : "key.forward",
+      "transcript" : "Shuttle forward.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.reverse",
+      "ms" : 31.159125,
+      "resolved" : "key.reverse",
+      "transcript" : "Shuttle backwards.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.pause",
+      "ms" : 31.225041,
+      "resolved" : "key.pause",
+      "transcript" : "Stop playback.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.nextFrame",
+      "ms" : 30.735833,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.previousFrame",
+      "ms" : 30.612042,
+      "resolved" : "key.previousFrame",
+      "transcript" : "Move back one frame.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 30.210458,
+      "resolved" : "reject",
+      "transcript" : "Mark and point.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 30.393916,
+      "resolved" : "key.markOut",
+      "transcript" : "Markout point.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 29.458625,
+      "resolved" : "reject",
+      "transcript" : "Adamaka",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "click.export",
+      "ms" : 32.550083,
+      "resolved" : "click.export",
+      "transcript" : "Please press the export button.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 32.11975,
+      "resolved" : "click.library",
+      "transcript" : "Click on the library button.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 30.6105,
+      "resolved" : "click.preview",
+      "transcript" : "Press preview",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "show.settings",
+      "ms" : 31.768834,
+      "resolved" : "show.settings",
+      "transcript" : "Show me the settings button.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "numbers",
+      "ms" : 34.535291,
+      "resolved" : "numbers",
+      "transcript" : "Number the buttons.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 36.188792,
+      "resolved" : "reject",
+      "transcript" : "Please do not press export.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.713125,
+      "resolved" : "reject",
+      "transcript" : "Don't add a marker.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 35.25,
+      "resolved" : "reject",
+      "transcript" : "If I open Figma will this close?",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 32.864459,
+      "resolved" : "reject",
+      "transcript" : "Never click the library button.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 35.006375,
+      "resolved" : "reject",
+      "transcript" : "Could you open Safari and click preview?",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "stop",
+      "ms" : 29.42975,
+      "resolved" : "stop",
+      "transcript" : "Never mind.",
+      "voice" : "Daniel"
+    },
+    {
+      "expected" : "open.resolve",
+      "ms" : 33.002667,
+      "resolved" : "open.resolve",
+      "transcript" : "Launch Da Vinci Resolve.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 31.579708,
+      "resolved" : "open.premiere",
+      "transcript" : "Open Adobe Premiere.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 32.58325,
+      "resolved" : "open.figma",
+      "transcript" : "Please switch to Figma.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 30.930542,
+      "resolved" : "open.codex",
+      "transcript" : "Launch codex",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.finalcut",
+      "ms" : 35.09725,
+      "resolved" : "open.finalcut",
+      "transcript" : "Open Final Cut Pro.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 37.367958,
+      "resolved" : "open.browseros",
+      "transcript" : "Switch to browser OS.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.notes",
+      "ms" : 34.491292,
+      "resolved" : "open.notes",
+      "transcript" : "Could you open Apple notes please?",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 31.536791,
+      "resolved" : "open.obsidian",
+      "transcript" : "Go to Obsidian.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.safari",
+      "ms" : 31.430917,
+      "resolved" : "open.safari",
+      "transcript" : "Open up Safari.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "folder.downloads",
+      "ms" : 39.705958,
+      "resolved" : "folder.downloads",
+      "transcript" : "Go to my downloads folder.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "folder.applications",
+      "ms" : 29.762125,
+      "resolved" : "folder.applications",
+      "transcript" : "Open applications",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "folder.music",
+      "ms" : 31.196875,
+      "resolved" : "folder.music",
+      "transcript" : "Open the music folder.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 31.640875,
+      "resolved" : "key.nextTab",
+      "transcript" : "Switch to next tab.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 31.963625,
+      "resolved" : "key.previousTab",
+      "transcript" : "Switch to previous tab.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 30.142125,
+      "resolved" : "key.find",
+      "transcript" : "Open find.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.newTab",
+      "ms" : 30.650875,
+      "resolved" : "key.newTab",
+      "transcript" : "Open a new tab.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.play",
+      "ms" : 31.025458,
+      "resolved" : "key.play",
+      "transcript" : "Play the timeline.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.forward",
+      "ms" : 29.7295,
+      "resolved" : "key.forward",
+      "transcript" : "Shuttle forward.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.reverse",
+      "ms" : 30.6185,
+      "resolved" : "key.reverse",
+      "transcript" : "Shuttle backwards.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.pause",
+      "ms" : 31.294042,
+      "resolved" : "key.pause",
+      "transcript" : "Stop playback.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.nextFrame",
+      "ms" : 30.292333,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.previousFrame",
+      "ms" : 30.295292,
+      "resolved" : "key.previousFrame",
+      "transcript" : "Move back one frame.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 29.834625,
+      "resolved" : "reject",
+      "transcript" : "Marking point",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 30.896792,
+      "resolved" : "key.markOut",
+      "transcript" : "Mark out point.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 30.364334,
+      "resolved" : "key.marker",
+      "transcript" : "Add a marker.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "click.export",
+      "ms" : 32.401208,
+      "resolved" : "click.export",
+      "transcript" : "Please press the export button.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 32.659333,
+      "resolved" : "click.library",
+      "transcript" : "Click on the library button.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 31.273,
+      "resolved" : "click.preview",
+      "transcript" : "Press preview",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "show.settings",
+      "ms" : 33.67875,
+      "resolved" : "show.settings",
+      "transcript" : "Show me the settings button.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "numbers",
+      "ms" : 33.508625,
+      "resolved" : "numbers",
+      "transcript" : "Number the buttons.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.981833,
+      "resolved" : "reject",
+      "transcript" : "Please do not press export.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 35.563208,
+      "resolved" : "reject",
+      "transcript" : "Don't add a marker.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 35.58375,
+      "resolved" : "reject",
+      "transcript" : "If I open Figma will disclose.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.112541,
+      "resolved" : "reject",
+      "transcript" : "Never click the library button.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 36.166167,
+      "resolved" : "reject",
+      "transcript" : "Could you open Safari and click Preview?",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "stop",
+      "ms" : 30.466584,
+      "resolved" : "stop",
+      "transcript" : "Never mind.",
+      "voice" : "Karen"
+    },
+    {
+      "expected" : "open.resolve",
+      "ms" : 34.373417,
+      "resolved" : "open.resolve",
+      "transcript" : "Launch Da Vinci Resolve.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 32.2955,
+      "resolved" : "open.premiere",
+      "transcript" : "Open Adobe Premiere.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 39.449,
+      "resolved" : "open.figma",
+      "transcript" : "Please switch to Figma.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 32.828709,
+      "resolved" : "open.codex",
+      "transcript" : "Launch codex",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.finalcut",
+      "ms" : 32.01225,
+      "resolved" : "open.finalcut",
+      "transcript" : "Open Final Cut Pro.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 32.284916,
+      "resolved" : "open.browseros",
+      "transcript" : "Switch to browser OS.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.notes",
+      "ms" : 33.07975,
+      "resolved" : "open.notes",
+      "transcript" : "Could you open Apple notes please?",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 30.704042,
+      "resolved" : "open.obsidian",
+      "transcript" : "Go to Obsidian.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.safari",
+      "ms" : 30.623042,
+      "resolved" : "open.safari",
+      "transcript" : "Open up Safari.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "folder.downloads",
+      "ms" : 32.173209,
+      "resolved" : "folder.downloads",
+      "transcript" : "Go to my downloads folder.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "folder.applications",
+      "ms" : 30.35225,
+      "resolved" : "folder.applications",
+      "transcript" : "Open applications.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "folder.music",
+      "ms" : 30.944958,
+      "resolved" : "folder.music",
+      "transcript" : "Open the music folder.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 31.577875,
+      "resolved" : "key.nextTab",
+      "transcript" : "Switch to next tab.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 32.532667,
+      "resolved" : "key.previousTab",
+      "transcript" : "Switch to previous tab.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 30.320625,
+      "resolved" : "key.find",
+      "transcript" : "Open find.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.newTab",
+      "ms" : 31.042625,
+      "resolved" : "key.newTab",
+      "transcript" : "Open a new tab.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.play",
+      "ms" : 31.117666,
+      "resolved" : "key.play",
+      "transcript" : "Play the timeline.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.forward",
+      "ms" : 37.02575,
+      "resolved" : "key.forward",
+      "transcript" : "Shuttle forward.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.reverse",
+      "ms" : 30.158041,
+      "resolved" : "key.reverse",
+      "transcript" : "Shuttle backwards.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.pause",
+      "ms" : 30.606916,
+      "resolved" : "key.pause",
+      "transcript" : "Stop playback.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.nextFrame",
+      "ms" : 29.764375,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.previousFrame",
+      "ms" : 29.858167,
+      "resolved" : "key.previousFrame",
+      "transcript" : "Move back one frame.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 29.495917,
+      "resolved" : "reject",
+      "transcript" : "Marking point.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 29.117583,
+      "resolved" : "key.markOut",
+      "transcript" : "Markout point",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 29.686958,
+      "resolved" : "key.marker",
+      "transcript" : "Add a marker.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "click.export",
+      "ms" : 31.25325,
+      "resolved" : "click.export",
+      "transcript" : "Please press the export button.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 32.04625,
+      "resolved" : "click.library",
+      "transcript" : "Click on the library button.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 29.059083,
+      "resolved" : "click.preview",
+      "transcript" : "Press preview",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "show.settings",
+      "ms" : 32.190375,
+      "resolved" : "show.settings",
+      "transcript" : "Show me the settings button.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "numbers",
+      "ms" : 31.672416,
+      "resolved" : "numbers",
+      "transcript" : "Number the buttons.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 32.539958,
+      "resolved" : "reject",
+      "transcript" : "Please do not press export.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 31.969333,
+      "resolved" : "reject",
+      "transcript" : "Don't add a marker.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.409792,
+      "resolved" : "reject",
+      "transcript" : "If I open Figma will this close?",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 32.855042,
+      "resolved" : "reject",
+      "transcript" : "Never click the library button.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 34.49375,
+      "resolved" : "reject",
+      "transcript" : "Could you open Safari and click preview?",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "stop",
+      "ms" : 29.630208,
+      "resolved" : "stop",
+      "transcript" : "Never mind.",
+      "voice" : "Moira"
+    },
+    {
+      "expected" : "open.resolve",
+      "ms" : 33.438917,
+      "resolved" : "open.resolve",
+      "transcript" : "Launch da Vinci Resolve.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 31.762083,
+      "resolved" : "open.premiere",
+      "transcript" : "Open Adobe Premiere",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 32.347375,
+      "resolved" : "open.figma",
+      "transcript" : "Please switch to Figma.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 30.3545,
+      "resolved" : "open.codex",
+      "transcript" : "Launch codex",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.finalcut",
+      "ms" : 31.7715,
+      "resolved" : "open.finalcut",
+      "transcript" : "Open Final Cut Pro.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 32.305125,
+      "resolved" : "reject",
+      "transcript" : "Switch to browser rows.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.notes",
+      "ms" : 32.788334,
+      "resolved" : "open.notes",
+      "transcript" : "Could you open Apple notes please?",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 31.538875,
+      "resolved" : "open.obsidian",
+      "transcript" : "Go to Obsidian.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.safari",
+      "ms" : 30.779416,
+      "resolved" : "open.safari",
+      "transcript" : "Open up Safari.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "folder.downloads",
+      "ms" : 32.624167,
+      "resolved" : "folder.downloads",
+      "transcript" : "Go to my downloads folder.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "folder.applications",
+      "ms" : 29.652416,
+      "resolved" : "folder.applications",
+      "transcript" : "Open applications",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "folder.music",
+      "ms" : 31.941416,
+      "resolved" : "folder.music",
+      "transcript" : "Open the music folder.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 31.639542,
+      "resolved" : "reject",
+      "transcript" : "Switch to next time.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 32.510708,
+      "resolved" : "reject",
+      "transcript" : "Switch to previous time.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 30.009916,
+      "resolved" : "key.find",
+      "transcript" : "Open find.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.newTab",
+      "ms" : 30.66275,
+      "resolved" : "key.newTab",
+      "transcript" : "Open a new tab.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.play",
+      "ms" : 31.340083,
+      "resolved" : "key.play",
+      "transcript" : "Play the timeline.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.forward",
+      "ms" : 31.088042,
+      "resolved" : "key.forward",
+      "transcript" : "Shuttle forward.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.reverse",
+      "ms" : 31.070625,
+      "resolved" : "key.reverse",
+      "transcript" : "Shuttle backwards.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.pause",
+      "ms" : 30.741333,
+      "resolved" : "key.pause",
+      "transcript" : "Stop playback.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.nextFrame",
+      "ms" : 32.970583,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.previousFrame",
+      "ms" : 31.351417,
+      "resolved" : "key.previousFrame",
+      "transcript" : "Move back one frame.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 30.944875,
+      "resolved" : "key.markIn",
+      "transcript" : "Mark in point.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 30.960916,
+      "resolved" : "key.markOut",
+      "transcript" : "Markout point.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 30.603041,
+      "resolved" : "reject",
+      "transcript" : "Add a mock.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "click.export",
+      "ms" : 32.428125,
+      "resolved" : "click.export",
+      "transcript" : "Please press the export button.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 32.886709,
+      "resolved" : "click.library",
+      "transcript" : "Click on the library button.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 30.595167,
+      "resolved" : "click.preview",
+      "transcript" : "Press preview.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "show.settings",
+      "ms" : 32.5755,
+      "resolved" : "show.settings",
+      "transcript" : "Show me the settings button.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "numbers",
+      "ms" : 32.334042,
+      "resolved" : "numbers",
+      "transcript" : "Number the buttons.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.356583,
+      "resolved" : "reject",
+      "transcript" : "Please do not press export.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 32.990833,
+      "resolved" : "reject",
+      "transcript" : "Don't add a mark.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 34.2225,
+      "resolved" : "reject",
+      "transcript" : "If I open Figma will disclose.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 32.295875,
+      "resolved" : "reject",
+      "transcript" : "Never click the library button.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 38.224166,
+      "resolved" : "reject",
+      "transcript" : "Could you open Safari and click preview?",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "stop",
+      "ms" : 29.785041,
+      "resolved" : "stop",
+      "transcript" : "Never mind.",
+      "voice" : "Rishi"
+    },
+    {
+      "expected" : "open.resolve",
+      "ms" : 33.166667,
+      "resolved" : "open.resolve",
+      "transcript" : "Launch DaVinci Resolve.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.premiere",
+      "ms" : 32.308667,
+      "resolved" : "open.premiere",
+      "transcript" : "Open Adobe Premiere.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.figma",
+      "ms" : 32.933542,
+      "resolved" : "open.figma",
+      "transcript" : "Please switch to Figma.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.codex",
+      "ms" : 31.896042,
+      "resolved" : "open.codex",
+      "transcript" : "Launch codex",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.finalcut",
+      "ms" : 35.616042,
+      "resolved" : "open.finalcut",
+      "transcript" : "Open Final Cut Pro.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.browseros",
+      "ms" : 33.322042,
+      "resolved" : "open.browseros",
+      "transcript" : "Switch to browser OS.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.notes",
+      "ms" : 33.961041,
+      "resolved" : "open.notes",
+      "transcript" : "Could you open Apple notes please?",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.obsidian",
+      "ms" : 32.091708,
+      "resolved" : "open.obsidian",
+      "transcript" : "Go to Obsidian.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "open.safari",
+      "ms" : 30.638834,
+      "resolved" : "open.safari",
+      "transcript" : "Open up Safari.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "folder.downloads",
+      "ms" : 31.984833,
+      "resolved" : "folder.downloads",
+      "transcript" : "Go to my downloads folder.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "folder.applications",
+      "ms" : 30.006584,
+      "resolved" : "folder.applications",
+      "transcript" : "Open applications",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "folder.music",
+      "ms" : 31.584917,
+      "resolved" : "folder.music",
+      "transcript" : "Open the music folder.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.nextTab",
+      "ms" : 31.649833,
+      "resolved" : "key.nextTab",
+      "transcript" : "Switch to Next tab.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.previousTab",
+      "ms" : 32.943042,
+      "resolved" : "key.previousTab",
+      "transcript" : "Switch to previous tab.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.find",
+      "ms" : 30.1575,
+      "resolved" : "key.find",
+      "transcript" : "Open find.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.newTab",
+      "ms" : 30.8705,
+      "resolved" : "key.newTab",
+      "transcript" : "Open a new tab.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.play",
+      "ms" : 36.101583,
+      "resolved" : "key.play",
+      "transcript" : "Play the timeline.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.forward",
+      "ms" : 31.695875,
+      "resolved" : "key.forward",
+      "transcript" : "Shuttle forward.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.reverse",
+      "ms" : 31.489208,
+      "resolved" : "key.reverse",
+      "transcript" : "Shuttle backwards.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.pause",
+      "ms" : 32.824042,
+      "resolved" : "key.pause",
+      "transcript" : "Stop playback.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.nextFrame",
+      "ms" : 31.7625,
+      "resolved" : "key.nextFrame",
+      "transcript" : "One frame forward.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.previousFrame",
+      "ms" : 30.954334,
+      "resolved" : "key.previousFrame",
+      "transcript" : "Move back one frame.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.markIn",
+      "ms" : 30.878,
+      "resolved" : "reject",
+      "transcript" : "Mark and point.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.markOut",
+      "ms" : 31.325208,
+      "resolved" : "key.markOut",
+      "transcript" : "Markout point.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "key.marker",
+      "ms" : 31.42325,
+      "resolved" : "key.marker",
+      "transcript" : "Add a marker.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "click.export",
+      "ms" : 32.683208,
+      "resolved" : "click.export",
+      "transcript" : "Please press the export button.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "click.library",
+      "ms" : 34.301417,
+      "resolved" : "click.library",
+      "transcript" : "Click on the library button.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "click.preview",
+      "ms" : 31.324917,
+      "resolved" : "click.preview",
+      "transcript" : "Press preview.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "show.settings",
+      "ms" : 32.454375,
+      "resolved" : "show.settings",
+      "transcript" : "Show me the settings button.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "numbers",
+      "ms" : 34.689708,
+      "resolved" : "numbers",
+      "transcript" : "Number the buttons.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 33.49575,
+      "resolved" : "reject",
+      "transcript" : "Please do not press export.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 32.041,
+      "resolved" : "reject",
+      "transcript" : "Don't add a marker.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 34.209792,
+      "resolved" : "reject",
+      "transcript" : "If I open Figma will disclose.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 32.703417,
+      "resolved" : "reject",
+      "transcript" : "Never click the library button.",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "reject",
+      "ms" : 34.467083,
+      "resolved" : "reject",
+      "transcript" : "Could you open Safari and click preview?",
+      "voice" : "Samantha"
+    },
+    {
+      "expected" : "stop",
+      "ms" : 29.7405,
+      "resolved" : "stop",
+      "transcript" : "Never mind.",
+      "voice" : "Samantha"
+    }
+  ],
+  "preparationMS" : 115.345041,
+  "source" : "ultra",
+  "verifiedPressMS" : [
+
+  ]
+}

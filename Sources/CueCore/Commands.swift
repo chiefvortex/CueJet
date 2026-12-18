@@ -106,11 +106,20 @@ public enum Shortcut: String, CaseIterable, Sendable {
     case .play: ["play timeline", "play the timeline", "play pause", "toggle playback"]
     case .markIn: ["set in point", "mark in", "set an in point", "mark in point"]
     case .markOut: ["set out point", "mark out", "set an out point", "mark out point"]
-    case .marker: ["add marker", "add a marker", "drop a marker", "drop marker"]
+    case .marker:
+      [
+        "add marker", "add a marker", "drop a marker", "drop marker", "place a marker",
+        "mark this frame", "mark this moment", "mark this spot", "set a marker",
+        "add a timeline marker", "place a timeline marker", "drop a marker here",
+      ]
     case .nextFrame: ["next frame", "one frame forward", "move forward one frame"]
     case .previousFrame: ["previous frame", "one frame back", "move back one frame"]
-    case .forward: ["play forward", "shuttle forward"]
-    case .reverse: ["play backwards", "play backward", "shuttle backwards"]
+    case .forward: ["play forward", "shuttle forward", "play the timeline forward"]
+    case .reverse:
+      [
+        "play backwards", "play backward", "shuttle backwards", "play the timeline backwards",
+        "play in reverse",
+      ]
     case .pause: ["pause timeline", "pause the timeline", "stop playback"]
     }
   }

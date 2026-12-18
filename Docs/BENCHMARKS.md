@@ -4,7 +4,46 @@
 
 How much time do you wait after you stop speaking? How often did the command mean what you intended? These are separate measurements. The tests below use synthesized English, local inference and purpose-built test windows. There is no direct Skydive measurement.
 
-## Voice at speaking speed
+## Parakeet Ultra on 434 clips
+
+**Ultra got 409/434 decisions right (94.2%).** Counting only commands that requested an action, that was **342/367 (93.2%)**. All 57 refusals and 10 stops matched. The other 25 results comprised 24 misses and one wrong label. “Press Preview” became “Press Review”. That is why every press still needs approval. There was no live button press in this comparison.
+
+| English test | Number of clips | Ultra | Parakeet v3 |
+|---|---:|---:|---:|
+| [32 phrases](../Benchmarks/voice.tsv) × four voices at 180 wpm | 128 | [120](results/ultra-voice.json) | [120](results/v3.json) |
+| [30 extra phrases](../Benchmarks/extra.tsv) × three voices at 180 wpm | 90 | [88](results/ultra-extra.json) | [86](results/extra.json) |
+| [36 more phrases](../Benchmarks/rapid.tsv) × six voices at 225 wpm | 216 | [201](results/ultra-rapid.json) | [193](results/rapid-v3.json) |
+| **All clips** | **434** | **409** | **399** |
+
+The third list uses different phrases and a different mix of voices. It cannot isolate the effect of speaking faster. These are synthetic English commands, with no personal phrases, model suggestions or editor interaction. The parser was designed around this workflow. Treat the result as a regression test. A person’s microphone, room, accent and vocabulary can change it considerably. Try Practice before turning on quick voice navigation.
+
+| Type of command | Ultra correct | Total |
+|---|---:|---:|
+| Launch | 103 | 110 |
+| Folder | 32 | 32 |
+| Shortcut | 135 | 152 |
+| Press | 46 | 47 |
+| Highlight | 20 | 20 |
+| Number controls | 6 | 6 |
+
+By voice, Ultra got 59/66 for Aman, 65/68 for Daniel, 67/68 for Karen, 64/66 for Moira, 57/68 for Rishi and 97/98 for Samantha. In particular, some short tab commands came back as “time”. The router declines those transcripts.
+
+### What the speed numbers cover
+
+Feeding all audio before starting inference, **Ultra took 31.49 ms median and 35.10 ms p95** to decode and route. The v3 equivalents were 31.75 and 38.47 ms. These are whole-clip processing times. The first Ultra preparation took 8.96 seconds on this copy of the model. Later preparations in that series took about 111–126 ms. The app begins warming the model when it starts.
+
+I also delivered the buffers at their recorded pace. With early decoding, Ultra reused or was already processing a provisional result in **354/434** cases. All 434 routing decisions agreed with the unpaced run. The clocks measure recognition and command selection only. They exclude physical microphone and key handling, drawing, any review, app execution and display response.
+
+| Ultra in real-time replay | Early decode median | Early decode p95 | Wait for release median | Wait for release p95 |
+|---|---:|---:|---:|---:|
+| Last above-threshold sample → parsed command | 171.83 ms | 205.93 ms | 202.35 ms | 245.41 ms |
+| Final buffer → parsed command | 0.088 ms | 35.97 ms | 38.28 ms | 53.05 ms |
+
+These clips have a median 163.63 ms of trailing quiet. The tiny median in the second row measures the work **left** after the last buffer arrived. A real speaker who releases immediately can leave the entire recognition step outstanding. The first row adds each clip’s own quiet tail back to the measured interval. Signal end is the last converted sample with absolute amplitude above 0.001 at 16 kHz. The two paced conditions agreed on **434/434** decisions. On the 409 clips correct in both, early decoding finished sooner on **374** and saved **33.58 ms** at the median of the paired differences. That is distinct from subtracting the two column medians. Some trials got slower. This was a single paired replay, with the draft runs first and other development work on the Mac.
+
+Raw paced results with drafts are available for the [first](results/ultra-paced-voice.json), [extra](results/ultra-paced-extra.json) and [rapid](results/ultra-paced-rapid.json) lists. Compare the corresponding [first](results/ultra-wait-voice.json), [extra](results/ultra-wait-extra.json) and [rapid](results/ultra-wait-rapid.json) runs without drafts.
+
+## Parakeet v3 at speaking speed
 
 I replayed 218 generated clips through the same format converter and speech collector as the app. Each clip was replayed twice at its recorded pace. One pass waited for the last buffer to start Parakeet v3. The other allowed a speculative decode during a pause. Both passes ended at the same parsed command on all 218 recordings.
 
@@ -19,11 +58,11 @@ The difference between the first row’s medians was about **40 ms**. On the 206
 
 The app starts a draft after at least 96 ms of quiet, at most four times per command. The draft is never sent to an app before release. A later sample over the threshold invalidates it. Background noise may prevent drafts and very quiet speech may be missed. For example, all 30 Aman clips took the normal decode path, while both sets of Samantha clips used early decoding. The rate of reuse in a real room is unknown.
 
-The data include one warm, prepared process per set. The first process in this series needed 13.41 s to prepare its model, including setup outside the measured interval. Subsequent launches here took roughly 104–128 ms. The app prepares the selected local model on launch. These figures exclude any model download.
+Each set runs in a separate process that prepares the model before replay. The first process in this series needed 13.41 s to prepare its model, including setup outside the measured interval. Subsequent launches here took roughly 104–128 ms. The app prepares the selected local model on launch. These figures exclude any model download.
 
 [Early voice](results/draft-voice.json) · [Early extra](results/draft-extra.json) · [Baseline voice](results/paced-voice.json) · [Baseline extra](results/paced-extra.json)
 
-## What the commands got right
+## What Parakeet v3 got right on the first two lists
 
 An exact match means the app or shortcut identifier, the normalized label and operation, a stop, or the intended refusal matched the fixture. This is a command-level metric. It cannot establish word error rate, the quality of free-form dictation, whether an editor accepted a shortcut, or how well the model understands a particular person.
 
@@ -50,11 +89,11 @@ That is 93.6% on positive commands and 94.5% overall. Eleven requested actions p
 | Aman | Extra | 28 / 30 |
 | Moira | Extra | 28 / 30 |
 
-The [first list](../Benchmarks/voice.tsv) was used during parser development, including joining words split by transcription. The [additional list](../Benchmarks/extra.tsv) tests a different mix of phrases. Both lists exercise features the app was built for. The 62 written requests include alternate phrasings, a stop and eight refusals. The typed tests match 62/62. Six synthetic voices are not a representative sample of human speech. In particular, missed “tab” commands in the Rishi voice are a reason to leave voice review on when first trying the app.
+The [first list](../Benchmarks/voice.tsv) was used during parser development, including joining words split by transcription. The [additional list](../Benchmarks/extra.tsv) tests a different mix of phrases. Both lists exercise features the app was built for. These 62 written requests include alternate phrasings, a stop and eight refusals. The typed tests for these lists match 62/62. Six synthetic voices are not a representative sample of human speech. In particular, missed “tab” commands in the Rishi voice are a reason to leave voice review on when first trying the app.
 
 ### Model selection on the first 128 clips
 
-These replays feed recorded audio as fast as the converter can supply it. Parakeet processes the clip at the end. Apple speech can process some audio earlier. The remaining latencies are therefore specific to the replay setup. The app offers Parakeet v3 and Apple speech. Parakeet v2 was an additional benchmark.
+These replays feed recorded audio as fast as the converter can supply it. Parakeet processes the clip at the end. Apple speech can process some audio earlier. The remaining latencies are therefore specific to the replay setup. The app offers Ultra, Parakeet v3 and Apple speech. Parakeet v2 was an additional benchmark.
 
 | Engine | Correct | No match on requested action | Other mismatch | Median after final buffer | p95 |
 |---|---:|---:|---:|---:|---:|
@@ -70,7 +109,7 @@ Parakeet v3 also got [86 of 90 additional clips](results/extra.json) right. Its 
 | Path | Samples | Median | p95 | Maximum |
 |---|---:|---:|---:|---:|
 | [Typed phrase to native handler](results/buttons.txt) | 200 | 4.84 ms | 8.24 ms | 30.46 ms |
-| Recorded speech, full decode to native handler | 29 | 42.51 ms | 69.11 ms | 70.89 ms |
+| Parakeet v3, full decode to native handler | 29 | 42.51 ms | 69.11 ms | 70.89 ms |
 
 The first typed press took 52.35 ms before the 200 warm samples, excluding process launch. [The harness](../Sources/CueBench/Fixture.swift) launches a separate offscreen AppKit child with six real buttons. It parses a phrase, scans accessibility elements, requires a unique enabled match, reads the button independently and invokes its accessibility press. The child reports the label and timestamp from the receiving handler on the shared monotonic clock.
 
@@ -110,7 +149,22 @@ The following tests require app control for the benchmark host and a usable wind
 "$BIN" voice .build/voices apple --locale en_US
 ```
 
-Supply `--model /path/to/parakeet-tdt-0.6b-v2` with `v2` to measure a separate local model. `--wav` selects numbered WAV files in place of AIFF. `--warm path/to/example.wav` runs an excluded warm-up clip for Parakeet. `cuebench local` checks optional on-device language capabilities. Reported percentiles use nearest rank, pooling raw observations before sorting. The first two speech commands above alternate which configuration runs first across the two lists. This was a single pass per condition.
+To reproduce the larger comparison, keep those two lists and the v3 results in place. Run `"$BIN" install ultra` if the Ultra model is missing. These calls use no microphone or window control. Allow the full duration of the recordings for each paced pass.
+
+```sh
+WORDS_PER_MINUTE=225 CORPUS=Benchmarks/rapid.tsv Scripts/clips.sh .build/rapid Aman Daniel Karen Moira Rishi Samantha
+"$BIN" voice .build/rapid v3 --tsv Benchmarks/rapid.tsv --json .build/results/rapid-v3.json
+for part in voice extra rapid; do
+  folder=".build/$part"
+  if [ "$part" = voice ]; then folder=".build/voices"; fi
+  "$BIN" voice "$folder" ultra --tsv "Benchmarks/$part.tsv" --json ".build/results/ultra-$part.json"
+  "$BIN" voice "$folder" ultra --tsv "Benchmarks/$part.tsv" --paced --draft --json ".build/results/ultra-paced-$part.json"
+  "$BIN" voice "$folder" ultra --tsv "Benchmarks/$part.tsv" --paced --json ".build/results/ultra-wait-$part.json"
+done
+"$BIN" report .build/results
+```
+
+Supply `--model /path/to/parakeet-tdt-0.6b-v2` with `v2` to measure a separate local model. `--wav` selects numbered WAV files in place of AIFF. `--warm path/to/example.wav` runs an excluded warm-up clip for Parakeet. `cuebench local` checks optional on-device language capabilities. Reported percentiles use nearest rank, pooling raw observations before sorting. The v3 speech commands alternate which configuration runs first across the two lists. Each condition ran once per clip. System load and cached assets can affect results.
 
 ## A fair Skydive comparison
 

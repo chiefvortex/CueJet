@@ -9,6 +9,16 @@ private let editor = Client(pid: 7, bundle: "com.blackmagic-design.DaVinciResolv
 private let excluded = Client(pid: 12, bundle: "com.apple.Passwords", name: "Passwords")
 
 struct DecisionTests {
+  @Test func practiceAndSessionGate() {
+    for practice in [false, true] {
+      for current in [false, true] {
+        for cancelled in [false, true] {
+          #expect(canAct(practice, current, cancelled) == (!practice && current && !cancelled))
+        }
+      }
+    }
+  }
+
   @Test(arguments: [false, true])
   func everyClickNeedsApproval(voice: Bool) {
     let click = Intent.click("Preview")

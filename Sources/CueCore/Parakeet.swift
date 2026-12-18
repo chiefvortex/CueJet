@@ -4,16 +4,40 @@ import FluidAudio
 import Foundation
 import os
 
+public enum ParakeetModel: String, Sendable {
+  case v3, ultra, v2
+  fileprivate var variant: AsrModelVersion {
+    switch self {
+    case .v3: .v3
+    case .ultra: .ultra
+    case .v2: .v2
+    }
+  }
+  public var folder: URL {
+    let name: String =
+      switch self {
+      case .v3: "parakeet-tdt-0.6b-v3"
+      case .ultra: "parakeet-ultra"
+      case .v2: "parakeet-tdt-0.6b-v2"
+      }
+    return URL.applicationSupportDirectory.appending(path: "CueJet/" + name)
+  }
+}
+
 public actor ParakeetSession {
   public static let shared = ParakeetSession()
-  public static let defaultFolder = URL.applicationSupportDirectory.appending(
-    path: "CueJet/parakeet-tdt-0.6b-v3")
+  public static let defaultFolder = ParakeetModel.v3.folder
   private let version: AsrModelVersion
   private var ready: Task<AsrManager, Error>?
   private let directory: URL
   public init(directory: URL = defaultFolder, multilingual: Bool = true) {
     self.directory = directory
     version = multilingual ? .v3 : .v2
+  }
+
+  public init(model: ParakeetModel, directory: URL? = nil) {
+    self.directory = directory ?? model.folder
+    version = model.variant
   }
 
   public func installed() -> Bool {
@@ -216,12 +240,12 @@ public final class LocalMic {
   private var audio: AVAudioEngine?
   private var draft: DraftSession?
   public init() {}
-  public func start() throws {
+  public func start(engine speechModel: ParakeetSession = .shared) throws {
     guard audio == nil else { return }
     let engine = AVAudioEngine()
     let node = engine.inputNode
     let format = node.outputFormat(forBus: 0)
-    let draft = try DraftSession(format: format, engine: .shared)
+    let draft = try DraftSession(format: format, engine: speechModel)
     self.draft = draft
     self.audio = engine
     let collector = draft.collector

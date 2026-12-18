@@ -2,6 +2,22 @@ import Decision
 import Foundation
 
 public enum Policy {
+  public static func mayAct(practice: Bool, current: Bool) -> Bool {
+    canAct(practice, current, Task.isCancelled)
+  }
+
+  public static func firstModel(v3: Bool, ultra: Bool) -> ParakeetModel? {
+    switch starter(v3, ultra) {
+    case 1: .v3
+    case 2: .ultra
+    default: nil
+    }
+  }
+
+  public static func isCurrentLoad(_ load: UUID, active: UUID, sameModel: Bool) -> Bool {
+    showReadiness(load == active, sameModel, Task.isCancelled)
+  }
+
   public static func needsReview(_ intent: Intent, voice: Bool, inferred: Bool, verified: Bool)
     -> Bool
   {

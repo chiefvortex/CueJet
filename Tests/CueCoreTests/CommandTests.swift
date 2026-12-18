@@ -5,7 +5,7 @@ import Testing
 
 struct CommandTests {
   let parser = CommandParser.standard
-  @Test(arguments: ["voice.tsv", "extra.tsv"])
+  @Test(arguments: ["voice.tsv", "extra.tsv", "rapid.tsv"])
   func publishedCases(_ file: String) throws {
     let root = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
       .deletingLastPathComponent()

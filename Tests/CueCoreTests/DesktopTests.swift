@@ -59,3 +59,28 @@ struct DesktopTests {
     #expect(throws: CueError.self) { try collector.take() }
   }
 }
+
+struct OpticalGuideTests {
+  @Test @MainActor func syntheticVisibleTextCanOnlyGuide() throws {
+    let size = NSSize(width: 820, height: 260)
+    let image = NSImage(size: size, flipped: false) { box in
+      NSColor.white.setFill()
+      box.fill()
+      ("Preview" as NSString).draw(
+        at: NSPoint(x: 110, y: 90),
+        withAttributes: [
+          .font: NSFont.systemFont(ofSize: 68, weight: .semibold),
+          .foregroundColor: NSColor.black,
+        ])
+      return true
+    }
+    let bitmap = try #require(image.cgImage(forProposedRect: nil, context: nil, hints: nil))
+    let window = CGRect(x: 70, y: 120, width: size.width, height: size.height)
+    let found = try OpticalReader.recognize(bitmap, frame: window)
+    let label = try #require(Match(query: "Preview", candidates: found).exact)
+    #expect(label.detail == "Visible text")
+    #expect(!label.clickable)
+    #expect(window.contains(label.frame))
+    #expect(Match(query: "Preview", candidates: found.filter(\.clickable)).choices.isEmpty)
+  }
+}

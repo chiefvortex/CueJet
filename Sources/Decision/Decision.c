@@ -35,6 +35,10 @@
  *   bool allowKey(bool v0_granted, bool v1_sameWindow, bool v2_focused, bool v3_editorKey, bool v4_editingText);
  *   bool canDraft(uint32_t v0_samples, uint32_t v1_end, uint32_t v2_prior, uint32_t v3_attempts);
  *   bool reusable(bool v0_released, bool v1_valid, uint32_t v2_draft, uint32_t v3_end);
+ *   bool showReadiness(bool v0_current, bool v1_sameEngine, bool v2_cancelled);
+ *   uint32_t starter(bool v0_hasV3, bool v1_hasUltra);
+ *   bool canAct(bool v0_practice, bool v1_sessionActive, bool v2_cancelled);
+ *   bool canSavePhrase(bool v0_practice, bool v1_freeName, bool v2_simple, bool v3_timeline, uint32_t v4_count);
  * Imported functions (to be provided by the embedder):
  *   (none)
  */
@@ -80,6 +84,10 @@ bool preferred(bool v0_oursOK, bool v1_otherOK, uint64_t v2_oursUS, uint64_t v3_
 bool allowKey(bool v0_granted, bool v1_sameWindow, bool v2_focused, bool v3_editorKey, bool v4_editingText);
 bool canDraft(uint32_t v0_samples, uint32_t v1_end, uint32_t v2_prior, uint32_t v3_attempts);
 bool reusable(bool v0_released, bool v1_valid, uint32_t v2_draft, uint32_t v3_end);
+bool showReadiness(bool v0_current, bool v1_sameEngine, bool v2_cancelled);
+uint32_t starter(bool v0_hasV3, bool v1_hasUltra);
+bool canAct(bool v0_practice, bool v1_sessionActive, bool v2_cancelled);
+bool canSavePhrase(bool v0_practice, bool v1_freeName, bool v2_simple, bool v3_timeline, uint32_t v4_count);
 
 /* Flow function route */
 uint32_t route(uint32_t v0_exact, uint32_t v1_suggestions, bool v2_stale, bool v3_protected) {
@@ -516,4 +524,92 @@ bool reusable(bool v0_released, bool v1_valid, uint32_t v2_draft, uint32_t v3_en
     v7_and = 0u;
   }
   return v7_and;
+}
+
+/* Flow function showReadiness */
+bool showReadiness(bool v0_current, bool v1_sameEngine, bool v2_cancelled) {
+  bool v3_and = 0;
+  bool v4_and = 0;
+  bool v5_t = 0;
+  if (v0_current) {
+    v3_and = v1_sameEngine;
+  } else {
+    v3_and = 0u;
+  }
+  if (v3_and) {
+    v5_t = !(uint32_t)v2_cancelled;
+    v4_and = v5_t;
+  } else {
+    v4_and = 0u;
+  }
+  return v4_and;
+}
+
+/* Flow function starter */
+uint32_t starter(bool v0_hasV3, bool v1_hasUltra) {
+  uint32_t v2_ite = 0;
+  uint32_t v3_ite = 0;
+  if (v1_hasUltra) {
+    v2_ite = 2u;
+  } else {
+    if (v0_hasV3) {
+      v3_ite = 1u;
+    } else {
+      v3_ite = 0u;
+    }
+    v2_ite = v3_ite;
+  }
+  return v2_ite;
+}
+
+/* Flow function canAct */
+bool canAct(bool v0_practice, bool v1_sessionActive, bool v2_cancelled) {
+  bool v3_t = 0;
+  bool v4_and = 0;
+  bool v5_and = 0;
+  bool v6_t = 0;
+  v3_t = !(uint32_t)v0_practice;
+  if (v3_t) {
+    v4_and = v1_sessionActive;
+  } else {
+    v4_and = 0u;
+  }
+  if (v4_and) {
+    v6_t = !(uint32_t)v2_cancelled;
+    v5_and = v6_t;
+  } else {
+    v5_and = 0u;
+  }
+  return v5_and;
+}
+
+/* Flow function canSavePhrase */
+bool canSavePhrase(bool v0_practice, bool v1_freeName, bool v2_simple, bool v3_timeline, uint32_t v4_count) {
+  bool v5_and = 0;
+  bool v6_and = 0;
+  bool v7_and = 0;
+  bool v8_and = 0;
+  bool v9_t = 0;
+  if (v0_practice) {
+    v5_and = v1_freeName;
+  } else {
+    v5_and = 0u;
+  }
+  if (v5_and) {
+    v6_and = v2_simple;
+  } else {
+    v6_and = 0u;
+  }
+  if (v6_and) {
+    v7_and = v3_timeline;
+  } else {
+    v7_and = 0u;
+  }
+  if (v7_and) {
+    v9_t = v4_count < 24u;
+    v8_and = v9_t;
+  } else {
+    v8_and = 0u;
+  }
+  return v8_and;
 }

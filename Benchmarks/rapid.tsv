@@ -1,0 +1,36 @@
+open.resolve	Launch DaVinci Resolve
+open.premiere	Open Adobe Premiere
+open.figma	Please switch to Figma
+open.codex	Launch Codex
+open.finalcut	Open Final Cut Pro
+open.browseros	Switch to Browser OS
+open.notes	Could you open Apple Notes please
+open.obsidian	Go to Obsidian
+open.safari	Open up Safari
+folder.downloads	Go to my downloads folder
+folder.applications	Open Applications
+folder.music	Open the music folder
+key.nextTab	Switch to next tab
+key.previousTab	Switch to previous tab
+key.find	Open find
+key.newTab	Open a new tab
+key.play	Play the timeline
+key.forward	Shuttle forward
+key.reverse	Shuttle backwards
+key.pause	Stop playback
+key.nextFrame	One frame forward
+key.previousFrame	Move back one frame
+key.markIn	Mark in point
+key.markOut	Mark out point
+key.marker	Add a marker
+click.export	Please press the export button
+click.library	Click on the library button
+click.preview	Press Preview
+show.settings	Show me the settings button
+numbers	Number the buttons
+reject	Please do not press export
+reject	Don't add a marker
+reject	If I open Figma will this close
+reject	Never click the library button
+reject	Could you open Safari and click preview
+stop	Never mind

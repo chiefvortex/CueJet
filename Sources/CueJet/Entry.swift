@@ -83,7 +83,7 @@ final class KeyBindings {
     return references.count == 2
   }
   func stop() {
-    references.forEach { UnregisterEventHotKey($0) }
+    for binding in references { UnregisterEventHotKey(binding) }
     references = []
     if let handler { RemoveEventHandler(handler) }
     handler = nil
@@ -287,6 +287,7 @@ final class Application: NSObject, NSApplicationDelegate {
         print(input, actual)
       }
       let model = PanelModel()
+      print("Selected speech", model.speech.displayName)
       model.begin(focus: nil)
       model.entry = "Scratch input"
       model.reset()
@@ -296,19 +297,40 @@ final class Application: NSObject, NSApplicationDelegate {
       }
       return
     }
-    if args.count >= 3 && ["--icon", "--preview", "--settings-preview"].contains(args[1]) {
+    if args.count >= 3
+      && ["--icon", "--preview", "--settings-preview", "--practice-preview"].contains(args[1])
+    {
       do {
         if args[1] == "--icon" {
           try render(CueIcon(), args[2], scale: 1)
         } else {
-          let model = PanelModel()
+          let suite = "dev.cuejet.preview." + UUID().uuidString
+          guard let prefs = UserDefaults(suiteName: suite) else {
+            throw CueError.message("Preview failed.")
+          }
+          defer { prefs.removePersistentDomain(forName: suite) }
+          prefs.set(SpeechChoice.ultra.rawValue, forKey: "speech")
+          let model = PanelModel(store: prefs)
           model.focus = Client(
             pid: 42, bundle: "com.blackmagic-design.DaVinciResolve", name: "DaVinci Resolve")
           model.settings = args[1] == "--settings-preview"
           model.modelInstalled = true
           model.speechReady = true
+          if args[1] == "--practice-preview" {
+            model.practice = true
+            model.send("Roll tape")
+            RunLoop.current.run(until: Date().addingTimeInterval(0.10))
+            guard model.canSavePhrase, model.plans.isEmpty else {
+              throw CueError.message("Missing practice phrase.")
+            }
+          }
           let scheme: ColorScheme = args.contains("--light") ? .light : .dark
           try panelPreview(model, light: scheme == .light, file: args[2])
+          if args[1] == "--practice-preview" {
+            guard model.canSavePhrase, model.elapsed != nil, model.note.hasPrefix("Practice") else {
+              throw CueError.message("Practice result lost when the field was focused.")
+            }
+          }
         }
       } catch {
         print(error.localizedDescription)

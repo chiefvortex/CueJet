@@ -6,6 +6,19 @@ import Testing
 @testable import CueCore
 
 struct DraftTests {
+  @Test func prefersReadyModelsOnly() {
+    #expect(Policy.firstModel(v3: false, ultra: false) == nil)
+    #expect(Policy.firstModel(v3: true, ultra: false) == .v3)
+    #expect(Policy.firstModel(v3: true, ultra: true) == .ultra)
+    #expect(Policy.firstModel(v3: false, ultra: true) == .ultra)
+    let request = UUID()
+    #expect(Policy.isCurrentLoad(request, active: request, sameModel: true))
+    #expect(!Policy.isCurrentLoad(request, active: UUID(), sameModel: true))
+    #expect(!Policy.isCurrentLoad(request, active: request, sameModel: false))
+    #expect(!showReadiness(true, true, true))
+    #expect(ParakeetModel.v3.folder != ParakeetModel.ultra.folder)
+  }
+
   @Test func silenceTimingIsBounded() {
     #expect(!canDraft(4800, 3265, 0, 0))
     #expect(canDraft(4800, 3264, 0, 0))

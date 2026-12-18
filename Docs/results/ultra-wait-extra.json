@@ -1,0 +1,909 @@
+{
+  "observations" : [
+    {
+      "clipMS" : 1178.8125,
+      "expected" : "open.resolve",
+      "ms" : 40.5355,
+      "quietMS" : 18.875,
+      "resolved" : "open.resolve",
+      "transcript" : "Please switch to resolve.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1487.625,
+      "expected" : "open.premiere",
+      "ms" : 33.013042,
+      "quietMS" : 6.4375,
+      "resolved" : "open.premiere",
+      "transcript" : "Launch Adobe Premiere Pro",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1003,
+      "expected" : "open.figma",
+      "ms" : 32.544458,
+      "quietMS" : 9.875,
+      "resolved" : "open.figma",
+      "transcript" : "Could you open Figma?",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1103.5625,
+      "expected" : "open.codex",
+      "ms" : 32.123208,
+      "quietMS" : 4.625,
+      "resolved" : "open.codex",
+      "transcript" : "Open chat GPT.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1245.3125,
+      "expected" : "open.browseros",
+      "ms" : 32.387125,
+      "quietMS" : 8.875,
+      "resolved" : "open.browseros",
+      "transcript" : "Open Browser OS Neo",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 775.8125,
+      "expected" : "open.slack",
+      "ms" : 30.7985,
+      "quietMS" : 14.625,
+      "resolved" : "open.slack",
+      "transcript" : "Open Slack",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 832.3125,
+      "expected" : "open.obsidian",
+      "ms" : 30.902334,
+      "quietMS" : 7.1875,
+      "resolved" : "open.obsidian",
+      "transcript" : "Open Obsidian",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 778.4375,
+      "expected" : "open.finder",
+      "ms" : 30.129209,
+      "quietMS" : 0.5625,
+      "resolved" : "open.finder",
+      "transcript" : "Open Finder",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1085.25,
+      "expected" : "folder.documents",
+      "ms" : 31.933708,
+      "quietMS" : 15.625,
+      "resolved" : "folder.documents",
+      "transcript" : "Open my documents.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1173.6875,
+      "expected" : "folder.movies",
+      "ms" : 32.7375,
+      "quietMS" : 11.375,
+      "resolved" : "folder.movies",
+      "transcript" : "Open the movies folder.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1261.8125,
+      "expected" : "key.nextFrame",
+      "ms" : 47.495416,
+      "quietMS" : 15.1875,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Move forward one frame.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1008.5625,
+      "expected" : "key.previousFrame",
+      "ms" : 36.307583,
+      "quietMS" : 22.75,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 627,
+      "expected" : "key.markIn",
+      "ms" : 30.226084,
+      "quietMS" : 5.75,
+      "resolved" : "key.markIn",
+      "transcript" : "Mark in",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 682.625,
+      "expected" : "key.markOut",
+      "ms" : 30.655833,
+      "quietMS" : 14.5625,
+      "resolved" : "key.markOut",
+      "transcript" : "Mark out.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 944.75,
+      "expected" : "key.marker",
+      "ms" : 31.198709,
+      "quietMS" : 17.9375,
+      "resolved" : "key.marker",
+      "transcript" : "Drop a marker.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1014.0625,
+      "expected" : "key.pause",
+      "ms" : 32.346,
+      "quietMS" : 7.625,
+      "resolved" : "reject",
+      "transcript" : "Force the timeline.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1192.8125,
+      "expected" : "key.previousTab",
+      "ms" : 32.536875,
+      "quietMS" : 10.4375,
+      "resolved" : "key.previousTab",
+      "transcript" : "Go to the previous tab.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1054.5625,
+      "expected" : "key.nextTab",
+      "ms" : 31.292708,
+      "quietMS" : 12.125,
+      "resolved" : "key.nextTab",
+      "transcript" : "Go to the next tab.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1109.125,
+      "expected" : "key.find",
+      "ms" : 31.861333,
+      "quietMS" : 17,
+      "resolved" : "key.find",
+      "transcript" : "Search on this page.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 899.625,
+      "expected" : "key.zoomOut",
+      "ms" : 39.465375,
+      "quietMS" : 17.75,
+      "resolved" : "key.zoomOut",
+      "transcript" : "Zoom out once.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1245.3125,
+      "expected" : "click.library",
+      "ms" : 41.558625,
+      "quietMS" : 15,
+      "resolved" : "click.library",
+      "transcript" : "Could you click on library?",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1114.9375,
+      "expected" : "click.preview",
+      "ms" : 32.859041,
+      "quietMS" : 4.5625,
+      "resolved" : "click.preview",
+      "transcript" : "Click the preview button.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 914.0625,
+      "expected" : "click.details",
+      "ms" : 40.574959,
+      "quietMS" : 16.75,
+      "resolved" : "click.details",
+      "transcript" : "Click on details.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 944.5,
+      "expected" : "show.export",
+      "ms" : 40.179417,
+      "quietMS" : 5,
+      "resolved" : "show.export",
+      "transcript" : "Point to export.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1338.3125,
+      "expected" : "show.settings",
+      "ms" : 42.561542,
+      "quietMS" : 12.25,
+      "resolved" : "show.settings",
+      "transcript" : "Highlight the settings button.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1169.0625,
+      "expected" : "reject",
+      "ms" : 31.693583,
+      "quietMS" : 10.5625,
+      "resolved" : "reject",
+      "transcript" : "Never open finder.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1603.125,
+      "expected" : "reject",
+      "ms" : 42.721042,
+      "quietMS" : 16,
+      "resolved" : "reject",
+      "transcript" : "Don't open the documents folder.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1583.125,
+      "expected" : "reject",
+      "ms" : 43.420583,
+      "quietMS" : 17.4375,
+      "resolved" : "reject",
+      "transcript" : "If I open Slack what happens?",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 981.5,
+      "expected" : "reject",
+      "ms" : 41.030583,
+      "quietMS" : 14.3125,
+      "resolved" : "reject",
+      "transcript" : "Should I mark out?",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1397.5,
+      "expected" : "reject",
+      "ms" : 40.461125,
+      "quietMS" : 8.875,
+      "resolved" : "reject",
+      "transcript" : "Zoom in and open Figma.",
+      "usedDraft" : false,
+      "voice" : "Aman"
+    },
+    {
+      "clipMS" : 1660.5625,
+      "expected" : "open.resolve",
+      "ms" : 41.8025,
+      "quietMS" : 200.3125,
+      "resolved" : "open.resolve",
+      "transcript" : "Please switch to resolve.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1870.1875,
+      "expected" : "open.premiere",
+      "ms" : 42.238208,
+      "quietMS" : 194.125,
+      "resolved" : "open.premiere",
+      "transcript" : "Launch Adobe Premiere Pro.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1404.8125,
+      "expected" : "open.figma",
+      "ms" : 40.565709,
+      "quietMS" : 198.375,
+      "resolved" : "open.figma",
+      "transcript" : "Could you open Figma?",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1707.8125,
+      "expected" : "open.codex",
+      "ms" : 41.584125,
+      "quietMS" : 196.8125,
+      "resolved" : "open.codex",
+      "transcript" : "Open chat GPT.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1696.1875,
+      "expected" : "open.browseros",
+      "ms" : 42.193583,
+      "quietMS" : 199.5,
+      "resolved" : "open.browseros",
+      "transcript" : "Open browser OS Neo.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1069.25,
+      "expected" : "open.slack",
+      "ms" : 39.367417,
+      "quietMS" : 196.5,
+      "resolved" : "open.slack",
+      "transcript" : "Open Slack.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1255,
+      "expected" : "open.obsidian",
+      "ms" : 40.311792,
+      "quietMS" : 198.8125,
+      "resolved" : "open.obsidian",
+      "transcript" : "Open Obsidian.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1150.5625,
+      "expected" : "open.finder",
+      "ms" : 40.587791,
+      "quietMS" : 202,
+      "resolved" : "open.finder",
+      "transcript" : "Open Finder.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1568.5,
+      "expected" : "folder.documents",
+      "ms" : 39.713292,
+      "quietMS" : 191.1875,
+      "resolved" : "folder.documents",
+      "transcript" : "Open my documents.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1614.9375,
+      "expected" : "folder.movies",
+      "ms" : 40.564375,
+      "quietMS" : 202.25,
+      "resolved" : "folder.movies",
+      "transcript" : "Open the movies folder.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1626.4375,
+      "expected" : "key.nextFrame",
+      "ms" : 40.981833,
+      "quietMS" : 201.25,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Move forward one frame.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1166.875,
+      "expected" : "key.previousFrame",
+      "ms" : 40.693625,
+      "quietMS" : 200.375,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 790.5625,
+      "expected" : "key.markIn",
+      "ms" : 37.120584,
+      "quietMS" : 193.8125,
+      "resolved" : "key.markIn",
+      "transcript" : "Markin",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 871.8125,
+      "expected" : "key.markOut",
+      "ms" : 38.606,
+      "quietMS" : 195,
+      "resolved" : "reject",
+      "transcript" : "Markouts",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1091.375,
+      "expected" : "key.marker",
+      "ms" : 38.807458,
+      "quietMS" : 204.4375,
+      "resolved" : "key.marker",
+      "transcript" : "Drop a marker.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1431.9375,
+      "expected" : "key.pause",
+      "ms" : 41.543541,
+      "quietMS" : 192.375,
+      "resolved" : "key.pause",
+      "transcript" : "Pause the timeline.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1553.0625,
+      "expected" : "key.previousTab",
+      "ms" : 42.718833,
+      "quietMS" : 191.9375,
+      "resolved" : "key.previousTab",
+      "transcript" : "Go to the previous tab.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1437,
+      "expected" : "key.nextTab",
+      "ms" : 31.633667,
+      "quietMS" : 187.8125,
+      "resolved" : "key.nextTab",
+      "transcript" : "Go to the next tab.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1528.8125,
+      "expected" : "key.find",
+      "ms" : 39.236584,
+      "quietMS" : 192.9375,
+      "resolved" : "key.find",
+      "transcript" : "Search on this page.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1308.25,
+      "expected" : "key.zoomOut",
+      "ms" : 38.978458,
+      "quietMS" : 192.0625,
+      "resolved" : "key.zoomOut",
+      "transcript" : "Zoom out once.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1660.25,
+      "expected" : "click.library",
+      "ms" : 39.969333,
+      "quietMS" : 194.4375,
+      "resolved" : "click.library",
+      "transcript" : "Could you click on library?",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1401.25,
+      "expected" : "click.preview",
+      "ms" : 40.162042,
+      "quietMS" : 192.1875,
+      "resolved" : "click.preview",
+      "transcript" : "Click the preview button.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1366.375,
+      "expected" : "click.details",
+      "ms" : 40.733417,
+      "quietMS" : 193.5625,
+      "resolved" : "click.details",
+      "transcript" : "Click on details.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1431.9375,
+      "expected" : "show.export",
+      "ms" : 31.29475,
+      "quietMS" : 204.4375,
+      "resolved" : "show.export",
+      "transcript" : "Point to export.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1645.5625,
+      "expected" : "show.settings",
+      "ms" : 33.471709,
+      "quietMS" : 193.1875,
+      "resolved" : "show.settings",
+      "transcript" : "Highlight the settings button.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1441.25,
+      "expected" : "reject",
+      "ms" : 31.552875,
+      "quietMS" : 204.0625,
+      "resolved" : "reject",
+      "transcript" : "Never open finder.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 2113,
+      "expected" : "reject",
+      "ms" : 33.75425,
+      "quietMS" : 203.0625,
+      "resolved" : "reject",
+      "transcript" : "Don't open the documents folder.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 2209.125,
+      "expected" : "reject",
+      "ms" : 43.259041,
+      "quietMS" : 188.5,
+      "resolved" : "reject",
+      "transcript" : "If I open Slack what happens?",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1276.8125,
+      "expected" : "reject",
+      "ms" : 41.791791,
+      "quietMS" : 196.5,
+      "resolved" : "reject",
+      "transcript" : "Should I mark out?",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1598.5,
+      "expected" : "reject",
+      "ms" : 42.544875,
+      "quietMS" : 190.875,
+      "resolved" : "reject",
+      "transcript" : "Zoom in and open Figma.",
+      "usedDraft" : false,
+      "voice" : "Moira"
+    },
+    {
+      "clipMS" : 1426.0625,
+      "expected" : "open.resolve",
+      "ms" : 43.085333,
+      "quietMS" : 165.3125,
+      "resolved" : "open.resolve",
+      "transcript" : "Please switch to resolve.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1873.5625,
+      "expected" : "open.premiere",
+      "ms" : 42.765084,
+      "quietMS" : 200.625,
+      "resolved" : "open.premiere",
+      "transcript" : "Launch Adobe Premiere Pro.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1286.75,
+      "expected" : "open.figma",
+      "ms" : 39.990583,
+      "quietMS" : 189.625,
+      "resolved" : "open.figma",
+      "transcript" : "Could you open Figma?",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1607.0625,
+      "expected" : "open.codex",
+      "ms" : 38.011792,
+      "quietMS" : 205.6875,
+      "resolved" : "open.codex",
+      "transcript" : "OpenChat GPT",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1676.75,
+      "expected" : "open.browseros",
+      "ms" : 37.42325,
+      "quietMS" : 201.1875,
+      "resolved" : "open.browseros",
+      "transcript" : "Open browser OS Neo",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1038.1875,
+      "expected" : "open.slack",
+      "ms" : 39.827625,
+      "quietMS" : 202.5,
+      "resolved" : "open.slack",
+      "transcript" : "Open Slack.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1142.6875,
+      "expected" : "open.obsidian",
+      "ms" : 39.90575,
+      "quietMS" : 202,
+      "resolved" : "open.obsidian",
+      "transcript" : "Open Obsidian",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1084.625,
+      "expected" : "open.finder",
+      "ms" : 38.9285,
+      "quietMS" : 201.6875,
+      "resolved" : "open.finder",
+      "transcript" : "Open Finder",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1444.5625,
+      "expected" : "folder.documents",
+      "ms" : 39.46975,
+      "quietMS" : 194.875,
+      "resolved" : "folder.documents",
+      "transcript" : "Open my documents.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1514.1875,
+      "expected" : "folder.movies",
+      "ms" : 40.637167,
+      "quietMS" : 197.375,
+      "resolved" : "folder.movies",
+      "transcript" : "Open the movies folder.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1618.0625,
+      "expected" : "key.nextFrame",
+      "ms" : 31.542208,
+      "quietMS" : 199.0625,
+      "resolved" : "key.nextFrame",
+      "transcript" : "Move forward one frame.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1174.8125,
+      "expected" : "key.previousFrame",
+      "ms" : 39.515458,
+      "quietMS" : 192.4375,
+      "resolved" : "key.previousFrame",
+      "transcript" : "One frame back.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 805.375,
+      "expected" : "key.markIn",
+      "ms" : 38.752167,
+      "quietMS" : 199.75,
+      "resolved" : "key.markIn",
+      "transcript" : "Mark in",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 817,
+      "expected" : "key.markOut",
+      "ms" : 37.519375,
+      "quietMS" : 192.3125,
+      "resolved" : "key.markOut",
+      "transcript" : "Mark out",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1037.3125,
+      "expected" : "key.marker",
+      "ms" : 40.160125,
+      "quietMS" : 194.5,
+      "resolved" : "key.marker",
+      "transcript" : "Drop a marker.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1335.0625,
+      "expected" : "key.pause",
+      "ms" : 38.544167,
+      "quietMS" : 204.6875,
+      "resolved" : "key.pause",
+      "transcript" : "Pause the timeline.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1547.625,
+      "expected" : "key.previousTab",
+      "ms" : 40.918417,
+      "quietMS" : 207.4375,
+      "resolved" : "key.previousTab",
+      "transcript" : "Go to the previous tab.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1350.375,
+      "expected" : "key.nextTab",
+      "ms" : 39.849208,
+      "quietMS" : 208.25,
+      "resolved" : "key.nextTab",
+      "transcript" : "Go to the next tab.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1396.0625,
+      "expected" : "key.find",
+      "ms" : 39.75125,
+      "quietMS" : 188.5,
+      "resolved" : "key.find",
+      "transcript" : "Search on this page.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1145.25,
+      "expected" : "key.zoomOut",
+      "ms" : 31.499292,
+      "quietMS" : 188,
+      "resolved" : "key.zoomOut",
+      "transcript" : "Zoom out once.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1588.625,
+      "expected" : "click.library",
+      "ms" : 41.620166,
+      "quietMS" : 196.4375,
+      "resolved" : "click.library",
+      "transcript" : "Could you click on library?",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1449.3125,
+      "expected" : "click.preview",
+      "ms" : 41.176125,
+      "quietMS" : 198.75,
+      "resolved" : "click.preview",
+      "transcript" : "Click the preview button.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1333.1875,
+      "expected" : "click.details",
+      "ms" : 40.321209,
+      "quietMS" : 195.3125,
+      "resolved" : "click.details",
+      "transcript" : "Click on details.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1228.75,
+      "expected" : "show.export",
+      "ms" : 38.530417,
+      "quietMS" : 191.9375,
+      "resolved" : "show.export",
+      "transcript" : "Point to export.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1714.5,
+      "expected" : "show.settings",
+      "ms" : 41.60075,
+      "quietMS" : 201.875,
+      "resolved" : "show.settings",
+      "transcript" : "Highlight the settings button.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1330.1875,
+      "expected" : "reject",
+      "ms" : 39.885375,
+      "quietMS" : 206.0625,
+      "resolved" : "reject",
+      "transcript" : "Never open Finder.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1933.1875,
+      "expected" : "reject",
+      "ms" : 43.849375,
+      "quietMS" : 202.75,
+      "resolved" : "reject",
+      "transcript" : "Don't open the documents folder.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1935.875,
+      "expected" : "reject",
+      "ms" : 43.253209,
+      "quietMS" : 193.875,
+      "resolved" : "reject",
+      "transcript" : "If I open Slack what happens?",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1170.875,
+      "expected" : "reject",
+      "ms" : 39.877333,
+      "quietMS" : 191.75,
+      "resolved" : "reject",
+      "transcript" : "Should I mark out?",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    },
+    {
+      "clipMS" : 1540,
+      "expected" : "reject",
+      "ms" : 41.546791,
+      "quietMS" : 193.25,
+      "resolved" : "reject",
+      "transcript" : "Zoom in and open Figma.",
+      "usedDraft" : false,
+      "voice" : "Samantha"
+    }
+  ],
+  "preparationMS" : 122.459792,
+  "source" : "ultra",
+  "verifiedPressMS" : [
+
+  ]
+}

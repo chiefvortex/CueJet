@@ -6,6 +6,13 @@ The test is available on the [Resolve timing branch](https://github.com/chiefvor
 
 ## Set up
 
+Use the branch checkout below if you are starting from scratch. The 0.1.0 release does not include Marker Lab.
+
+```sh
+git clone --branch codex/resolve-voice-timing https://github.com/chiefvortex/CueJet.git
+cd CueJet
+```
+
 1. Build from this checkout with `Scripts/build.sh --with-marker-lab`. It creates both apps in `dist/`. Use **CueJet Marker Lab.app** for this test. Keep the same copy in place to avoid repeated permission prompts after a rebuild.
 2. In a **local** Resolve library, make a project named `CueJet Voice Lab`. Give it one empty timeline called `Voice test`. Use **24 fps**, non-drop timecode and the **Edit** page. Click a blank part of the timeline. No footage is needed.
 3. Open Marker Lab. If it shows [Select Resolve](marker-start.png), click it. Choose **Parakeet Ultra** in Options if it is available. Wait for the local model to be ready. The first load can take several seconds.
@@ -13,7 +20,7 @@ The test is available on the [Resolve timing branch](https://github.com/chiefvor
 5. Check the action, timeline and frame number. **Confirm** or **⌘Return** adds the marker. **Esc** cancels a pending action. The preview expires after 12 seconds.
 6. Read the times in the panel. Move the playhead to a fresh frame for the next run. Keep misses in the count. Test once from cold, then repeat at least five times after the model has warmed up.
 
-The marker example button runs a **typed** preview. It does not start the microphone. If the global shortcut is in use, click the menu bar icon or reopen the app in Finder. If the microphone was denied, use **Options → Microphone**. The two apps have separate permission records.
+The marker example button runs a **typed** preview. It does not start the microphone. If the panel is on another desktop, switch to Resolve and press **⌥⇧Space**. If the global shortcut is in use, click the menu bar icon or reopen **CueJet Marker Lab.app** in Finder. If the microphone was denied, use **Options → Microphone**. The two apps have separate permission records.
 
 ## What Marker Lab can change
 

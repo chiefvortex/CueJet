@@ -11,7 +11,7 @@ Type a command or hold a key and speak. CueJet can open an app, point to a contr
 Use an Apple silicon Mac on macOS 26 or later with Xcode 26 or later and Swift 6.2+. The first build needs network access for [FluidAudio](NOTICE.md) and its Swift Package Manager artifacts.
 
 ```sh
-git clone https://github.com/chiefvortex/CueJet.git
+git clone --branch codex/resolve-voice-timing https://github.com/chiefvortex/CueJet.git
 cd CueJet
 Scripts/build.sh
 open dist/CueJet.app
@@ -26,7 +26,14 @@ This is an early source release. The script makes a local ad-hoc signed app. It 
 
 ### Test your voice in a blank Resolve timeline
 
-Build the optional [CueJet Marker Lab](Docs/RESOLVE_TEST.md). Click **Speak**, say **“Mark this frame”**, click **Finish** and check the preview before confirming. The panel shows the measured time including review. It uses Resolve’s own scripting interface for a single test marker on a dedicated empty timeline. Regular CueJet commands still use the normal app controls.
+Follow the [blank timeline setup](Docs/RESOLVE_TEST.md) first. Quit regular CueJet so the two apps won’t compete for the same shortcuts. From the checkout above, run the following.
+
+```sh
+Scripts/build.sh --with-marker-lab
+open "dist/CueJet Marker Lab.app"
+```
+
+Click **Select Resolve** if shown, then **Speak**. Wait for **Listening…**, say **“Mark this frame”**, click **Finish** and check the preview before confirming. The panel shows the measured time including review. It uses Resolve’s own scripting interface for a single test marker on a dedicated empty timeline. Regular CueJet commands still use the normal app controls.
 
 ## Commands
 
